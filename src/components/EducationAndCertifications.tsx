@@ -12,7 +12,7 @@ export function EducationAndCertifications() {
   return (
     <section
       id="education"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 py-16 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

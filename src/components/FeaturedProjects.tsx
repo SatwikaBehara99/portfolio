@@ -15,7 +15,7 @@ import {
   Store,
 } from "lucide-react";
 import { FEATURED_PROJECTS, FeaturedProject, ProjectLink } from "@/data/portfolio";
-import { AndroidIcon, AndroidMockup } from "./AndroidMockup";
+import { AndroidIcon, AndroidMockup, AndroidScreenSpec } from "./AndroidMockup";
 import { GitHubIcon } from "./BrandIcons";
 import {
   EASE_CURVE,
@@ -71,8 +71,8 @@ function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
               isPrimary
                 ? "btn-shimmer bg-[var(--accent-primary)] text-white shadow-sm hover:opacity-95"
                 : isApk
-                  ? "btn-shimmer border border-[var(--accent-secondary)]/40 bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] hover:border-[var(--accent-secondary)]"
-                  : "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                  ? "btn-shimmer border border-[var(--accent-secondary)]/40 bg-[var(--accent-secondary-soft)] text-indigo-300 hover:border-[var(--accent-secondary)]"
+                  : "border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-blue-300"
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -97,8 +97,8 @@ function BrowserFrame({
   aspectClass?: string;
 }) {
   return (
-    <div className="group/img min-w-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] shadow-sm transition-shadow hover:shadow-md">
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2">
+    <div className="group/img min-w-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] shadow-md">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[#0b0f19] px-3.5 py-2">
         <div className="flex shrink-0 items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -110,7 +110,7 @@ function BrowserFrame({
           </span>
         ) : null}
       </div>
-      <div className={`relative ${aspectClass} w-full overflow-hidden bg-[var(--bg-subtle)]`}>
+      <div className={`relative ${aspectClass} w-full overflow-hidden bg-[#0b0f19]`}>
         <Image
           src={src}
           alt={alt}
@@ -136,6 +136,114 @@ function QuickPickCard({
   const active = webSurfaces.find((s) => s.id === activeId) || webSurfaces[0];
 
   const webAndRepoLinks = project.links.filter((l) => !l.kind.startsWith("apk"));
+
+  const customerAndroidScreens: AndroidScreenSpec[] = [
+    {
+      id: "qp-c-home",
+      tabLabel: "Home",
+      screenTitle: "Nearby Shop Discovery",
+      routeFile: "(customer)/index.tsx",
+      summary: "City-aware shop discovery with natural-language search and live store status.",
+      modules: [
+        "Pickup city selector & neighborhood filter",
+        "AI natural-language item & shop search",
+        "Open-now verified storefront cards",
+      ],
+      nativeScreenshotPath: assets.quickpickCustomerAndroid
+        ? "/images/projects/quickpick/customer-android.png"
+        : undefined,
+    },
+    {
+      id: "qp-c-catalog",
+      tabLabel: "Catalog",
+      screenTitle: "Store Product Catalog",
+      routeFile: "(customer)/shop/[id].tsx",
+      summary: "Browse real PostgreSQL store inventory, pricing, and category filters.",
+      modules: [
+        "Category-organized shop item catalog",
+        "Live stock availability indicators",
+        "Quick add-to-cart pre-order actions",
+      ],
+    },
+    {
+      id: "qp-c-cart",
+      tabLabel: "Cart",
+      screenTitle: "Pre-Order Checkout",
+      routeFile: "(customer)/cart.tsx",
+      summary: "Zero-delivery-fee pickup basket grouped by local storefront.",
+      modules: [
+        "Item quantity controls & subtotal summary",
+        "Scheduled pickup window selection",
+        "Direct pre-order submission to NestJS API",
+      ],
+    },
+    {
+      id: "qp-c-orders",
+      tabLabel: "Pickup",
+      screenTitle: "Order & Pickup Pass",
+      routeFile: "(customer)/order/[id].tsx",
+      summary: "Live order preparation state and 6-digit counter verification code.",
+      modules: [
+        "Pending → Preparing → Ready status tracker",
+        "Unique 6-digit pickup verification code",
+        "Store address & collection instructions",
+      ],
+    },
+  ];
+
+  const merchantAndroidScreens: AndroidScreenSpec[] = [
+    {
+      id: "qp-m-overview",
+      tabLabel: "Overview",
+      screenTitle: "Merchant Dashboard",
+      routeFile: "(merchant)/index.tsx",
+      summary: "Real-time store operational summary and storefront availability controls.",
+      modules: [
+        "Store open/closed availability toggle",
+        "Pending & preparing order count overview",
+        "Quick navigation to queue & verification",
+      ],
+      nativeScreenshotPath: assets.quickpickMerchantAndroid
+        ? "/images/projects/quickpick/merchant-android.png"
+        : undefined,
+    },
+    {
+      id: "qp-m-orders",
+      tabLabel: "Orders",
+      screenTitle: "Incoming Order Queue",
+      routeFile: "(merchant)/orders.tsx",
+      summary: "Accept incoming customer pre-orders and advance fulfillment stages.",
+      modules: [
+        "New pre-order arrival queue",
+        "Order item breakdown & customer pickup slot",
+        "One-tap status updates synced to customer app",
+      ],
+    },
+    {
+      id: "qp-m-products",
+      tabLabel: "Products",
+      screenTitle: "Inventory Management",
+      routeFile: "(merchant)/products.tsx",
+      summary: "Manage catalog items, pricing, custom categories, and stock counts.",
+      modules: [
+        "Add & edit store product listings",
+        "Stock quantity & in-stock availability toggles",
+        "Instant sync with web & customer catalog",
+      ],
+    },
+    {
+      id: "qp-m-verify",
+      tabLabel: "Verify",
+      screenTitle: "Pickup OTP Verification",
+      routeFile: "(merchant)/verify.tsx",
+      summary: "Verify customer 6-digit pickup code at the store counter to complete order.",
+      modules: [
+        "6-digit pickup verification input",
+        "Server-side JWT & order ownership validation",
+        "Order completion & audit state transition",
+      ],
+    },
+  ];
 
   return (
     <InteractiveTiltCard className="group/tilt rounded-3xl">
@@ -247,7 +355,7 @@ function QuickPickCard({
                       href={active.link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)]"
+                      className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-blue-400"
                     >
                       <span>{active.link.label}</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -259,10 +367,10 @@ function QuickPickCard({
           ) : null}
         </div>
 
-        {/* Dedicated Android Applications Subsection */}
+        {/* Dedicated Interactive Android Applications Subsection */}
         <div
           id="quickpick-android"
-          className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 p-5 sm:p-6"
+          className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-5 sm:p-6"
         >
           <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
@@ -274,7 +382,7 @@ function QuickPickCard({
               </h4>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              Two separate React Native + Expo Android applications sharing live inventory, pre-orders, and pickup verification via the centralized NestJS API.
+              Explore the interactive screen flows for both React Native + Expo Android applications sharing live inventory and pickup verification via the centralized NestJS API.
             </p>
           </div>
 
@@ -284,19 +392,11 @@ function QuickPickCard({
               packageName="com.quickpick.customer"
               roleLabel="Customer Mobile App"
               accentColor="blue"
-              description="Built for local shoppers to discover neighborhood stores, inspect live catalog availability, pre-order items, and collect orders with 6-digit pickup verification."
-              screens={[
-                "City & neighborhood shop discovery",
-                "Real-time product stock & cart checkout",
-                "Scheduled pickup & 6-digit verification code",
-              ]}
+              description="Customer-facing Android application for neighborhood shop discovery, live catalog browsing, pre-orders, and 6-digit pickup verification."
+              screens={customerAndroidScreens}
               apkHref="https://expo.dev/artifacts/eas/g3SuCZdwWTvMgDo1n_CAX-INrxWDvrK22C5Eb8_PzAk.apk"
               apkLabel="Download Customer APK"
-              nativeScreenshotPath={
-                assets.quickpickCustomerAndroid
-                  ? "/images/projects/quickpick/customer-android.png"
-                  : undefined
-              }
+              testIdPrefix="quickpick-customer-android"
             />
 
             <AndroidMockup
@@ -304,19 +404,11 @@ function QuickPickCard({
               packageName="com.quickpick.merchant"
               roleLabel="Merchant Mobile App"
               accentColor="indigo"
-              description="Built for shop owners to toggle store status, manage product stock and categories, process incoming pre-orders, and verify customer pickup OTPs at the counter."
-              screens={[
-                "Live incoming pre-order alerts & queue",
-                "Inventory & store availability management",
-                "Order fulfillment & pickup OTP verification",
-              ]}
+              description="Merchant-facing Android application for incoming order management, inventory updates, store availability, and counter pickup OTP verification."
+              screens={merchantAndroidScreens}
               apkHref="https://expo.dev/artifacts/eas/FrWHKcxEsrb9Z-jAwwQ8T2eHO8Me9cPN0YmzuTYUaNI.apk"
               apkLabel="Download Merchant APK"
-              nativeScreenshotPath={
-                assets.quickpickMerchantAndroid
-                  ? "/images/projects/quickpick/merchant-android.png"
-                  : undefined
-              }
+              testIdPrefix="quickpick-merchant-android"
             />
           </div>
         </div>
@@ -352,6 +444,60 @@ function SpendWiseCard({
 }) {
   const webAndRepoLinks = project.links.filter((l) => !l.kind.startsWith("apk"));
 
+  const spendwiseAndroidScreens: AndroidScreenSpec[] = [
+    {
+      id: "sw-dashboard",
+      tabLabel: "Dashboard",
+      screenTitle: "Financial Dashboard",
+      routeFile: "(tabs)/dashboard.tsx",
+      summary: "Personal & shared workspace overview separating Available Budget from Reserved Savings.",
+      modules: [
+        "Personal & Family workspace switcher",
+        "Available Budget vs. Reserved Savings summary",
+        "Category breakdown & monthly bar charts",
+      ],
+      nativeScreenshotPath: assets.spendwiseAndroid
+        ? "/images/projects/spendwise/android-app.png"
+        : undefined,
+    },
+    {
+      id: "sw-transactions",
+      tabLabel: "Ledger",
+      screenTitle: "Income & Expenses",
+      routeFile: "(tabs)/transactions.tsx",
+      summary: "Filterable income and expense transaction tracking in INR formatting.",
+      modules: [
+        "Create, edit & filter income/expense records",
+        "Category, type & date-range filtering",
+        "Supabase Storage receipt attachment support",
+      ],
+    },
+    {
+      id: "sw-budgets",
+      tabLabel: "Budgets",
+      screenTitle: "Budget Overview",
+      routeFile: "(tabs)/budgets.tsx",
+      summary: "Monthly overall spending cap and per-category budget threshold alerts.",
+      modules: [
+        "Overall monthly spending budget cap",
+        "Category-level limits without double-counting",
+        "Healthy / warning / exceeded alert states",
+      ],
+    },
+    {
+      id: "sw-insights",
+      tabLabel: "Insights",
+      screenTitle: "Analytics & Gemini AI",
+      routeFile: "(tabs)/analytics.tsx · insights.tsx",
+      summary: "Visual spending analytics paired with server-side Google Gemini recommendations.",
+      modules: [
+        "Server-side POST /api/ai/insights orchestration",
+        "Spending pattern summaries & savings tips",
+        "Protected by Supabase Auth & PostgreSQL RLS",
+      ],
+    },
+  ];
+
   return (
     <InteractiveTiltCard className="group/tilt rounded-3xl">
       <article
@@ -360,7 +506,7 @@ function SpendWiseCard({
         className="surface-card rounded-3xl p-6 sm:p-8"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-[var(--accent-primary)]">
+          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-blue-400">
             PROJECT {project.index}
           </span>
           <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -375,9 +521,8 @@ function SpendWiseCard({
           {project.tagline}
         </p>
 
-        {/* Dual-Platform Showcase: Web Application + Android Application */}
+        {/* Dual-Platform Showcase: Web Application + SpendWise AI Android App */}
         <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
-          {/* Web Application Column */}
           <div className="min-w-0 space-y-4 lg:col-span-7">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-semibold text-[var(--text-primary)]">
@@ -432,10 +577,9 @@ function SpendWiseCard({
             <ProjectLinksBar links={webAndRepoLinks} />
           </div>
 
-          {/* Android Application Column */}
           <div className="min-w-0 space-y-3 lg:col-span-5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-tech text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 font-tech text-xs font-semibold text-emerald-300">
                 <AndroidIcon className="h-3.5 w-3.5" />
                 Android Application
               </span>
@@ -445,24 +589,15 @@ function SpendWiseCard({
             </div>
 
             <AndroidMockup
-              appName="SpendWise AI Mobile"
+              appName="SpendWise AI Android App"
               packageName="com.satwikabehara99.spendwiseai"
               roleLabel="Android Companion"
               accentColor="emerald"
-              description="Cross-platform mobile companion synced to the same Supabase PostgreSQL workspace for on-the-go expense logging, budget checks, and AI insights."
-              screens={[
-                "Income & expense ledger with INR formatting",
-                "Monthly & category budget threshold tracking",
-                "Available budget & reserved savings overview",
-                "Server-side Google Gemini spending insights",
-              ]}
+              description="Cross-platform mobile client synced to the same Supabase PostgreSQL workspace for expense logging, budget tracking, analytics, and Gemini AI insights."
+              screens={spendwiseAndroidScreens}
               apkHref="https://expo.dev/artifacts/eas/kbHhoWWXYLG5Ka42Ql2_7kuphTfIMOiOKd1bspgNqHk.apk"
               apkLabel="Download Android APK"
-              nativeScreenshotPath={
-                assets.spendwiseAndroid
-                  ? "/images/projects/spendwise/android-app.png"
-                  : undefined
-              }
+              testIdPrefix="spendwise-android"
             />
           </div>
         </div>
@@ -490,7 +625,7 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-[var(--accent-primary)]">
+            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-blue-400">
               PROJECT {project.index}
             </span>
             <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -618,7 +753,7 @@ function StandardProjectCard({ project }: { project: FeaturedProject }) {
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-[var(--accent-primary)]">
+            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-blue-400">
               PROJECT {project.index}
             </span>
             <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
@@ -627,7 +762,7 @@ function StandardProjectCard({ project }: { project: FeaturedProject }) {
           </div>
 
           {project.accessBadge ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 font-tech text-xs font-medium text-amber-700 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1 font-tech text-xs font-medium text-amber-300">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               {project.accessBadge}
             </span>
@@ -691,7 +826,7 @@ function StandardProjectCard({ project }: { project: FeaturedProject }) {
                 </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-5 lg:col-span-5">
+              <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-5 lg:col-span-5">
                 <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                   RAG Chatbot Pipeline
                 </p>
@@ -711,7 +846,7 @@ function StandardProjectCard({ project }: { project: FeaturedProject }) {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)]/40">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary-soft)] font-tech text-xs font-bold text-[var(--accent-primary)]">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary-soft)] font-tech text-xs font-bold text-blue-400">
                             {stage.step}
                           </span>
                           <span className="text-sm font-semibold text-[var(--text-primary)]">
@@ -799,7 +934,7 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
   return (
     <section
       id="projects"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/40 py-16 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

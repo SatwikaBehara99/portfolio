@@ -182,7 +182,7 @@ export function ContactSection() {
                     Curriculum Vitae
                   </p>
                   <h3 className="mt-0.5 text-lg font-bold text-[var(--text-primary)]">
-                    Resume (2-Page PDF)
+                    Resume
                   </h3>
                 </div>
                 <FileText className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
@@ -322,7 +322,7 @@ export function ContactSection() {
               {status.kind === "success" && (
                 <div
                   role="status"
-                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-sm text-emerald-700 dark:text-emerald-300"
+                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/15 p-3.5 text-sm text-emerald-300"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{status.text}</span>
@@ -332,7 +332,7 @@ export function ContactSection() {
               {status.kind === "error" && (
                 <div
                   role="alert"
-                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-sm text-rose-700 dark:text-rose-300"
+                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/15 p-3.5 text-sm text-rose-300"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{status.text}</span>

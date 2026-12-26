@@ -5,7 +5,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { ScrollProgressBar } from "./MotionPrimitives";
-import { ThemeToggle } from "./ThemeProvider";
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "#about" },
@@ -74,7 +73,7 @@ export function Navbar() {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           scrolled
-            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl shadow-xs"
+            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl shadow-md"
             : "border-b border-transparent bg-transparent"
         }`}
       >
@@ -88,7 +87,7 @@ export function Navbar() {
             whileTap={prefersReduced ? undefined : { scale: 0.98 }}
             className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-tech text-xs font-bold tracking-wider text-[var(--accent-primary)] transition-all duration-200 group-hover:border-[var(--accent-primary)] group-hover:shadow-xs">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-tech text-xs font-bold tracking-wider text-[var(--accent-primary)] transition-all duration-200 group-hover:border-[var(--accent-primary)]">
               {PROFILE.monogram}
             </span>
             <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
@@ -125,25 +124,23 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Desktop Actions */}
-          <div className="hidden items-center gap-2.5 md:flex">
+          {/* Desktop Resume Action */}
+          <div className="hidden items-center md:flex">
             <motion.a
               href={RESUME_PATH}
               target="_blank"
               rel="noopener noreferrer"
               whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Resume</span>
             </motion.a>
-            <ThemeToggle />
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex items-center gap-2 md:hidden">
-            <ThemeToggle />
+          {/* Mobile Menu Trigger */}
+          <div className="flex items-center md:hidden">
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -166,7 +163,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
               transition={{ duration: 0.22 }}
-              className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 pb-6 pt-3 shadow-lg md:hidden"
+              className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 pb-6 pt-3 shadow-xl md:hidden"
             >
               <div className="flex flex-col gap-1">
                 {NAV_LINKS.map((link, idx) => {
