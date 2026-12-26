@@ -1,0 +1,361 @@
+"use client";
+
+import React, { useState } from "react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  FileText,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
+import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { Reveal, SectionHeader } from "./MotionPrimitives";
+
+interface FormState {
+  fullName: string;
+  email: string;
+  subject: string;
+  message: string;
+  website: string;
+}
+
+type SubmitStatus =
+  | { kind: "idle" }
+  | { kind: "loading" }
+  | { kind: "success"; text: string }
+  | { kind: "error"; text: string };
+
+const INITIAL_FORM: FormState = {
+  fullName: "",
+  email: "",
+  subject: "",
+  message: "",
+  website: "",
+};
+
+export function ContactSection() {
+  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus({ kind: "loading" });
+
+    if (form.fullName.trim().length < 2) {
+      setStatus({ kind: "error", text: "Please enter your full name (at least 2 characters)." });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setStatus({ kind: "error", text: "Please enter a valid email address." });
+      return;
+    }
+    if (form.subject.trim().length < 3) {
+      setStatus({ kind: "error", text: "Please enter a subject (at least 3 characters)." });
+      return;
+    }
+    if (form.message.trim().length < 10) {
+      setStatus({ kind: "error", text: "Please write a message of at least 10 characters." });
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; message?: string; error?: string }
+        | null;
+
+      if (!response.ok || !data?.ok) {
+        setStatus({
+          kind: "error",
+          text:
+            data?.error ||
+            "Unable to send message right now. Please email satwikabehara99@gmail.com directly.",
+        });
+        return;
+      }
+
+      setStatus({
+        kind: "success",
+        text: data.message || "Message sent successfully!",
+      });
+      setForm(INITIAL_FORM);
+    } catch {
+      setStatus({
+        kind: "error",
+        text: "Network error while sending message. Please try again or email satwikabehara99@gmail.com directly.",
+      });
+    }
+  };
+
+  return (
+    <section id="contact" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Contact & Resume"
+          title="Let's build"
+          accent="something impactful"
+          subtitle="Open to Generative AI, LLM Engineering, and Full-Stack Software Developer opportunities. Reach out directly or send a message below."
+        />
+
+        <div className="grid gap-8 lg:grid-cols-12">
+          {/* Left Info + Resume Card */}
+          <Reveal className="space-y-5 lg:col-span-5">
+            <div className="surface-card rounded-3xl p-6 sm:p-7">
+              <h3 className="text-lg font-bold text-[var(--text-primary)]">
+                Direct Contact
+              </h3>
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                Fastest ways to reach me for interviews, engineering roles, or technical collaborations.
+              </p>
+
+              <div className="mt-5 space-y-3.5 text-sm">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <span className="truncate font-medium text-[var(--text-primary)]">
+                    {PROFILE.email}
+                  </span>
+                </a>
+
+                <a
+                  href="tel:+916303685190"
+                  className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <span className="font-medium text-[var(--text-primary)]">{PROFILE.phone}</span>
+                </a>
+
+                <div className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3">
+                  <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]" aria-hidden="true" />
+                  <span className="text-[var(--text-secondary)]">{PROFILE.location}</span>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  <GitHubIcon className="h-4 w-4" />
+                  <span>GitHub</span>
+                  <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  <LinkedInIcon className="h-4 w-4" />
+                  <span>LinkedIn</span>
+                  <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            {/* Replaceable Resume Card */}
+            <div className="surface-card rounded-3xl p-6 sm:p-7">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="font-tech text-[11px] uppercase tracking-wider text-[var(--accent-secondary)]">
+                    Curriculum Vitae
+                  </span>
+                  <h3 className="mt-1 text-lg font-bold text-[var(--text-primary)]">
+                    Resume PDF
+                  </h3>
+                </div>
+                <FileText className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                View in browser or download the latest PDF copy directly.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <a
+                  href={RESUME_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>View Resume</span>
+                </a>
+                <a
+                  href={RESUME_PATH}
+                  download="Behara-Satwika-Resume.pdf"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right Functional Contact Form */}
+          <Reveal delay={0.08} className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="surface-card rounded-3xl p-6 sm:p-8"
+            >
+              <h3 className="text-xl font-bold text-[var(--text-primary)]">
+                Send a Message
+              </h3>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Messages are validated and delivered server-side directly to {PROFILE.email}.
+              </p>
+
+              {/* Honeypot field for spam bots */}
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+                  >
+                    Full Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="fullName"
+                    type="text"
+                    required
+                    value={form.fullName}
+                    onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
+                    placeholder="Recruiter or Hiring Manager Name"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                    placeholder="you@company.com"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+                >
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  value={form.subject}
+                  onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
+                  placeholder="Generative AI / Full-Stack Opportunity"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+              </div>
+
+              <div className="mt-4">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  rows={5}
+                  value={form.message}
+                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                  placeholder="Tell me about the role, team, or project..."
+                  className="w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+              </div>
+
+              {status.kind === "success" && (
+                <div
+                  role="status"
+                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-sm text-emerald-700 dark:text-emerald-300"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{status.text}</span>
+                </div>
+              )}
+
+              {status.kind === "error" && (
+                <div
+                  role="alert"
+                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-sm text-rose-700 dark:text-rose-300"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{status.text}</span>
+                </div>
+              )}
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-xs text-[var(--text-muted)]">
+                  Protected with Zod validation &amp; spam filtering.
+                </p>
+                <button
+                  type="submit"
+                  disabled={status.kind === "loading"}
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-65"
+                >
+                  {status.kind === "loading" ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Send Message</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

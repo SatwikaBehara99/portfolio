@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Behara Satwika — Developer Portfolio
 
-## Getting Started
+Personal portfolio for **Behara Satwika** (`Generative AI & LLM Developer | Full-Stack Developer`), built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide Icons**, and **Resend**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Key Features
+
+- **Editorial-Tech Design System** with persisted **Light & Dark Themes** (`localStorage` + system preference fallback, zero FOUC).
+- **Exact Featured Project Order (01 → 05)**:
+  1. **QuickPick** — Integrated Local Commerce & Pre-Order Ecosystem (Customer Web, Merchant Portal, Admin Console, Customer & Merchant Android APKs, shared NestJS + PostgreSQL backend).
+  2. **SpendWise AI** — AI-Powered Personal Finance Platform (Next.js Web + React Native Android APK + Supabase RLS + Google Gemini insights).
+  3. **BuyBasket** — Full-Stack E-Commerce Platform (Next.js, Prisma ORM, NextAuth.js, variant pricing, coupons, admin analytics).
+  4. **AI-Driven Learning Management System** — Collaborative Academic Team Project (`Repository Access Restricted`) with an interactive **RAG Pipeline Architecture Diagram** (`Multer` → `pdf-parse` → `Chunking` → `Gemini Embeddings` → `pgvector HNSW` → `Context-Grounded Generation`).
+  5. **Mental Health Emotion Detector** — NLP & Supervised ML Streamlit application with non-diagnosis notice.
+- **Additional Engineering Work** section highlighting internal engineering contributions at **Jiff Bike** (`Jiff CRM` and `Jiff Bike Rental Platform`).
+- **Replaceable Resume PDF System** at `public/resume/Behara-Satwika-Resume.pdf` with `no-cache, no-store, must-revalidate` HTTP headers.
+- **Server-Side Contact Form (`POST /api/contact`)** powered by Zod validation, honeypot + rate-limit spam protection, and Resend email delivery.
+- **SEO & Accessibility**: Metadata API, dynamic Open Graph image (`src/app/opengraph-image.tsx`), SVG icon (`src/app/icon.svg`), `sitemap.xml`, `robots.txt`, keyboard navigation, and `prefers-reduced-motion` support.
+
+---
+
+## Replaceable Resume Workflow (Zero Code Changes)
+
+All View/Download Resume buttons across the Navigation bar, Hero section, About section, Contact section, and Footer point to:
+
+```text
+/resume/Behara-Satwika-Resume.pdf
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To update your resume at any time:
+1. Export your new resume as a PDF.
+2. Replace `public/resume/Behara-Satwika-Resume.pdf` using the **exact same filename**.
+3. Commit and deploy (or restart local server). Both `next.config.ts` and `vercel.json` configure `Cache-Control: no-cache, no-store, max-age=0, must-revalidate` on `/resume/*` so visitors never receive an outdated cached PDF.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contact Form Setup (Resend)
 
-## Learn More
+The contact endpoint (`src/app/api/contact/route.ts`) sends emails server-side to `satwikabehara99@gmail.com` via **Resend**.
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a free account at [resend.com](https://resend.com) and generate an API key.
+2. Copy `.env.example` to `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Fill in your credentials in `.env.local`:
+   ```env
+   RESEND_API_KEY=re_xxxxxxxxxxxxx
+   CONTACT_FROM_EMAIL="Portfolio Contact <onboarding@resend.dev>"
+   CONTACT_TO_EMAIL=satwikabehara99@gmail.com
+   NEXT_PUBLIC_SITE_URL=https://your-domain.vercel.app
+   ```
+4. For production custom-domain sending, verify your domain in the Resend dashboard and update `CONTACT_FROM_EMAIL` (e.g., `Portfolio <hello@yourdomain.com>`).
+5. In Vercel Project Settings → **Environment Variables**, add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and `NEXT_PUBLIC_SITE_URL`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> If `RESEND_API_KEY` is not set, `POST /api/contact` returns HTTP `503` with a clear configuration message rather than faking delivery.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Local Development & Verification
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Install dependencies
+npm install
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Run development server
+npm run dev
+
+# Run ESLint & TypeScript checks
+npm run lint
+npx tsc --noEmit
+
+# Build & run production server
+npm run build
+npm run start
+```
+
+---
+
+## Deployment (Vercel)
+
+1. Push the `main` branch to GitHub.
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. Framework preset is auto-detected as **Next.js**.
+4. Configure the environment variables from `.env.example`.
+5. Deploy — `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, `/resume/Behara-Satwika-Resume.pdf`, and `/api/contact` are all handled natively.
