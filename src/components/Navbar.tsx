@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
-import { ThemeToggle } from "./ThemeProvider";
+import { ScrollProgressBar } from "./MotionPrimitives";
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "#about" },
@@ -65,138 +65,151 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
-      <nav
-        aria-label="Primary Navigation"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+    <>
+      <ScrollProgressBar />
+      <motion.header
+        initial={prefersReduced ? false : { y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          scrolled
+            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl shadow-md"
+            : "border-b border-transparent bg-transparent"
+        }`}
       >
-        <a
-          href="#hero"
-          className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+        <nav
+          aria-label="Primary Navigation"
+          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-tech text-xs font-bold tracking-wider text-[var(--accent-primary)] transition-transform duration-200 group-hover:scale-105">
-            {PROFILE.monogram}
-          </span>
-          <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
-            {PROFILE.name}
-          </span>
-        </a>
-
-        {/* Desktop Links */}
-        <div className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeId === link.id;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-[var(--text-primary)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <motion.span
-                    layoutId={prefersReduced ? undefined : "nav-active-pill"}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent-primary)]"
-                  />
-                )}
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Desktop Actions */}
-        <div className="hidden items-center gap-2.5 md:flex">
-          <a
-            href={RESUME_PATH}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-all hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+          <motion.a
+            href="#hero"
+            whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+            whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+            className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
           >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Resume</span>
-          </a>
-          <ThemeToggle />
-        </div>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-tech text-xs font-bold tracking-wider text-[var(--accent-primary)] transition-all duration-200 group-hover:border-[var(--accent-primary)]">
+              {PROFILE.monogram}
+            </span>
+            <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
+              {PROFILE.name}
+            </span>
+          </motion.a>
 
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
-          >
-            {mobileOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
-          </button>
-        </div>
-      </nav>
+          {/* Desktop Links */}
+          <div className="hidden items-center gap-1 md:flex">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeId === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={`group relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <span className="relative z-10">{link.label}</span>
+                  {isActive ? (
+                    <motion.span
+                      layoutId={prefersReduced ? undefined : "nav-active-pill"}
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent-primary)]"
+                    />
+                  ) : (
+                    <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[var(--border-strong)] transition-transform duration-200 group-hover:scale-x-100" />
+                  )}
+                </a>
+              );
+            })}
+          </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-nav-drawer"
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 pb-6 pt-3 shadow-lg md:hidden"
-          >
-            <div className="flex flex-col gap-1">
-              {NAV_LINKS.map((link) => {
-                const isActive = activeId === link.id;
-                return (
+          {/* Desktop Resume Action */}
+          <div className="hidden items-center md:flex">
+            <motion.a
+              href={RESUME_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Resume</span>
+            </motion.a>
+          </div>
+
+          {/* Mobile Menu Trigger */}
+          <div className="flex items-center md:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
+            >
+              {mobileOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              id="mobile-nav-drawer"
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.22 }}
+              className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 pb-6 pt-3 shadow-xl md:hidden"
+            >
+              <div className="flex flex-col gap-1">
+                {NAV_LINKS.map((link, idx) => {
+                  const isActive = activeId === link.id;
+                  return (
+                    <motion.a
+                      key={link.id}
+                      href={link.href}
+                      initial={prefersReduced ? false : { opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.03 }}
+                      onClick={() => setMobileOpen(false)}
+                      className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {link.label}
+                    </motion.a>
+                  );
+                })}
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-3">
                   <a
-                    key={link.id}
-                    href={link.href}
+                    href={RESUME_PATH}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-                    }`}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
                   >
-                    {link.label}
+                    <FileText className="h-4 w-4" aria-hidden="true" />
+                    View Resume
                   </a>
-                );
-              })}
-              <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-3">
-                <a
-                  href={RESUME_PATH}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  View Resume
-                </a>
-                <a
-                  href="#contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex flex-1 items-center justify-center rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-white"
-                >
-                  Let&apos;s Connect
-                </a>
+                  <a
+                    href="#contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex flex-1 items-center justify-center rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-white"
+                  >
+                    Let&apos;s Connect
+                  </a>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.header>
+    </>
   );
 }

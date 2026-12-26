@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
   CheckCircle2,
@@ -13,8 +14,8 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Reveal, SectionHeader } from "./MotionPrimitives";
 
 interface FormState {
@@ -42,6 +43,7 @@ const INITIAL_FORM: FormState = {
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
+  const prefersReduced = useReducedMotion();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -99,44 +101,45 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24">
+    <section id="contact" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Contact & Resume"
-          title="Let's build"
-          accent="something impactful"
-          subtitle="Open to Generative AI, LLM Engineering, and Full-Stack Software Developer opportunities. Reach out directly or send a message below."
+          title="Get in touch"
+          subtitle="Open to Generative AI, LLM Engineering, and Full-Stack Developer opportunities. Send a message below or connect directly."
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left Info + Resume Card */}
-          <Reveal className="space-y-5 lg:col-span-5">
-            <div className="surface-card rounded-3xl p-6 sm:p-7">
+          {/* Direct Contact + Resume */}
+          <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-5">
+            <div className="surface-card rounded-2xl p-6">
               <h3 className="text-lg font-bold text-[var(--text-primary)]">
                 Direct Contact
               </h3>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                Fastest ways to reach me for interviews, engineering roles, or technical collaborations.
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Reach out directly for interviews, engineering roles, or project discussions.
               </p>
 
-              <div className="mt-5 space-y-3.5 text-sm">
-                <a
+              <div className="mt-4 space-y-2.5 text-sm">
+                <motion.a
                   href={`mailto:${PROFILE.email}`}
+                  whileHover={prefersReduced ? undefined : { x: 3 }}
                   className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
                   <span className="truncate font-medium text-[var(--text-primary)]">
                     {PROFILE.email}
                   </span>
-                </a>
+                </motion.a>
 
-                <a
+                <motion.a
                   href="tel:+916303685190"
+                  whileHover={prefersReduced ? undefined : { x: 3 }}
                   className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
                   <span className="font-medium text-[var(--text-primary)]">{PROFILE.phone}</span>
-                </a>
+                </motion.a>
 
                 <div className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]" aria-hidden="true" />
@@ -144,83 +147,89 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <a
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <motion.a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
                   <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </a>
-                <a
+                </motion.a>
+                <motion.a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
                   <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </a>
+                </motion.a>
               </div>
             </div>
 
-            {/* Replaceable Resume Card */}
-            <div className="surface-card rounded-3xl p-6 sm:p-7">
-              <div className="flex items-start justify-between gap-3">
+            <div className="surface-card rounded-2xl p-6">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <span className="font-tech text-[11px] uppercase tracking-wider text-[var(--accent-secondary)]">
+                  <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                     Curriculum Vitae
-                  </span>
-                  <h3 className="mt-1 text-lg font-bold text-[var(--text-primary)]">
-                    Resume PDF
+                  </p>
+                  <h3 className="mt-0.5 text-lg font-bold text-[var(--text-primary)]">
+                    Resume
                   </h3>
                 </div>
                 <FileText className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                View in browser or download the latest PDF copy directly.
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                View in browser or download the latest PDF directly.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
-                <a
+                <motion.a
                   href={RESUME_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
                 >
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>View Resume</span>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
                   href={RESUME_PATH}
                   download="Behara-Satwika-Resume.pdf"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95"
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  className="btn-shimmer inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download Resume</span>
-                </a>
+                </motion.a>
               </div>
             </div>
           </Reveal>
 
-          {/* Right Functional Contact Form */}
-          <Reveal delay={0.08} className="lg:col-span-7">
+          {/* Contact Form */}
+          <Reveal direction="left" delay={0.08} className="min-w-0 lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="surface-card rounded-3xl p-6 sm:p-8"
+              className="surface-card rounded-2xl p-6 sm:p-8"
             >
               <h3 className="text-xl font-bold text-[var(--text-primary)]">
                 Send a Message
               </h3>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                Messages are validated and delivered server-side directly to {PROFILE.email}.
+                Validated server-side and delivered directly to {PROFILE.email}.
               </p>
 
-              {/* Honeypot field for spam bots */}
               <input
                 type="text"
                 name="website"
@@ -232,7 +241,7 @@ export function ContactSection() {
                 className="hidden"
               />
 
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -247,8 +256,8 @@ export function ContactSection() {
                     required
                     value={form.fullName}
                     onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
-                    placeholder="Recruiter or Hiring Manager Name"
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                    placeholder="Your Name"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
 
@@ -267,7 +276,7 @@ export function ContactSection() {
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -287,7 +296,7 @@ export function ContactSection() {
                   value={form.subject}
                   onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
                   placeholder="Generative AI / Full-Stack Opportunity"
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
 
@@ -305,15 +314,15 @@ export function ContactSection() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                  placeholder="Tell me about the role, team, or project..."
-                  className="w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  placeholder="Share details about the role, team, or project..."
+                  className="w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
 
               {status.kind === "success" && (
                 <div
                   role="status"
-                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-sm text-emerald-700 dark:text-emerald-300"
+                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/15 p-3.5 text-sm text-emerald-300"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{status.text}</span>
@@ -323,21 +332,23 @@ export function ContactSection() {
               {status.kind === "error" && (
                 <div
                   role="alert"
-                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-sm text-rose-700 dark:text-rose-300"
+                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-500/15 p-3.5 text-sm text-rose-300"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{status.text}</span>
                 </div>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-[var(--text-muted)]">
                   Protected with Zod validation &amp; spam filtering.
                 </p>
-                <button
+                <motion.button
                   type="submit"
                   disabled={status.kind === "loading"}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-65"
+                  whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   {status.kind === "loading" ? (
                     <>
@@ -350,7 +361,7 @@ export function ContactSection() {
                       <span>Send Message</span>
                     </>
                   )}
-                </button>
+                </motion.button>
               </div>
             </form>
           </Reveal>

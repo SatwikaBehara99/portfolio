@@ -6,7 +6,9 @@ Personal portfolio for **Behara Satwika** (`Generative AI & LLM Developer | Full
 
 ## Key Features
 
-- **Editorial-Tech Design System** with persisted **Light & Dark Themes** (`localStorage` + system preference fallback, zero FOUC).
+- **Unified Dark Design System** with cohesive charcoal/navy surfaces, restrained cobalt-blue accents, and Framer Motion choreography (`prefers-reduced-motion` aware).
+- **Continuous Technology Ticker & Categorized Skills** featuring three infinite horizontal marquee rows alongside a compact categorized stack.
+- **Interactive Android Product Showcases** for QuickPick (Customer App + Merchant App) and SpendWise AI (Android Companion) with clickable screen galleries and APK download buttons.
 - **Exact Featured Project Order (01 → 05)**:
   1. **QuickPick** — Integrated Local Commerce & Pre-Order Ecosystem (Customer Web, Merchant Portal, Admin Console, Customer & Merchant Android APKs, shared NestJS + PostgreSQL backend).
   2. **SpendWise AI** — AI-Powered Personal Finance Platform (Next.js Web + React Native Android APK + Supabase RLS + Google Gemini insights).
