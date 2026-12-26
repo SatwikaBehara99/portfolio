@@ -101,7 +101,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
 
           <motion.h1
             {...fadeUp(0.12)}
-            className="mt-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[3.15rem] lg:leading-[1.12]"
+            className="type-hero mt-3 font-bold text-[var(--text-primary)]"
           >
             {PROFILE.heroHeading}
           </motion.h1>

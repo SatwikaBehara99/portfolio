@@ -18,12 +18,11 @@ export function About() {
           eyebrow="About Me"
           title="Engineering intelligent AI systems and complete full-stack products"
           subtitle="Combining Generative AI, Retrieval-Augmented Generation, full-stack web architecture, and cross-platform Android engineering."
-          prominent
         />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-6">
-            <p className="text-lg font-semibold leading-snug text-[var(--text-primary)] sm:text-xl">
+            <p className="type-body-lead font-semibold text-[var(--text-primary)]">
               {PROFILE.aboutLead}
             </p>
 
@@ -69,7 +68,7 @@ export function About() {
                     <div className="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                    <h3 className="type-card font-bold text-[var(--text-primary)]">
                       {pillar.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">

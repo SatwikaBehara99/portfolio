@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
+  Copy,
   Download,
   ExternalLink,
   FileText,
@@ -43,7 +45,18 @@ const INITIAL_FORM: FormState = {
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const prefersReduced = useReducedMotion();
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard permissions are denied
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -113,24 +126,50 @@ export function ContactSection() {
           {/* Direct Contact + Resume */}
           <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-5">
             <div className="surface-card rounded-2xl p-6">
-              <h3 className="text-lg font-bold text-[var(--text-primary)]">
-                Direct Contact
-              </h3>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="type-card font-bold text-[var(--text-primary)]">
+                  Direct Contact
+                </h3>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  Available for Roles
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
                 Reach out directly for interviews, engineering roles, or project discussions.
               </p>
 
               <div className="mt-4 space-y-2.5 text-sm">
-                <motion.a
-                  href={`mailto:${PROFILE.email}`}
-                  whileHover={prefersReduced ? undefined : { x: 3 }}
-                  className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
-                  <span className="truncate font-medium text-[var(--text-primary)]">
-                    {PROFILE.email}
-                  </span>
-                </motion.a>
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="flex min-w-0 flex-1 items-center gap-3"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                    <span className="truncate font-medium text-[var(--text-primary)]">
+                      {PROFILE.email}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    title="Copy email address"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-tech text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-blue-400 hover:text-white"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                        <span className="text-emerald-300">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 <motion.a
                   href="tel:+916303685190"
