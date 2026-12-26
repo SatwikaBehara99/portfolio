@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Cpu, Database, Layers, Smartphone } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { Reveal, SectionHeader, StaggerContainer, StaggerItem } from "./MotionPrimitives";
@@ -8,6 +9,8 @@ import { Reveal, SectionHeader, StaggerContainer, StaggerItem } from "./MotionPr
 const PILLAR_ICONS = [Cpu, Layers, Smartphone, Database];
 
 export function About() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section id="about" className="border-b border-[var(--border-subtle)] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -18,7 +21,7 @@ export function About() {
         />
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <Reveal className="min-w-0 space-y-4 lg:col-span-6">
+          <Reveal direction="right" className="min-w-0 space-y-4 lg:col-span-6">
             {PROFILE.aboutParagraphs.map((paragraph, idx) => (
               <p
                 key={idx}
@@ -29,17 +32,19 @@ export function About() {
             ))}
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
+              <motion.a
                 href={RESUME_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
               >
                 View Resume
-              </a>
+              </motion.a>
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-[var(--accent-primary)] transition-colors hover:bg-[var(--accent-primary-soft)]"
+                className="link-underline inline-flex items-center gap-2 px-2 py-2 text-sm font-semibold text-[var(--accent-primary)]"
               >
                 Explore Featured Projects →
               </a>
@@ -51,8 +56,12 @@ export function About() {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
               return (
                 <StaggerItem key={pillar.title}>
-                  <div className="surface-card rounded-2xl p-5">
-                    <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
+                  <motion.div
+                    whileHover={prefersReduced ? undefined : { y: -4 }}
+                    transition={{ duration: 0.22 }}
+                    className="surface-card group rounded-2xl p-5"
+                  >
+                    <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <h3 className="text-base font-semibold text-[var(--text-primary)]">
@@ -61,7 +70,7 @@ export function About() {
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                       {pillar.description}
                     </p>
-                  </div>
+                  </motion.div>
                 </StaggerItem>
               );
             })}

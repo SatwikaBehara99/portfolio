@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   BrainCircuit,
   Code2,
@@ -22,6 +23,8 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
 };
 
 export function Skills() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       id="skills"
@@ -39,27 +42,33 @@ export function Skills() {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             return (
               <StaggerItem key={category.id}>
-                <article className="surface-card rounded-2xl p-5">
+                <motion.article
+                  whileHover={prefersReduced ? undefined : { y: -4 }}
+                  transition={{ duration: 0.22 }}
+                  className="surface-card group rounded-2xl p-5"
+                >
                   <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
                     <h3 className="text-base font-bold text-[var(--text-primary)]">
                       {category.title}
                     </h3>
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
 
                   <ul className="mt-3.5 flex flex-wrap gap-1.5">
                     {category.skills.map((skill) => (
-                      <li
+                      <motion.li
                         key={skill}
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+                        whileHover={prefersReduced ? undefined : { y: -2 }}
+                        transition={{ duration: 0.15 }}
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
                       >
                         {skill}
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
-                </article>
+                </motion.article>
               </StaggerItem>
             );
           })}

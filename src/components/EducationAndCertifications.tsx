@@ -1,11 +1,14 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Award, GraduationCap, MapPin } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION } from "@/data/portfolio";
 import { Reveal, SectionHeader, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 export function EducationAndCertifications() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       id="education"
@@ -28,7 +31,11 @@ export function EducationAndCertifications() {
             <StaggerContainer className="space-y-4">
               {EDUCATION.map((edu) => (
                 <StaggerItem key={edu.institution}>
-                  <article className="surface-card rounded-2xl p-5 sm:p-6">
+                  <motion.article
+                    whileHover={prefersReduced ? undefined : { y: -3 }}
+                    transition={{ duration: 0.22 }}
+                    className="surface-card rounded-2xl p-5 sm:p-6"
+                  >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="flex items-start gap-3">
                         <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
@@ -58,7 +65,7 @@ export function EducationAndCertifications() {
                         {edu.location}
                       </span>
                     </div>
-                  </article>
+                  </motion.article>
                 </StaggerItem>
               ))}
             </StaggerContainer>
@@ -72,8 +79,12 @@ export function EducationAndCertifications() {
 
             <div className="space-y-3">
               {CERTIFICATIONS.map((cert, idx) => (
-                <Reveal key={`${cert.issuer}-${cert.title}`} delay={idx * 0.05}>
-                  <article className="surface-card flex items-start gap-3.5 rounded-2xl p-4 sm:p-5">
+                <Reveal key={`${cert.issuer}-${cert.title}`} direction="left" delay={idx * 0.06}>
+                  <motion.article
+                    whileHover={prefersReduced ? undefined : { x: 3 }}
+                    transition={{ duration: 0.2 }}
+                    className="surface-card flex items-start gap-3.5 rounded-2xl p-4 sm:p-5"
+                  >
                     <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)]">
                       <Award className="h-4 w-4" aria-hidden="true" />
                     </span>
@@ -85,7 +96,7 @@ export function EducationAndCertifications() {
                         {cert.title}
                       </h4>
                     </div>
-                  </article>
+                  </motion.article>
                 </Reveal>
               ))}
             </div>

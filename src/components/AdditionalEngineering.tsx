@@ -1,11 +1,14 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Building2, CheckCircle2 } from "lucide-react";
 import { ADDITIONAL_ENGINEERING } from "@/data/portfolio";
 import { SectionHeader, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 export function AdditionalEngineering() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       id="additional-work"
@@ -21,7 +24,11 @@ export function AdditionalEngineering() {
         <StaggerContainer className="grid gap-6 lg:grid-cols-2">
           {ADDITIONAL_ENGINEERING.map((item) => (
             <StaggerItem key={item.id}>
-              <article className="surface-card flex h-full flex-col rounded-2xl p-6 sm:p-7">
+              <motion.article
+                whileHover={prefersReduced ? undefined : { y: -4 }}
+                transition={{ duration: 0.22 }}
+                className="surface-card flex h-full flex-col rounded-2xl p-6 sm:p-7"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-medium text-[var(--accent-primary)]">
                     <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -67,7 +74,7 @@ export function AdditionalEngineering() {
                     </span>
                   ))}
                 </div>
-              </article>
+              </motion.article>
             </StaggerItem>
           ))}
         </StaggerContainer>

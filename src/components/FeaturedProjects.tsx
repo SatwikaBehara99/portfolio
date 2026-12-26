@@ -7,18 +7,23 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  Download,
   ExternalLink,
   Globe,
   Lock,
   Monitor,
   ShieldAlert,
-  Smartphone,
   Store,
 } from "lucide-react";
 import { FEATURED_PROJECTS, FeaturedProject, ProjectLink } from "@/data/portfolio";
+import { AndroidIcon, AndroidMockup } from "./AndroidMockup";
 import { GitHubIcon } from "./BrandIcons";
-import { Reveal, SectionHeader } from "./MotionPrimitives";
+import {
+  EASE_CURVE,
+  ImageClipReveal,
+  InteractiveTiltCard,
+  Reveal,
+  SectionHeader,
+} from "./MotionPrimitives";
 
 export interface OptionalProjectAssets {
   quickpickCustomerAndroid: boolean;
@@ -34,7 +39,7 @@ function getLinkIcon(kind: ProjectLink["kind"]) {
     case "apk":
     case "apk-customer":
     case "apk-merchant":
-      return Download;
+      return AndroidIcon;
     case "merchant":
       return Store;
     case "admin":
@@ -45,6 +50,7 @@ function getLinkIcon(kind: ProjectLink["kind"]) {
 }
 
 function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
+  const prefersReduced = useReducedMotion();
   if (links.length === 0) return null;
 
   return (
@@ -54,23 +60,25 @@ function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
         const isPrimary = idx === 0;
         const isApk = link.kind.startsWith("apk");
         return (
-          <a
+          <motion.a
             key={link.label}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all hover:-translate-y-0.5 sm:text-sm ${
+            whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
+            whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               isPrimary
-                ? "bg-[var(--accent-primary)] text-white shadow-sm hover:opacity-95"
+                ? "btn-shimmer bg-[var(--accent-primary)] text-white shadow-sm hover:opacity-95"
                 : isApk
-                  ? "border border-[var(--accent-secondary)]/35 bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] hover:border-[var(--accent-secondary)]"
+                  ? "btn-shimmer border border-[var(--accent-secondary)]/40 bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] hover:border-[var(--accent-secondary)]"
                   : "border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
             <span>{link.label}</span>
             <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-          </a>
+          </motion.a>
         );
       })}
     </div>
@@ -89,7 +97,7 @@ function BrowserFrame({
   aspectClass?: string;
 }) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] shadow-sm">
+    <div className="group/img min-w-0 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] shadow-sm transition-shadow hover:shadow-md">
       <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2">
         <div className="flex shrink-0 items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
@@ -102,13 +110,13 @@ function BrowserFrame({
           </span>
         ) : null}
       </div>
-      <div className={`relative ${aspectClass} w-full bg-[var(--bg-subtle)]`}>
+      <div className={`relative ${aspectClass} w-full overflow-hidden bg-[var(--bg-subtle)]`}>
         <Image
           src={src}
           alt={alt}
           fill
           sizes="(max-width: 1024px) 92vw, 620px"
-          className="object-cover object-top"
+          className="object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
         />
       </div>
     </div>
@@ -122,250 +130,53 @@ function QuickPickCard({
   project: FeaturedProject;
   assets: OptionalProjectAssets;
 }) {
-  const surfaces = project.surfaces || [];
-  const [activeId, setActiveId] = useState(surfaces[0]?.id || "customer-web");
+  const webSurfaces = (project.surfaces || []).filter((s) => Boolean(s.imagePath));
+  const [activeId, setActiveId] = useState(webSurfaces[0]?.id || "customer-web");
   const prefersReduced = useReducedMotion();
-  const active = surfaces.find((s) => s.id === activeId) || surfaces[0];
+  const active = webSurfaces.find((s) => s.id === activeId) || webSurfaces[0];
+
+  const webAndRepoLinks = project.links.filter((l) => !l.kind.startsWith("apk"));
 
   return (
-    <article
-      id={project.slug}
-      data-project-order="1"
-      className="surface-card rounded-3xl border-[var(--accent-primary)]/30 p-6 sm:p-8"
-    >
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 lg:flex-row lg:items-end">
-        <div className="max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[var(--accent-primary)] px-3 py-1 font-tech text-xs font-bold text-white">
-              PROJECT {project.index}
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-              {project.category}
-            </span>
+    <InteractiveTiltCard className="group/tilt rounded-3xl">
+      <article
+        id={project.slug}
+        data-project-order="1"
+        className="surface-card rounded-3xl border-[var(--accent-primary)]/30 p-6 sm:p-8"
+      >
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[var(--accent-primary)] px-3 py-1 font-tech text-xs font-bold text-white">
+                PROJECT {project.index}
+              </span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                {project.category}
+              </span>
+            </div>
+            <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              {project.title}
+            </h3>
+            <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)]">
+              {project.tagline}
+            </p>
           </div>
-          <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            {project.title}
-          </h3>
-          <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)]">
-            {project.tagline}
-          </p>
-        </div>
-      </div>
-
-      {/* Interactive Surface Tabs */}
-      <div className="mt-6">
-        <div
-          role="tablist"
-          aria-label="QuickPick Application Surfaces"
-          className="flex flex-wrap gap-2"
-        >
-          {surfaces.map((surface) => {
-            const selected = surface.id === activeId;
-            return (
-              <button
-                key={surface.id}
-                role="tab"
-                type="button"
-                aria-selected={selected}
-                onClick={() => setActiveId(surface.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                  selected
-                    ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {surface.id === "mobile-ecosystem" ? (
-                  <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>{surface.label}</span>
-              </button>
-            );
-          })}
         </div>
 
-        {active && (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.id}
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-center"
-            >
-              <div className="min-w-0 lg:col-span-7">
-                {active.imagePath ? (
-                  <BrowserFrame
-                    src={active.imagePath}
-                    alt={active.imageAlt || active.title}
-                    caption={active.link?.href.replace("https://", "")}
-                  />
-                ) : (
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-tech text-xs font-bold text-[var(--accent-primary)]">
-                          CUSTOMER ANDROID APP
-                        </span>
-                        <Smartphone className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                      </div>
-                      {assets.quickpickCustomerAndroid ? (
-                        <div className="relative mx-auto mt-3 aspect-[9/16] max-w-[180px] overflow-hidden rounded-xl border border-[var(--border-strong)]">
-                          <Image
-                            src="/images/projects/quickpick/customer-android.png"
-                            alt="QuickPick Customer Android screen"
-                            fill
-                            sizes="200px"
-                            className="object-cover object-top"
-                          />
-                        </div>
-                      ) : (
-                        <div className="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
-                          <p className="font-semibold text-[var(--text-primary)]">
-                            com.quickpick.customer
-                          </p>
-                          <p>Shop discovery, live inventory browsing, pre-order checkout, and 6-digit pickup codes.</p>
-                          <a
-                            href="https://expo.dev/artifacts/eas/g3SuCZdwWTvMgDo1n_CAX-INrxWDvrK22C5Eb8_PzAk.apk"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 pt-1 font-semibold text-[var(--accent-primary)] hover:underline"
-                          >
-                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                            Download Customer APK
-                          </a>
-                        </div>
-                      )}
-                    </div>
+        {/* Web Portals Showcase */}
+        <div className="mt-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="font-tech text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Web Ecosystem (Customer · Merchant · Admin)
+            </p>
+          </div>
 
-                    <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-tech text-xs font-bold text-[var(--accent-secondary)]">
-                          MERCHANT ANDROID APP
-                        </span>
-                        <Store className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden="true" />
-                      </div>
-                      {assets.quickpickMerchantAndroid ? (
-                        <div className="relative mx-auto mt-3 aspect-[9/16] max-w-[180px] overflow-hidden rounded-xl border border-[var(--border-strong)]">
-                          <Image
-                            src="/images/projects/quickpick/merchant-android.png"
-                            alt="QuickPick Merchant Android screen"
-                            fill
-                            sizes="200px"
-                            className="object-cover object-top"
-                          />
-                        </div>
-                      ) : (
-                        <div className="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
-                          <p className="font-semibold text-[var(--text-primary)]">
-                            com.quickpick.merchant
-                          </p>
-                          <p>Incoming order alerts, catalog &amp; stock updates, fulfillment states, and pickup OTP checks.</p>
-                          <a
-                            href="https://expo.dev/artifacts/eas/FrWHKcxEsrb9Z-jAwwQ8T2eHO8Me9cPN0YmzuTYUaNI.apk"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 pt-1 font-semibold text-[var(--accent-secondary)] hover:underline"
-                          >
-                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                            Download Merchant APK
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="min-w-0 space-y-4 lg:col-span-5">
-                <h4 className="text-xl font-bold text-[var(--text-primary)]">{active.title}</h4>
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {active.description}
-                </p>
-                <ul className="space-y-2">
-                  {active.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm text-[var(--text-secondary)]"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                {active.link ? (
-                  <a
-                    href={active.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] hover:underline"
-                  >
-                    <span>{active.link.label}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                ) : null}
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        )}
-      </div>
-
-      <div className="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-5">
-        <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-        <ProjectLinksBar links={project.links} />
-      </div>
-    </article>
-  );
-}
-
-function MultiSurfaceProjectCard({ project }: { project: FeaturedProject }) {
-  const surfaces = project.surfaces || [];
-  const [activeId, setActiveId] = useState(surfaces[0]?.id || "");
-  const active = surfaces.find((s) => s.id === activeId) || surfaces[0];
-
-  return (
-    <article
-      id={project.slug}
-      data-project-order={Number(project.index)}
-      className="surface-card rounded-3xl p-6 sm:p-8"
-    >
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-[var(--accent-primary)]">
-          PROJECT {project.index}
-        </span>
-        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-          {project.category}
-        </span>
-      </div>
-
-      <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-        {project.title}
-      </h3>
-      <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-        {project.tagline}
-      </p>
-
-      <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
-        <div className="min-w-0 space-y-3 lg:col-span-6">
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={`${project.shortTitle} views`}>
-            {surfaces.map((surface) => {
+          <div
+            role="tablist"
+            aria-label="QuickPick Web Surfaces"
+            className="flex flex-wrap gap-2"
+          >
+            {webSurfaces.map((surface) => {
               const selected = surface.id === activeId;
               return (
                 <button
@@ -374,48 +185,147 @@ function MultiSurfaceProjectCard({ project }: { project: FeaturedProject }) {
                   type="button"
                   aria-selected={selected}
                   onClick={() => setActiveId(surface.id)}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                     selected
-                      ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white"
+                      ? "border-[var(--accent-primary)] text-white"
                       : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  {surface.label}
+                  {selected ? (
+                    <motion.span
+                      layoutId={prefersReduced ? undefined : "quickpick-web-tab"}
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-[var(--accent-primary)]"
+                    />
+                  ) : null}
+                  <Monitor className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="relative z-10">{surface.label}</span>
                 </button>
               );
             })}
           </div>
 
           {active && active.imagePath ? (
-            <BrowserFrame
-              src={active.imagePath}
-              alt={active.imageAlt || active.title}
-              caption={active.title}
-              aspectClass="aspect-[2.16/1]"
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.26, ease: EASE_CURVE }}
+                className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-center"
+              >
+                <div className="min-w-0 lg:col-span-7">
+                  <BrowserFrame
+                    src={active.imagePath}
+                    alt={active.imageAlt || active.title}
+                    caption={active.link?.href.replace("https://", "")}
+                  />
+                </div>
+
+                <div className="min-w-0 space-y-4 lg:col-span-5">
+                  <h4 className="text-xl font-bold text-[var(--text-primary)]">{active.title}</h4>
+                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {active.description}
+                  </p>
+                  <ul className="space-y-2">
+                    {active.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-sm text-[var(--text-secondary)]"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {active.link ? (
+                    <a
+                      href={active.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)]"
+                    >
+                      <span>{active.link.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           ) : null}
         </div>
 
-        <div className="min-w-0 space-y-4 lg:col-span-6">
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
+        {/* Dedicated Android Applications Subsection */}
+        <div
+          id="quickpick-android"
+          className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 p-5 sm:p-6"
+        >
+          <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                Dedicated Mobile Clients
+              </p>
+              <h4 className="mt-1 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+                Android Applications
+              </h4>
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+              Two separate React Native + Expo Android applications sharing live inventory, pre-orders, and pickup verification via the centralized NestJS API.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            <AndroidMockup
+              appName="QuickPick Customer App"
+              packageName="com.quickpick.customer"
+              roleLabel="Customer Mobile App"
+              accentColor="blue"
+              description="Built for local shoppers to discover neighborhood stores, inspect live catalog availability, pre-order items, and collect orders with 6-digit pickup verification."
+              screens={[
+                "City & neighborhood shop discovery",
+                "Real-time product stock & cart checkout",
+                "Scheduled pickup & 6-digit verification code",
+              ]}
+              apkHref="https://expo.dev/artifacts/eas/g3SuCZdwWTvMgDo1n_CAX-INrxWDvrK22C5Eb8_PzAk.apk"
+              apkLabel="Download Customer APK"
+              nativeScreenshotPath={
+                assets.quickpickCustomerAndroid
+                  ? "/images/projects/quickpick/customer-android.png"
+                  : undefined
+              }
+            />
+
+            <AndroidMockup
+              appName="QuickPick Merchant App"
+              packageName="com.quickpick.merchant"
+              roleLabel="Merchant Mobile App"
+              accentColor="indigo"
+              description="Built for shop owners to toggle store status, manage product stock and categories, process incoming pre-orders, and verify customer pickup OTPs at the counter."
+              screens={[
+                "Live incoming pre-order alerts & queue",
+                "Inventory & store availability management",
+                "Order fulfillment & pickup OTP verification",
+              ]}
+              apkHref="https://expo.dev/artifacts/eas/FrWHKcxEsrb9Z-jAwwQ8T2eHO8Me9cPN0YmzuTYUaNI.apk"
+              apkLabel="Download Merchant APK"
+              nativeScreenshotPath={
+                assets.quickpickMerchantAndroid
+                  ? "/images/projects/quickpick/merchant-android.png"
+                  : undefined
+              }
+            />
+          </div>
+        </div>
+
+        {/* Summary, Tech & Web Links */}
+        <div className="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-5">
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.description}
           </p>
-
-          <ul className="space-y-2">
-            {project.highlights.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2 text-sm leading-relaxed text-[var(--text-secondary)]"
-              >
-                <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                  aria-hidden="true"
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
           <div className="flex flex-wrap gap-1.5">
             {project.techStack.map((tech) => (
               <span
@@ -426,31 +336,29 @@ function MultiSurfaceProjectCard({ project }: { project: FeaturedProject }) {
               </span>
             ))}
           </div>
-
-          <ProjectLinksBar links={project.links} />
+          <ProjectLinksBar links={webAndRepoLinks} />
         </div>
-      </div>
-    </article>
+      </article>
+    </InteractiveTiltCard>
   );
 }
 
-function StandardProjectCard({
+function SpendWiseCard({
   project,
   assets,
 }: {
   project: FeaturedProject;
   assets: OptionalProjectAssets;
 }) {
-  const isLms = project.slug === "ai-driven-lms";
-  const isSpendWise = project.slug === "spendwise-ai";
+  const webAndRepoLinks = project.links.filter((l) => !l.kind.startsWith("apk"));
 
   return (
-    <article
-      id={project.slug}
-      data-project-order={Number(project.index)}
-      className="surface-card rounded-3xl p-6 sm:p-8"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <InteractiveTiltCard className="group/tilt rounded-3xl">
+      <article
+        id={project.slug}
+        data-project-order={Number(project.index)}
+        className="surface-card rounded-3xl p-6 sm:p-8"
+      >
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-[var(--accent-primary)]">
             PROJECT {project.index}
@@ -460,43 +368,389 @@ function StandardProjectCard({
           </span>
         </div>
 
-        {project.accessBadge ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 font-tech text-xs font-medium text-amber-700 dark:text-amber-300">
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            {project.accessBadge}
-          </span>
-        ) : null}
-      </div>
+        <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          {project.title}
+        </h3>
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+          {project.tagline}
+        </p>
 
-      <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-        {project.title}
-      </h3>
-      <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-        {project.tagline}
-      </p>
+        {/* Dual-Platform Showcase: Web Application + Android Application */}
+        <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
+          {/* Web Application Column */}
+          <div className="min-w-0 space-y-4 lg:col-span-7">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-semibold text-[var(--text-primary)]">
+                <Monitor className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                Web Application
+              </span>
+              <span className="font-tech text-[11px] text-[var(--text-muted)]">
+                Next.js · Supabase RLS · Gemini
+              </span>
+            </div>
 
-      <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
-        {isLms ? (
-          <>
-            <div className="min-w-0 space-y-4 lg:col-span-7">
-              {project.teamNote ? (
-                <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  <AlertCircle
+            {project.screenshot ? (
+              <ImageClipReveal>
+                <BrowserFrame
+                  src={project.screenshot.path}
+                  alt={project.screenshot.alt}
+                  caption={project.screenshot.caption}
+                />
+              </ImageClipReveal>
+            ) : null}
+
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
+              {project.description}
+            </p>
+
+            <ul className="space-y-2">
+              {project.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-sm leading-relaxed text-[var(--text-secondary)]"
+                >
+                  <CheckCircle2
                     className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
                     aria-hidden="true"
                   />
-                  <span>{project.teamNote}</span>
-                </div>
-              ) : null}
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
-                {project.description}
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <ProjectLinksBar links={webAndRepoLinks} />
+          </div>
+
+          {/* Android Application Column */}
+          <div className="min-w-0 space-y-3 lg:col-span-5">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-tech text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                <AndroidIcon className="h-3.5 w-3.5" />
+                Android Application
+              </span>
+              <span className="font-tech text-[11px] text-[var(--text-muted)]">
+                React Native · Expo
+              </span>
+            </div>
+
+            <AndroidMockup
+              appName="SpendWise AI Mobile"
+              packageName="com.satwikabehara99.spendwiseai"
+              roleLabel="Android Companion"
+              accentColor="emerald"
+              description="Cross-platform mobile companion synced to the same Supabase PostgreSQL workspace for on-the-go expense logging, budget checks, and AI insights."
+              screens={[
+                "Income & expense ledger with INR formatting",
+                "Monthly & category budget threshold tracking",
+                "Available budget & reserved savings overview",
+                "Server-side Google Gemini spending insights",
+              ]}
+              apkHref="https://expo.dev/artifacts/eas/kbHhoWWXYLG5Ka42Ql2_7kuphTfIMOiOKd1bspgNqHk.apk"
+              apkLabel="Download Android APK"
+              nativeScreenshotPath={
+                assets.spendwiseAndroid
+                  ? "/images/projects/spendwise/android-app.png"
+                  : undefined
+              }
+            />
+          </div>
+        </div>
+      </article>
+    </InteractiveTiltCard>
+  );
+}
+
+function BuyBasketCard({ project }: { project: FeaturedProject }) {
+  const surfaces = project.surfaces || [];
+  const [activeId, setActiveId] = useState(surfaces[0]?.id || "");
+  const prefersReduced = useReducedMotion();
+  const activeIdx = Math.max(
+    0,
+    surfaces.findIndex((s) => s.id === activeId)
+  );
+  const active = surfaces[activeIdx] || surfaces[0];
+
+  return (
+    <InteractiveTiltCard className="group/tilt rounded-3xl">
+      <article
+        id={project.slug}
+        data-project-order={Number(project.index)}
+        className="surface-card rounded-3xl p-6 sm:p-8"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-[var(--accent-primary)]">
+              PROJECT {project.index}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              {project.category}
+            </span>
+          </div>
+          <span className="font-tech text-xs text-[var(--text-muted)]">
+            Screen {String(activeIdx + 1).padStart(2, "0")} / {String(surfaces.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          {project.title}
+        </h3>
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+          {project.tagline}
+        </p>
+
+        <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
+          <div className="min-w-0 space-y-3.5 lg:col-span-6">
+            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="BuyBasket screens">
+              {surfaces.map((surface) => {
+                const selected = surface.id === activeId;
+                return (
+                  <button
+                    key={surface.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={selected}
+                    onClick={() => setActiveId(surface.id)}
+                    className={`relative rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      selected
+                        ? "border-[var(--accent-primary)] text-white"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {selected ? (
+                      <motion.span
+                        layoutId={prefersReduced ? undefined : "buybasket-tab"}
+                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 rounded-full bg-[var(--accent-primary)]"
+                      />
+                    ) : null}
+                    <span className="relative z-10">{surface.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {active && active.imagePath ? (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
+                  transition={{ duration: 0.24, ease: EASE_CURVE }}
+                >
+                  <BrowserFrame
+                    src={active.imagePath}
+                    alt={active.imageAlt || active.title}
+                    caption={active.title}
+                    aspectClass="aspect-[2.16/1]"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            ) : null}
+
+            {active ? (
+              <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                {active.description}
               </p>
+            ) : null}
+          </div>
 
-              <div>
-                <p className="mb-2 font-tech text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  My Contributions (4-Member Team)
+          <div className="min-w-0 space-y-4 lg:col-span-6">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
+              {project.description}
+            </p>
+
+            <ul className="space-y-2">
+              {project.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-sm leading-relaxed text-[var(--text-secondary)]"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <ProjectLinksBar links={project.links} />
+          </div>
+        </div>
+      </article>
+    </InteractiveTiltCard>
+  );
+}
+
+function StandardProjectCard({ project }: { project: FeaturedProject }) {
+  const isLms = project.slug === "ai-driven-lms";
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <InteractiveTiltCard className="group/tilt rounded-3xl">
+      <article
+        id={project.slug}
+        data-project-order={Number(project.index)}
+        className="surface-card rounded-3xl p-6 sm:p-8"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-[var(--accent-primary)]">
+              PROJECT {project.index}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              {project.category}
+            </span>
+          </div>
+
+          {project.accessBadge ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 font-tech text-xs font-medium text-amber-700 dark:text-amber-300">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              {project.accessBadge}
+            </span>
+          ) : null}
+        </div>
+
+        <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          {project.title}
+        </h3>
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+          {project.tagline}
+        </p>
+
+        <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
+          {isLms ? (
+            <>
+              <div className="min-w-0 space-y-4 lg:col-span-7">
+                {project.teamNote ? (
+                  <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                      aria-hidden="true"
+                    />
+                    <span>{project.teamNote}</span>
+                  </div>
+                ) : null}
+
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
+                  {project.description}
                 </p>
+
+                <div>
+                  <p className="mb-2 font-tech text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    My Contributions (4-Member Team)
+                  </p>
+                  <ul className="space-y-2">
+                    {project.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-sm leading-relaxed text-[var(--text-secondary)]"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-5 lg:col-span-5">
+                <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                  RAG Chatbot Pipeline
+                </p>
+                <div className="mt-3 space-y-2.5">
+                  {[
+                    { step: "1", title: "PDF Upload & Extraction", meta: "Multer · pdf-parse" },
+                    { step: "2", title: "Chunking & Embeddings", meta: "Google Gemini Embeddings" },
+                    { step: "3", title: "Vector Search", meta: "PostgreSQL pgvector · HNSW" },
+                    { step: "4", title: "Context-Grounded Answer", meta: "JWT · RBAC · Student Portal" },
+                  ].map((stage, idx, arr) => (
+                    <motion.div
+                      key={stage.step}
+                      initial={prefersReduced ? false : { opacity: 0, x: 10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.36, delay: idx * 0.08, ease: EASE_CURVE }}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)]/40">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary-soft)] font-tech text-xs font-bold text-[var(--accent-primary)]">
+                            {stage.step}
+                          </span>
+                          <span className="text-sm font-semibold text-[var(--text-primary)]">
+                            {stage.title}
+                          </span>
+                        </div>
+                        <span className="font-tech text-[11px] text-[var(--text-muted)]">
+                          {stage.meta}
+                        </span>
+                      </div>
+                      {idx < arr.length - 1 ? (
+                        <div className="flex justify-center py-0.5 text-[var(--text-muted)]">
+                          <ArrowRight className="h-3.5 w-3.5 rotate-90" aria-hidden="true" />
+                        </div>
+                      ) : null}
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="min-w-0 lg:col-span-6">
+                {project.screenshot ? (
+                  <ImageClipReveal>
+                    <BrowserFrame
+                      src={project.screenshot.path}
+                      alt={project.screenshot.alt}
+                      caption={project.screenshot.caption}
+                    />
+                  </ImageClipReveal>
+                ) : null}
+              </div>
+
+              <div className="min-w-0 space-y-4 lg:col-span-6">
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
+                  {project.description}
+                </p>
+
                 <ul className="space-y-2">
                   {project.highlights.map((item) => (
                     <li
@@ -511,134 +765,31 @@ function StandardProjectCard({
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+                {project.disclaimer ? (
+                  <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {project.disclaimer}
+                  </p>
+                ) : null}
 
-            {/* Clean, compact RAG pipeline illustration */}
-            <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-5 lg:col-span-5">
-              <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                RAG Chatbot Pipeline
-              </p>
-              <div className="mt-3 space-y-2.5">
-                {[
-                  { step: "1", title: "PDF Upload & Extraction", meta: "Multer · pdf-parse" },
-                  { step: "2", title: "Chunking & Embeddings", meta: "Google Gemini Embeddings" },
-                  { step: "3", title: "Vector Search", meta: "PostgreSQL pgvector · HNSW" },
-                  { step: "4", title: "Context-Grounded Answer", meta: "JWT · RBAC · Student Portal" },
-                ].map((stage, idx, arr) => (
-                  <div key={stage.step}>
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary-soft)] font-tech text-xs font-bold text-[var(--accent-primary)]">
-                          {stage.step}
-                        </span>
-                        <span className="text-sm font-semibold text-[var(--text-primary)]">
-                          {stage.title}
-                        </span>
-                      </div>
-                      <span className="font-tech text-[11px] text-[var(--text-muted)]">
-                        {stage.meta}
-                      </span>
-                    </div>
-                    {idx < arr.length - 1 ? (
-                      <div className="flex justify-center py-0.5 text-[var(--text-muted)]">
-                        <ArrowRight className="h-3.5 w-3.5 rotate-90" aria-hidden="true" />
-                      </div>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="min-w-0 space-y-3 lg:col-span-6">
-              {project.screenshot ? (
-                <BrowserFrame
-                  src={project.screenshot.path}
-                  alt={project.screenshot.alt}
-                  caption={project.screenshot.caption}
-                />
-              ) : null}
-
-              {isSpendWise ? (
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)]">
-                      <Smartphone className="h-4 w-4" aria-hidden="true" />
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
+                    >
+                      {tech}
                     </span>
-                    <div>
-                      <p className="text-sm font-semibold text-[var(--text-primary)]">
-                        Android Companion App (React Native + Expo)
-                      </p>
-                      <p className="text-xs text-[var(--text-secondary)]">
-                        Shares Supabase PostgreSQL, Auth &amp; Row-Level Security with the web app.
-                      </p>
-                    </div>
-                  </div>
-                  {assets.spendwiseAndroid ? (
-                    <span className="font-tech text-[11px] text-[var(--accent-primary)]">
-                      Mobile capture ready
-                    </span>
-                  ) : null}
+                  ))}
                 </div>
-              ) : null}
-            </div>
 
-            <div className="min-w-0 space-y-4 lg:col-span-6">
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
-                {project.description}
-              </p>
-
-              <ul className="space-y-2">
-                {project.highlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-sm leading-relaxed text-[var(--text-secondary)]"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {project.disclaimer ? (
-                <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {project.disclaimer}
-                </p>
-              ) : null}
-
-              <div className="flex flex-wrap gap-1.5">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                <ProjectLinksBar links={project.links} />
               </div>
-
-              <ProjectLinksBar links={project.links} />
-            </div>
-          </>
-        )}
-      </div>
-    </article>
+            </>
+          )}
+        </div>
+      </article>
+    </InteractiveTiltCard>
   );
 }
 
@@ -657,21 +808,21 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
           subtitle="Five primary projects spanning multi-client local commerce, AI personal finance, full-stack e-commerce, RAG pipelines, and NLP classification."
         />
 
-        <div className="space-y-7">
-          <Reveal>
+        <div className="space-y-8">
+          <Reveal direction="up">
             <QuickPickCard project={quickpick} assets={assets} />
           </Reveal>
-          <Reveal delay={0.03}>
-            <StandardProjectCard project={spendwise} assets={assets} />
+          <Reveal direction="scale" delay={0.04}>
+            <SpendWiseCard project={spendwise} assets={assets} />
           </Reveal>
-          <Reveal delay={0.03}>
-            <MultiSurfaceProjectCard project={buybasket} />
+          <Reveal direction="up" delay={0.04}>
+            <BuyBasketCard project={buybasket} />
           </Reveal>
-          <Reveal delay={0.03}>
-            <StandardProjectCard project={lms} assets={assets} />
+          <Reveal direction="scale" delay={0.04}>
+            <StandardProjectCard project={lms} />
           </Reveal>
-          <Reveal delay={0.03}>
-            <StandardProjectCard project={emotionDetector} assets={assets} />
+          <Reveal direction="up" delay={0.04}>
+            <StandardProjectCard project={emotionDetector} />
           </Reveal>
         </div>
       </div>
