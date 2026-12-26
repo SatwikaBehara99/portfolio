@@ -43,15 +43,15 @@ export interface FeaturedProject {
   techStack: string[];
   highlights: string[];
   links: ProjectLink[];
+  githubUrl?: string;
   surfaces?: ProjectSurface[];
   screenshot?: {
     path: string;
     alt: string;
     caption: string;
   };
-  accessBadge?: string;
+  projectLabel?: string;
   disclaimer?: string;
-  teamNote?: string;
 }
 
 export interface AdditionalWorkItem {
@@ -95,20 +95,22 @@ export const PROFILE = {
   heroHeading: "Building Intelligent Experiences with AI & Full-Stack Engineering.",
   heroSummary:
     "Computer Science Engineering (AI & ML) graduate building Generative AI applications, Retrieval-Augmented Generation pipelines, full-stack web platforms, and cross-platform Android applications.",
+  aboutLead:
+    "I design and ship complete software systems—combining grounded LLM workflows with scalable full-stack web and Android engineering.",
   aboutParagraphs: [
-    "I am a Computer Science Engineering graduate specializing in Artificial Intelligence and Machine Learning at Raghu Institute of Technology, Visakhapatnam (CGPA 8.88/10). I enjoy taking ideas from database schema design and API architecture all the way to responsive web and Android interfaces.",
-    "Across production web platforms, cross-platform mobile apps, and internal CRM tools, I work with Next.js, TypeScript, React Native, NestJS, Express.js, PostgreSQL, Prisma ORM, and Supabase—combining reliable backend engineering with practical AI workflows powered by Google Gemini and pgvector.",
+    "I am a Computer Science Engineering graduate specializing in Artificial Intelligence and Machine Learning at Raghu Institute of Technology, Visakhapatnam (CGPA 8.88/10). I enjoy working across the entire product stack, from relational schema modeling and API design to responsive web portals and mobile clients.",
+    "Across local-commerce ecosystems, AI-powered personal finance apps, internal CRM tools, and academic RAG platforms, I work with Next.js, TypeScript, React Native, NestJS, Express.js, PostgreSQL, Prisma ORM, Supabase, Google Gemini, and pgvector.",
   ],
   pillars: [
     {
       title: "Generative AI & RAG",
       description:
-        "PDF ingestion, chunking, Google Gemini embeddings, pgvector HNSW indexing, and context-grounded generation.",
+        "PDF ingestion, document chunking, Google Gemini embeddings, pgvector HNSW indexing, and context-grounded answer generation.",
     },
     {
-      title: "Full-Stack Web",
+      title: "Full-Stack Web Engineering",
       description:
-        "Type-safe Next.js, React, NestJS, and Express.js applications with PostgreSQL, Prisma ORM, JWT, and RBAC.",
+        "Type-safe Next.js, React, NestJS, and Express.js platforms backed by PostgreSQL, Prisma ORM, JWT, and RBAC.",
     },
     {
       title: "Cross-Platform Mobile",
@@ -118,7 +120,7 @@ export const PROFILE = {
     {
       title: "Data & Security",
       description:
-        "Supabase Row-Level Security, server-side secret isolation, transactional writes, and Zod validation.",
+        "Supabase Row-Level Security, server-side secret isolation, transactional writes, and Zod schema validation.",
     },
   ],
 };
@@ -175,7 +177,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: "backend",
-    title: "Backend & Auth",
+    title: "Backend & Security",
     skills: [
       "Node.js",
       "Express.js",
@@ -188,7 +190,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: "databases",
-    title: "Databases & Tools",
+    title: "Databases & Tooling",
     skills: [
       "PostgreSQL",
       "MySQL",
@@ -215,13 +217,13 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "June 2026 – November 2026",
     location: "Product & CRM Engineering",
     summary:
-      "Developed and maintained features across a customer-facing bike rental platform and an internal CRM system.",
+      "Developed and maintained features across a customer-facing bike rental platform and internal CRM system.",
     highlights: [
-      "Built CRM modules for lead management and structured sales pipeline tracking.",
-      "Developed interactive Kanban boards and operational analytics dashboards.",
-      "Implemented Excel and CSV data export workflows for sales and operations reporting.",
-      "Integrated frontend UI components with backend REST APIs and resolved UI and data-handling defects.",
-      "Worked with Git, GitHub, feature branches, and systematic debugging.",
+      "Developed CRM modules for lead management and structured sales pipeline tracking.",
+      "Built interactive Kanban boards and operational analytics dashboards for internal sales workflows.",
+      "Implemented Excel and CSV data export pipelines for reporting and operations teams.",
+      "Integrated frontend UI components with REST APIs and resolved UI and data-handling defects.",
+      "Collaborated with Git, GitHub, feature branches, and systematic debugging.",
     ],
     stack: ["HTML5", "CSS3", "JavaScript", "REST APIs", "Git", "GitHub"],
   },
@@ -234,9 +236,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     summary:
       "Built a supervised Natural Language Processing pipeline for multi-class emotion classification.",
     highlights: [
-      "Implemented NLP preprocessing including tokenization and stop-word removal.",
-      "Built TF-IDF vectorization pipelines for text feature extraction.",
-      "Trained supervised emotion classification models across six emotion categories.",
+      "Implemented end-to-end NLP preprocessing including tokenization and stop-word removal.",
+      "Built TF-IDF vectorization pipelines and trained supervised models across six emotion categories.",
       "Evaluated models using precision, recall, and F1-score, achieving 85%+ validation accuracy on 10,000+ labeled text samples.",
     ],
     stack: ["Python", "Scikit-Learn", "NLP", "TF-IDF", "Model Evaluation"],
@@ -279,6 +280,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Role-based access across Customer, Merchant, and Admin portals",
       "Centralized NestJS + PostgreSQL + Prisma API powering web and both Android APKs",
     ],
+    githubUrl: "https://github.com/SatwikaBehara99/quickpick-platform",
     links: [
       { label: "Customer Website", href: "https://quickpick-platform.vercel.app", kind: "live" },
       { label: "Merchant Website", href: "https://quickpick-platform.vercel.app/merchant", kind: "merchant" },
@@ -333,18 +335,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
         ],
         link: { label: "Open Admin Portal", href: "https://quickpick-platform.vercel.app/admin", kind: "admin" },
       },
-      {
-        id: "mobile-ecosystem",
-        label: "Customer & Merchant Android",
-        title: "Two Dedicated React Native / Expo Android Applications",
-        description:
-          "Separate Customer and Merchant Android apps synced in real time with the web portals via the shared NestJS API.",
-        highlights: [
-          "Customer APK (com.quickpick.customer): browse local shops, pre-order, track pickup codes",
-          "Merchant APK (com.quickpick.merchant): manage store availability, fulfill incoming orders, verify pickups",
-          "Unified PostgreSQL + Prisma data model across all 5 clients",
-        ],
-      },
     ],
   },
   {
@@ -374,6 +364,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Server-side Google Gemini financial summaries and personalized recommendations",
       "Supabase authentication, PostgreSQL Row-Level Security, and Zod validation",
     ],
+    githubUrl: "https://github.com/SatwikaBehara99/SpendWiseAI",
     links: [
       { label: "Live Website", href: "https://spend-wise-ai-2z5l.vercel.app", kind: "live" },
       { label: "GitHub Repository", href: "https://github.com/SatwikaBehara99/SpendWiseAI", kind: "github" },
@@ -410,6 +401,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Secure NextAuth.js authentication, password-reset flows, and server-side authorization",
       "Admin dashboard for product/variant management, revenue analytics, and inventory monitoring",
     ],
+    githubUrl: "https://github.com/SatwikaBehara99/BuyBasket",
     links: [
       { label: "Live Website", href: "https://buy-basket-3emmk9nlg-satwika.vercel.app/", kind: "live" },
       { label: "GitHub Repository", href: "https://github.com/SatwikaBehara99/BuyBasket", kind: "github" },
@@ -471,7 +463,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     tagline:
       "Multi-role Learning Management System supporting student, trainer, admin, and super-admin workflows with a Retrieval-Augmented Generation (RAG) study assistant.",
     description:
-      "Developed collaboratively as a four-member academic final-year project. Within the team, I designed and built the RAG chatbot pipeline, student dashboard chatbot integration, and JWT/RBAC authentication workflows so students receive answers grounded in uploaded course PDFs.",
+      "Built collaboratively in a four-member final-year team. Within the project, I engineered the end-to-end RAG chatbot pipeline, student dashboard chatbot integration, and JWT/RBAC authentication workflows so students receive answers grounded in uploaded course PDFs.",
     techStack: [
       "Next.js 14",
       "TypeScript",
@@ -490,9 +482,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Student dashboard chatbot integration, JWT authentication, RBAC workflows, and RAG testing",
     ],
     links: [],
-    accessBadge: "Academic Team Project | Repository Access Restricted",
-    teamNote:
-      "Four-member academic final-year team project. The repository is private under team ownership, so source links and live deployment claims are intentionally omitted.",
+    projectLabel: "Four-Member Academic Final-Year Project",
   },
   {
     index: "05",
@@ -503,7 +493,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     tagline:
       "NLP and Machine Learning web application that classifies emotional states from user text input with calibrated confidence insights.",
     description:
-      "Processes user-entered text through a clean NLP preprocessing pipeline, transforms text with TF-IDF vectorization, predicts emotional states using Scikit-Learn supervised models, and displays probability insights inside an interactive Streamlit interface.",
+      "Processes user-entered text through an NLP preprocessing pipeline, transforms text with TF-IDF vectorization, predicts emotional states using Scikit-Learn supervised models, and displays probability insights inside an interactive Streamlit interface.",
     techStack: ["Python", "Streamlit", "NLP", "Scikit-Learn"],
     highlights: [
       "Text normalization, tokenization, and NLP preprocessing",
@@ -511,6 +501,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Model evaluation with precision, recall, and F1-score metrics",
       "Interactive Streamlit web interface",
     ],
+    githubUrl: "https://github.com/satwikabehara99/mental-health-predictor",
     links: [
       { label: "Live Demo", href: "https://mental-health-predictor-7cnaov2v2p9q7qz3upeckx.streamlit.app/", kind: "live" },
       { label: "GitHub Repository", href: "https://github.com/satwikabehara99/mental-health-predictor", kind: "github" },

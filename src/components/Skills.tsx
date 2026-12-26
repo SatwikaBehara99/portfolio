@@ -29,45 +29,46 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Technical Skills"
           title="Languages, frameworks & AI stack"
-          subtitle="Continuous overview of technologies applied across Generative AI pipelines, full-stack web apps, and React Native Android builds."
+          subtitle="Core technologies applied across Generative AI pipelines, full-stack web platforms, and React Native Android builds."
+          prominent
         />
 
         {/* Continuous Infinite Horizontal Technology Ticker */}
-        <div className="mb-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-4 sm:p-6">
+        <div className="mb-12 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 shadow-md sm:p-7">
           <TechTicker />
         </div>
 
-        {/* Compact Categorized Reference Grid */}
-        <StaggerContainer className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {/* Categorized Skills Grid */}
+        <StaggerContainer className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_CATEGORIES.map((category) => {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             return (
               <StaggerItem key={category.id}>
                 <motion.article
-                  whileHover={prefersReduced ? undefined : { y: -3 }}
+                  whileHover={prefersReduced ? undefined : { y: -4 }}
                   transition={{ duration: 0.22 }}
-                  className="surface-card group rounded-2xl p-4 sm:p-5"
+                  className="surface-card group rounded-2xl p-5 sm:p-6"
                 >
-                  <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5">
-                    <h3 className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
+                  <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
+                    <h3 className="text-base font-bold text-[var(--text-primary)] sm:text-lg">
                       {category.title}
                     </h3>
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
 
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                  <ul className="mt-4 flex flex-wrap gap-2">
                     {category.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                        className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-blue-400 hover:text-white sm:text-[0.82rem]"
                       >
                         {skill}
                       </li>

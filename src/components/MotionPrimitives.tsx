@@ -13,9 +13,6 @@ import {
 
 export const EASE_CURVE = [0.22, 1, 0.36, 1] as const;
 
-/**
- * Top viewport scroll-progress beam powered by Framer Motion useScroll + useSpring.
- */
 export function ScrollProgressBar() {
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -174,9 +171,6 @@ export function StaggerItem({
   );
 }
 
-/**
- * Subtle cursor-following spotlight + spring 3D micro-tilt on desktop hover.
- */
 export function InteractiveTiltCard({
   children,
   className = "",
@@ -245,24 +239,32 @@ export function SectionHeader({
   eyebrow,
   title,
   subtitle,
+  prominent = false,
 }: {
   eyebrow: string;
   title: string;
   subtitle?: string;
+  prominent?: boolean;
 }) {
   return (
-    <Reveal direction="right" distance={18} className="mb-10 max-w-2xl">
+    <Reveal direction="right" distance={18} className="mb-12 max-w-3xl">
       <div className="flex items-center gap-2.5">
-        <span className="h-[2px] w-6 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="font-tech text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+        <span className="h-[2.5px] w-7 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
+        <p className="font-tech text-xs font-semibold uppercase tracking-[0.16em] text-blue-400">
           {eyebrow}
         </p>
       </div>
-      <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      <h2
+        className={
+          prominent
+            ? "mt-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]"
+            : "mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+        }
+      >
         {title}
       </h2>
       {subtitle ? (
-        <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-3.5 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.05rem]">
           {subtitle}
         </p>
       ) : null}

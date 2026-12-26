@@ -4,15 +4,14 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  AlertCircle,
   ArrowRight,
   CheckCircle2,
   ExternalLink,
   Globe,
-  Lock,
   Monitor,
   ShieldAlert,
   Store,
+  Users,
 } from "lucide-react";
 import { FEATURED_PROJECTS, FeaturedProject, ProjectLink } from "@/data/portfolio";
 import { AndroidIcon, AndroidMockup, AndroidScreenSpec } from "./AndroidMockup";
@@ -49,12 +48,46 @@ function getLinkIcon(kind: ProjectLink["kind"]) {
   }
 }
 
+function ProjectHeadingWithGitHub({
+  title,
+  githubUrl,
+  projectName,
+}: {
+  title: string;
+  githubUrl?: string;
+  projectName: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-3">
+      <h3 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        {title}
+      </h3>
+      {githubUrl ? (
+        <motion.a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="View GitHub Repository"
+          aria-label={`View ${projectName} GitHub Repository`}
+          whileHover={prefersReduced ? undefined : { scale: 1.08, y: -1 }}
+          whileTap={prefersReduced ? undefined : { scale: 0.95 }}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-[#151e31] text-slate-300 transition-colors hover:border-blue-400 hover:bg-blue-500/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+        >
+          <GitHubIcon className="h-4 w-4" />
+        </motion.a>
+      ) : null}
+    </div>
+  );
+}
+
 function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
   const prefersReduced = useReducedMotion();
   if (links.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2.5">
       {links.map((link, idx) => {
         const Icon = getLinkIcon(link.kind);
         const isPrimary = idx === 0;
@@ -67,7 +100,7 @@ function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
             rel="noopener noreferrer"
             whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
             whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
               isPrimary
                 ? "btn-shimmer bg-[var(--accent-primary)] text-white shadow-sm hover:opacity-95"
                 : isApk
@@ -115,7 +148,7 @@ function BrowserFrame({
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 1024px) 92vw, 620px"
+          sizes="(max-width: 1024px) 92vw, 720px"
           className="object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
         />
       </div>
@@ -258,14 +291,16 @@ function QuickPickCard({
               <span className="rounded-full bg-[var(--accent-primary)] px-3 py-1 font-tech text-xs font-bold text-white">
                 PROJECT {project.index}
               </span>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-blue-400">
                 {project.category}
               </span>
             </div>
-            <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              {project.title}
-            </h3>
-            <p className="mt-2 text-base leading-relaxed text-[var(--text-secondary)]">
+            <ProjectHeadingWithGitHub
+              title={project.title}
+              githubUrl={project.githubUrl}
+              projectName={project.shortTitle}
+            />
+            <p className="mt-2.5 text-base leading-relaxed text-[var(--text-secondary)]">
               {project.tagline}
             </p>
           </div>
@@ -374,7 +409,7 @@ function QuickPickCard({
         >
           <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <p className="font-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+              <p className="font-tech text-xs font-semibold uppercase tracking-wider text-blue-400">
                 Dedicated Mobile Clients
               </p>
               <h4 className="mt-1 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
@@ -514,14 +549,16 @@ function SpendWiseCard({
           </span>
         </div>
 
-        <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-          {project.title}
-        </h3>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+        <ProjectHeadingWithGitHub
+          title={project.title}
+          githubUrl={project.githubUrl}
+          projectName={project.shortTitle}
+        />
+        <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {project.tagline}
         </p>
 
-        {/* Dual-Platform Showcase: Web Application + SpendWise AI Android App */}
+        {/* Dual-Platform Showcase */}
         <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 space-y-4 lg:col-span-7">
             <div className="flex items-center justify-between">
@@ -637,10 +674,12 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
           </span>
         </div>
 
-        <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-          {project.title}
-        </h3>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+        <ProjectHeadingWithGitHub
+          title={project.title}
+          githubUrl={project.githubUrl}
+          projectName={project.shortTitle}
+        />
+        <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {project.tagline}
         </p>
 
@@ -740,8 +779,7 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
   );
 }
 
-function StandardProjectCard({ project }: { project: FeaturedProject }) {
-  const isLms = project.slug === "ai-driven-lms";
+function LmsProjectCard({ project }: { project: FeaturedProject }) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -761,167 +799,185 @@ function StandardProjectCard({ project }: { project: FeaturedProject }) {
             </span>
           </div>
 
-          {project.accessBadge ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-3 py-1 font-tech text-xs font-medium text-amber-300">
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              {project.accessBadge}
+          {project.projectLabel ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-[#151e31] px-3.5 py-1 font-tech text-xs font-medium text-slate-200">
+              <Users className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+              {project.projectLabel}
             </span>
           ) : null}
         </div>
 
-        <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-          {project.title}
-        </h3>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+        <ProjectHeadingWithGitHub
+          title={project.title}
+          projectName={project.shortTitle}
+        />
+        <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {project.tagline}
         </p>
 
         <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
-          {isLms ? (
-            <>
-              <div className="min-w-0 space-y-4 lg:col-span-7">
-                {project.teamNote ? (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    <AlertCircle
+          <div className="min-w-0 space-y-4 lg:col-span-7">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.98rem]">
+              {project.description}
+            </p>
+
+            <div>
+              <p className="mb-2.5 font-tech text-xs font-semibold uppercase tracking-wider text-blue-400">
+                Individual Contributions
+              </p>
+              <ul className="space-y-2.5">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+                  >
+                    <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
                       aria-hidden="true"
                     />
-                    <span>{project.teamNote}</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-5 lg:col-span-5">
+            <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-blue-400">
+              RAG Chatbot Pipeline
+            </p>
+            <div className="mt-3 space-y-2.5">
+              {[
+                { step: "1", title: "PDF Upload & Extraction", meta: "Multer · pdf-parse" },
+                { step: "2", title: "Chunking & Embeddings", meta: "Google Gemini Embeddings" },
+                { step: "3", title: "Vector Search", meta: "PostgreSQL pgvector · HNSW" },
+                { step: "4", title: "Context-Grounded Answer", meta: "JWT · RBAC · Student Portal" },
+              ].map((stage, idx, arr) => (
+                <motion.div
+                  key={stage.step}
+                  initial={prefersReduced ? false : { opacity: 0, x: 10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.36, delay: idx * 0.08, ease: EASE_CURVE }}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)]/40">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary-soft)] font-tech text-xs font-bold text-blue-400">
+                        {stage.step}
+                      </span>
+                      <span className="text-sm font-semibold text-[var(--text-primary)]">
+                        {stage.title}
+                      </span>
+                    </div>
+                    <span className="font-tech text-[11px] text-[var(--text-muted)]">
+                      {stage.meta}
+                    </span>
                   </div>
-                ) : null}
+                  {idx < arr.length - 1 ? (
+                    <div className="flex justify-center py-0.5 text-[var(--text-muted)]">
+                      <ArrowRight className="h-3.5 w-3.5 rotate-90" aria-hidden="true" />
+                    </div>
+                  ) : null}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+    </InteractiveTiltCard>
+  );
+}
 
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
-                  {project.description}
-                </p>
+function MentalHealthCard({ project }: { project: FeaturedProject }) {
+  return (
+    <InteractiveTiltCard className="group/tilt rounded-3xl">
+      <article
+        id={project.slug}
+        data-project-order={Number(project.index)}
+        className="surface-card rounded-3xl p-6 sm:p-8"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-1 font-tech text-xs font-bold text-blue-400">
+            PROJECT {project.index}
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            {project.category}
+          </span>
+        </div>
 
-                <div>
-                  <p className="mb-2 font-tech text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    My Contributions (4-Member Team)
-                  </p>
-                  <ul className="space-y-2">
-                    {project.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm leading-relaxed text-[var(--text-secondary)]"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <ProjectHeadingWithGitHub
+          title={project.title}
+          githubUrl={project.githubUrl}
+          projectName={project.shortTitle}
+        />
+        <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+          {project.tagline}
+        </p>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
+          {/* Larger Featured Streamlit Screenshot */}
+          <div className="min-w-0 lg:col-span-7">
+            {project.screenshot ? (
+              <ImageClipReveal>
+                <BrowserFrame
+                  src={project.screenshot.path}
+                  alt={project.screenshot.alt}
+                  caption={project.screenshot.caption}
+                />
+              </ImageClipReveal>
+            ) : null}
+          </div>
 
-              <div className="min-w-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-5 lg:col-span-5">
-                <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                  RAG Chatbot Pipeline
-                </p>
-                <div className="mt-3 space-y-2.5">
-                  {[
-                    { step: "1", title: "PDF Upload & Extraction", meta: "Multer · pdf-parse" },
-                    { step: "2", title: "Chunking & Embeddings", meta: "Google Gemini Embeddings" },
-                    { step: "3", title: "Vector Search", meta: "PostgreSQL pgvector · HNSW" },
-                    { step: "4", title: "Context-Grounded Answer", meta: "JWT · RBAC · Student Portal" },
-                  ].map((stage, idx, arr) => (
-                    <motion.div
-                      key={stage.step}
-                      initial={prefersReduced ? false : { opacity: 0, x: 10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.36, delay: idx * 0.08, ease: EASE_CURVE }}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 transition-colors hover:border-[var(--accent-primary)]/40">
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary-soft)] font-tech text-xs font-bold text-blue-400">
-                            {stage.step}
-                          </span>
-                          <span className="text-sm font-semibold text-[var(--text-primary)]">
-                            {stage.title}
-                          </span>
-                        </div>
-                        <span className="font-tech text-[11px] text-[var(--text-muted)]">
-                          {stage.meta}
-                        </span>
-                      </div>
-                      {idx < arr.length - 1 ? (
-                        <div className="flex justify-center py-0.5 text-[var(--text-muted)]">
-                          <ArrowRight className="h-3.5 w-3.5 rotate-90" aria-hidden="true" />
-                        </div>
-                      ) : null}
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="min-w-0 lg:col-span-6">
-                {project.screenshot ? (
-                  <ImageClipReveal>
-                    <BrowserFrame
-                      src={project.screenshot.path}
-                      alt={project.screenshot.alt}
-                      caption={project.screenshot.caption}
-                    />
-                  </ImageClipReveal>
-                ) : null}
-              </div>
+          <div className="min-w-0 space-y-4 lg:col-span-5">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.98rem]">
+              {project.description}
+            </p>
 
-              <div className="min-w-0 space-y-4 lg:col-span-6">
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
-                  {project.description}
-                </p>
+            <ul className="space-y-2.5">
+              {project.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2 text-sm leading-relaxed text-slate-200"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-                <ul className="space-y-2">
-                  {project.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-sm leading-relaxed text-[var(--text-secondary)]"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
 
-                {project.disclaimer ? (
-                  <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {project.disclaimer}
-                  </p>
-                ) : null}
+            {project.disclaimer ? (
+              <p className="rounded-xl border border-slate-700/80 bg-[#0d1422] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {project.disclaimer}
+              </p>
+            ) : null}
 
-                <div className="flex flex-wrap gap-1.5">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <ProjectLinksBar links={project.links} />
-              </div>
-            </>
-          )}
+            <ProjectLinksBar links={project.links} />
+          </div>
         </div>
       </article>
     </InteractiveTiltCard>
@@ -934,13 +990,14 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
   return (
     <section
       id="projects"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Featured Projects"
           title="Selected engineering work"
           subtitle="Five primary projects spanning multi-client local commerce, AI personal finance, full-stack e-commerce, RAG pipelines, and NLP classification."
+          prominent
         />
 
         <div className="space-y-8">
@@ -954,10 +1011,10 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
             <BuyBasketCard project={buybasket} />
           </Reveal>
           <Reveal direction="scale" delay={0.04}>
-            <StandardProjectCard project={lms} />
+            <LmsProjectCard project={lms} />
           </Reveal>
           <Reveal direction="up" delay={0.04}>
-            <StandardProjectCard project={emotionDetector} />
+            <MentalHealthCard project={emotionDetector} />
           </Reveal>
         </div>
       </div>
