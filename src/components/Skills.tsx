@@ -25,41 +25,35 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/45 py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Technical Stack"
-          title="Capabilities across"
-          accent="AI & Full-Stack"
-          subtitle="Focused tools and engineering disciplines applied across production web platforms, mobile clients, and RAG/NLP pipelines."
+          eyebrow="Technical Skills"
+          title="Languages, frameworks & AI stack"
+          subtitle="Core technologies used across production web platforms, mobile clients, and RAG/NLP pipelines."
         />
 
-        <StaggerContainer className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerContainer className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_CATEGORIES.map((category) => {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             return (
               <StaggerItem key={category.id}>
-                <article className="surface-card flex h-full flex-col rounded-2xl p-6">
-                  <div className="mb-4 flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-                        {category.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
-                        {category.subtitle}
-                      </p>
-                    </div>
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--accent-primary)]">
+                <article className="surface-card rounded-2xl p-5">
+                  <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+                    <h3 className="text-base font-bold text-[var(--text-primary)]">
+                      {category.title}
+                    </h3>
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
 
-                  <ul className="mt-auto flex flex-wrap gap-2 pt-2">
+                  <ul className="mt-3.5 flex flex-wrap gap-1.5">
                     {category.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 font-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
                       >
                         {skill}
                       </li>

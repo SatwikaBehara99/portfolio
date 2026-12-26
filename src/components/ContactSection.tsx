@@ -13,8 +13,8 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Reveal, SectionHeader } from "./MotionPrimitives";
 
 interface FormState {
@@ -99,27 +99,26 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24">
+    <section id="contact" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Contact & Resume"
-          title="Let's build"
-          accent="something impactful"
-          subtitle="Open to Generative AI, LLM Engineering, and Full-Stack Software Developer opportunities. Reach out directly or send a message below."
+          title="Get in touch"
+          subtitle="Open to Generative AI, LLM Engineering, and Full-Stack Developer opportunities. Send a message below or connect directly."
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left Info + Resume Card */}
-          <Reveal className="space-y-5 lg:col-span-5">
-            <div className="surface-card rounded-3xl p-6 sm:p-7">
+          {/* Direct Contact + Resume */}
+          <Reveal className="min-w-0 space-y-5 lg:col-span-5">
+            <div className="surface-card rounded-2xl p-6">
               <h3 className="text-lg font-bold text-[var(--text-primary)]">
                 Direct Contact
               </h3>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                Fastest ways to reach me for interviews, engineering roles, or technical collaborations.
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Reach out directly for interviews, engineering roles, or project discussions.
               </p>
 
-              <div className="mt-5 space-y-3.5 text-sm">
+              <div className="mt-4 space-y-2.5 text-sm">
                 <a
                   href={`mailto:${PROFILE.email}`}
                   className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]"
@@ -144,7 +143,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="mt-4 flex flex-wrap gap-2.5">
                 <a
                   href={PROFILE.github}
                   target="_blank"
@@ -168,21 +167,20 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Replaceable Resume Card */}
-            <div className="surface-card rounded-3xl p-6 sm:p-7">
-              <div className="flex items-start justify-between gap-3">
+            <div className="surface-card rounded-2xl p-6">
+              <div className="flex items-center justify-between gap-3">
                 <div>
-                  <span className="font-tech text-[11px] uppercase tracking-wider text-[var(--accent-secondary)]">
+                  <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                     Curriculum Vitae
-                  </span>
-                  <h3 className="mt-1 text-lg font-bold text-[var(--text-primary)]">
-                    Resume PDF
+                  </p>
+                  <h3 className="mt-0.5 text-lg font-bold text-[var(--text-primary)]">
+                    Resume (2-Page PDF)
                   </h3>
                 </div>
                 <FileText className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                View in browser or download the latest PDF copy directly.
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                View in browser or download the latest PDF directly.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <a
@@ -206,21 +204,20 @@ export function ContactSection() {
             </div>
           </Reveal>
 
-          {/* Right Functional Contact Form */}
-          <Reveal delay={0.08} className="lg:col-span-7">
+          {/* Contact Form */}
+          <Reveal delay={0.06} className="min-w-0 lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="surface-card rounded-3xl p-6 sm:p-8"
+              className="surface-card rounded-2xl p-6 sm:p-8"
             >
               <h3 className="text-xl font-bold text-[var(--text-primary)]">
                 Send a Message
               </h3>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                Messages are validated and delivered server-side directly to {PROFILE.email}.
+                Validated server-side and delivered directly to {PROFILE.email}.
               </p>
 
-              {/* Honeypot field for spam bots */}
               <input
                 type="text"
                 name="website"
@@ -232,7 +229,7 @@ export function ContactSection() {
                 className="hidden"
               />
 
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -247,7 +244,7 @@ export function ContactSection() {
                     required
                     value={form.fullName}
                     onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
-                    placeholder="Recruiter or Hiring Manager Name"
+                    placeholder="Your Name"
                     className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                   />
                 </div>
@@ -305,7 +302,7 @@ export function ContactSection() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                  placeholder="Tell me about the role, team, or project..."
+                  placeholder="Share details about the role, team, or project..."
                   className="w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
               </div>
@@ -330,7 +327,7 @@ export function ContactSection() {
                 </div>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-[var(--text-muted)]">
                   Protected with Zod validation &amp; spam filtering.
                 </p>
