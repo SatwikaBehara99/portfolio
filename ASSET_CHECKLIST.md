@@ -8,7 +8,7 @@ This checklist tracks all visual assets in `public/`, distinguishing genuine cap
 
 | Asset | Status | Recommended Dimensions | Preferred Format | Exact Filename & Folder |
 | :--- | :--- | :--- | :--- | :--- |
-| Professional Portrait | Optional (Hero stays balanced without a photo) | `800 × 900 px` (4:4.5 portrait) | `.jpg` or `.webp` | `public/images/profile/satwika-portrait.jpg` |
+| Professional Portrait | **Integrated (Genuine Portrait — 1080 × 1080 px)** | `1080 × 1080 px` | `.jpg` | `public/images/profile/satwika-portrait.jpg` |
 
 ---
 
