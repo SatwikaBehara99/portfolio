@@ -14,20 +14,20 @@ export function AdditionalEngineering() {
       id="additional-work"
       className="scroll-mt-4 border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <SectionHeader
           eyebrow="Supporting Technical Work"
           title="Additional Engineering Contributions"
           subtitle="Independent internal tool builds and supplementary product contributions beyond primary project deliverables."
         />
 
-        <StaggerContainer className="grid gap-6 lg:grid-cols-2">
+        <StaggerContainer className="grid gap-6 lg:grid-cols-2 xl:gap-8">
           {ADDITIONAL_ENGINEERING.map((item) => (
             <StaggerItem key={item.id} className="flex">
               <motion.article
                 whileHover={prefersReduced ? undefined : { y: -4 }}
                 transition={{ duration: 0.22 }}
-                className="surface-card flex w-full flex-col rounded-3xl p-6 sm:p-7"
+                className="surface-card flex w-full flex-col rounded-3xl p-6 sm:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-[#151e31] px-3.5 py-1 font-tech text-xs font-semibold text-blue-300">
@@ -45,7 +45,7 @@ export function AdditionalEngineering() {
                 <p className="mt-1.5 text-base font-semibold text-indigo-300">
                   {item.roleContext}
                 </p>
-                <p className="type-body mt-3 text-[var(--text-secondary)]">
+                <p className="type-body mt-3 max-w-[60ch] text-[var(--text-secondary)]">
                   {item.summary}
                 </p>
 

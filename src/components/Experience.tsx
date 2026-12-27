@@ -14,9 +14,9 @@ export function Experience() {
       id="experience"
       className="scroll-mt-4 border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <SectionHeader
-          eyebrow="Experience"
+          eyebrow="Career History"
           title="Professional Experience"
           subtitle="Formal industry internships delivering customer-facing web platforms, REST API integrations, and supervised NLP classification."
         />
@@ -49,7 +49,7 @@ export function Experience() {
               <motion.article
                 whileHover={prefersReduced ? undefined : { y: -3 }}
                 transition={{ duration: 0.22 }}
-                className="surface-card rounded-3xl p-6 sm:p-8"
+                className="surface-card rounded-3xl p-6 sm:p-8 xl:p-9"
               >
                 <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-start">
                   <div>

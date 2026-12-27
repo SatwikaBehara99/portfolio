@@ -12,7 +12,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div className="site-container flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm font-bold text-[var(--text-primary)]">{PROFILE.name}</p>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -84,7 +84,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-6 max-w-6xl border-t border-[var(--border-subtle)] px-4 pt-5 text-xs text-[var(--text-muted)] sm:px-6 lg:px-8">
+      <div className="site-container mt-6 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--text-muted)]">
         © {new Date().getFullYear()} {PROFILE.name}. Built with Next.js, TypeScript, Tailwind CSS &amp; Framer Motion.
       </div>
     </footer>

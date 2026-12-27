@@ -5,12 +5,14 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
+  Code2,
   Download,
   ExternalLink,
   FileText,
   GraduationCap,
   MapPin,
   Send,
+  Sparkles,
 } from "lucide-react";
 import { PORTRAIT_PATH, PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { scrollToHashTarget } from "@/lib/navigation";
@@ -69,12 +71,12 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
         </>
       ) : null}
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-18 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-22">
+      <div className="site-container relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:gap-16">
         {/* Left Content Column */}
-        <div className="min-w-0 lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7 xl:col-span-7">
           <motion.div
             {...fadeUp(0)}
-            className="mb-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-1.5 text-xs shadow-xs sm:rounded-full"
+            className="mb-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-1.5 text-xs shadow-xs sm:rounded-full sm:text-sm"
           >
             <span className="inline-flex items-center gap-2 font-semibold text-blue-400">
               <span className="relative flex h-2 w-2">
@@ -85,36 +87,53 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
               </span>
               Open to AI &amp; Full-Stack Opportunities
             </span>
-            <span className="hidden h-3 w-px bg-[var(--border-subtle)] sm:inline-block" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1 text-[var(--text-secondary)]">
+            <span className="hidden h-3.5 w-px bg-[var(--border-subtle)] sm:inline-block" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               {PROFILE.location}
             </span>
           </motion.div>
 
-          <motion.p
-            {...fadeUp(0.06)}
-            className="text-sm font-bold tracking-wide text-blue-400 sm:text-base"
-          >
-            {PROFILE.name} · {PROFILE.positioning}
-          </motion.p>
-
+          {/* Prominent Developer Identity */}
           <motion.h1
-            {...fadeUp(0.12)}
-            className="type-hero mt-3 font-extrabold text-[var(--text-primary)]"
+            {...fadeUp(0.06)}
+            className="type-hero font-extrabold text-white"
+          >
+            {PROFILE.name}
+          </motion.h1>
+
+          {/* Distinctive Professional Role Designations */}
+          <motion.div
+            {...fadeUp(0.11)}
+            className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3"
+          >
+            <span className="inline-flex items-center gap-2 rounded-xl border border-blue-500/40 bg-blue-500/15 px-3.5 py-2 text-sm font-bold text-blue-300 shadow-xs sm:text-base xl:px-4 xl:py-2.5 xl:text-[1.06rem]">
+              <Sparkles className="h-4 w-4 text-blue-400" aria-hidden="true" />
+              Generative AI &amp; LLM Developer
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-xl border border-indigo-400/35 bg-indigo-500/12 px-3.5 py-2 text-sm font-bold text-indigo-200 shadow-xs sm:text-base xl:px-4 xl:py-2.5 xl:text-[1.06rem]">
+              <Code2 className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+              Full-Stack Developer
+            </span>
+          </motion.div>
+
+          {/* Strong Engineering Value Headline */}
+          <motion.p
+            {...fadeUp(0.16)}
+            className="type-hero-headline mt-5 max-w-3xl font-bold text-slate-100"
           >
             {PROFILE.heroHeading}
-          </motion.h1>
+          </motion.p>
 
           {/* Animated Specialty Line */}
           <motion.div
-            {...fadeUp(0.16)}
+            {...fadeUp(0.19)}
             className="mt-4 flex items-center gap-2.5 text-sm font-medium text-[var(--text-primary)]"
           >
             <motion.span
               initial={prefersReduced ? false : { scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.55, delay: 0.25, ease: EASE_CURVE }}
+              transition={{ duration: 0.45, delay: 0.22, ease: EASE_CURVE }}
               style={{ transformOrigin: "left" }}
               className="h-[2px] w-7 shrink-0 rounded-full bg-[var(--accent-primary)]"
               aria-hidden="true"
@@ -136,8 +155,8 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
           </motion.div>
 
           <motion.p
-            {...fadeUp(0.2)}
-            className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.08rem]"
+            {...fadeUp(0.22)}
+            className="type-body mt-4 max-w-2xl text-[var(--text-secondary)]"
           >
             {PROFILE.heroSummary}
           </motion.p>
@@ -261,12 +280,12 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, scale: 0.94, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.14, ease: EASE_CURVE }}
+          transition={{ duration: 0.55, delay: 0.12, ease: EASE_CURVE }}
           style={prefersReduced ? undefined : { y: rightParallaxY }}
-          className="min-w-0 lg:col-span-5"
+          className="min-w-0 lg:col-span-5 xl:col-span-5"
         >
           {hasPortrait ? (
-            <InteractiveTiltCard className="group/tilt mx-auto max-w-[390px] rounded-3xl lg:max-w-[430px]">
+            <InteractiveTiltCard className="group/tilt mx-auto max-w-[360px] rounded-3xl sm:max-w-[400px] lg:ml-auto lg:mr-0 lg:max-w-[460px] xl:max-w-[500px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-blue-500/18 via-indigo-500/8 to-transparent opacity-65 blur-xl"
@@ -278,7 +297,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                     alt="Behara Satwika — Generative AI and Full-Stack Developer"
                     fill
                     priority
-                    sizes="(max-width: 768px) 90vw, 430px"
+                    sizes="(max-width: 768px) 90vw, (max-width: 1280px) 440px, 500px"
                     className="object-cover object-[46%_22%] scale-[1.34] origin-[46%_24%] transition-transform duration-500 ease-out group-hover/tilt:scale-[1.38]"
                   />
                 </div>

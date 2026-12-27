@@ -17,23 +17,23 @@ export function About() {
       id="about"
       className="scroll-mt-4 border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <SectionHeader
-          eyebrow="About Me"
-          title="Engineering intelligent AI systems and complete full-stack products"
-          subtitle="Combining Generative AI, Retrieval-Augmented Generation, full-stack web architecture, and cross-platform Android engineering."
+          eyebrow="Profile & Engineering Focus"
+          title="About Me"
+          subtitle="Engineering intelligent AI systems and complete full-stack products."
         />
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-6">
-            <p className="type-body-lead font-semibold text-[var(--text-primary)]">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
+          <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-5">
+            <p className="type-body-lead max-w-[60ch] font-bold text-[var(--text-primary)]">
               {PROFILE.aboutLead}
             </p>
 
             {PROFILE.aboutParagraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="type-body text-[var(--text-secondary)]"
+                className="type-body max-w-[64ch] text-[var(--text-secondary)]"
               >
                 {paragraph}
               </p>
@@ -63,7 +63,7 @@ export function About() {
             </div>
           </Reveal>
 
-          <StaggerContainer className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-6">
+          <StaggerContainer className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-7 xl:gap-6">
             {PROFILE.pillars.map((pillar, idx) => {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
               return (
