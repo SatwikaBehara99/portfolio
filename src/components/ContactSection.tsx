@@ -9,6 +9,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Eye,
   FileText,
   Loader2,
   Mail,
@@ -19,6 +20,7 @@ import {
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Reveal, SectionHeader } from "./MotionPrimitives";
+import { ResumePreviewModal } from "./ResumePreviewModal";
 
 interface FormState {
   fullName: string;
@@ -46,6 +48,7 @@ export function ContactSection() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [status, setStatus] = useState<SubmitStatus>({ kind: "idle" });
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const prefersReduced = useReducedMotion();
 
   const handleCopyEmail = async () => {
@@ -232,27 +235,37 @@ export function ContactSection() {
               <p className="type-body mt-2 text-[var(--text-secondary)]">
                 View in browser or download the latest PDF directly.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+                <motion.button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#334155] bg-[#161E31] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8] sm:text-sm"
+                >
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  <span>Preview</span>
+                </motion.button>
                 <motion.a
                   href={RESUME_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-blue-300 sm:text-sm"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[#38BDF8] sm:text-sm"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>View Resume</span>
+                  <span>Open PDF</span>
                 </motion.a>
                 <motion.a
                   href={RESUME_PATH}
                   download="Behara-Satwika-Resume.pdf"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="btn-shimmer inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:text-sm"
+                  className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:w-auto sm:flex-1 sm:text-sm"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download Resume</span>
+                  <span>Download</span>
                 </motion.a>
               </div>
             </div>
@@ -390,7 +403,7 @@ export function ContactSection() {
                   disabled={status.kind === "loading"}
                   whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65"
+                  className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                 >
                   {status.kind === "loading" ? (
                     <>
@@ -409,6 +422,8 @@ export function ContactSection() {
           </Reveal>
         </div>
       </div>
+
+      <ResumePreviewModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </section>
   );
 }

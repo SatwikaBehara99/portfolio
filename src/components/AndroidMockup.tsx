@@ -50,31 +50,31 @@ interface AndroidMockupProps {
 
 const ACCENT_MAP = {
   blue: {
-    pill: "border-blue-500/35 bg-blue-500/15 text-blue-300",
-    header: "from-blue-600 to-blue-700",
-    button: "bg-blue-600 hover:bg-blue-500 text-white",
-    activeTab: "text-blue-200 border-blue-500/60 bg-blue-500/20",
-    dot: "bg-blue-400",
-    navActive: "text-blue-400",
-    badge: "border-blue-500/30 bg-blue-500/15 text-blue-300",
+    pill: "border-[#3B82F6]/40 bg-[#2563EB]/15 text-[#93C5FD]",
+    header: "from-[#2563EB] to-[#1D4ED8]",
+    button: "bg-[#2563EB] hover:bg-[#3B82F6] text-white",
+    activeTab: "text-[#F8FAFC] border-[#3B82F6]/70 bg-[#2563EB]/25",
+    dot: "bg-[#38BDF8]",
+    navActive: "text-[#38BDF8]",
+    badge: "border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[#38BDF8]",
   },
   indigo: {
-    pill: "border-indigo-500/35 bg-indigo-500/15 text-indigo-300",
-    header: "from-indigo-600 to-slate-800",
-    button: "bg-indigo-600 hover:bg-indigo-500 text-white",
-    activeTab: "text-indigo-200 border-indigo-500/60 bg-indigo-500/20",
-    dot: "bg-indigo-400",
-    navActive: "text-indigo-300",
-    badge: "border-indigo-500/30 bg-indigo-500/15 text-indigo-300",
+    pill: "border-[#818CF8]/40 bg-[#818CF8]/15 text-[#C7D2FE]",
+    header: "from-[#4F46E5] to-[#1E293B]",
+    button: "bg-[#4F46E5] hover:bg-[#6366F1] text-white",
+    activeTab: "text-[#F8FAFC] border-[#818CF8]/70 bg-[#818CF8]/25",
+    dot: "bg-[#818CF8]",
+    navActive: "text-[#818CF8]",
+    badge: "border-[#818CF8]/30 bg-[#818CF8]/12 text-[#C7D2FE]",
   },
   emerald: {
-    pill: "border-emerald-500/35 bg-emerald-500/15 text-emerald-300",
+    pill: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
     header: "from-emerald-600 to-teal-700",
     button: "bg-emerald-600 hover:bg-emerald-500 text-white",
-    activeTab: "text-emerald-200 border-emerald-500/60 bg-emerald-500/20",
+    activeTab: "text-emerald-100 border-emerald-500/70 bg-emerald-500/20",
     dot: "bg-emerald-400",
     navActive: "text-emerald-400",
-    badge: "border-emerald-500/30 bg-emerald-500/15 text-emerald-300",
+    badge: "border-emerald-500/30 bg-emerald-500/12 text-emerald-300",
   },
 };
 
@@ -441,12 +441,22 @@ export function AndroidMockup({
     setActiveIndex((prev) => (prev + 1) % screens.length);
   };
 
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      handlePrev();
+    }
+  };
+
   return (
     <motion.div
       data-testid={`${testIdPrefix}-card`}
       whileHover={prefersReduced ? undefined : { y: -4 }}
       transition={{ duration: 0.25, ease: EASE_CURVE }}
-      className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 shadow-md transition-colors hover:border-[var(--border-strong)] sm:p-6"
+      className="flex h-full flex-col justify-between rounded-2xl border border-[#1E293B] bg-[#111726] p-4 shadow-md transition-colors hover:border-[#334155] sm:p-6"
     >
       <div>
         {/* App Header & Identity */}
@@ -499,6 +509,7 @@ export function AndroidMockup({
           <div
             role="tablist"
             aria-label={`${appName} screens`}
+            onKeyDown={handleTabKeyDown}
             className="flex flex-wrap gap-1.5 sm:grid sm:grid-cols-4 sm:gap-1"
           >
             {screens.map((screen, idx) => {

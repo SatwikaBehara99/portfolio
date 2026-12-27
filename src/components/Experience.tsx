@@ -70,8 +70,8 @@ export function Experience() {
                   </div>
 
                   <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-[#151e31] px-4 py-1.5 font-tech text-xs font-semibold text-slate-100 sm:text-sm">
-                      <Calendar className="h-4 w-4 text-blue-400" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#334155] bg-[#161E31] px-4 py-1.5 font-tech text-xs font-semibold text-[#F8FAFC] sm:text-sm">
+                      <Calendar className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
                       {exp.period}
                     </span>
                     <span className="font-tech text-xs text-[var(--text-muted)] sm:text-sm">
@@ -99,7 +99,7 @@ export function Experience() {
                   {exp.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3.5 py-1.5 font-tech text-xs font-medium text-slate-100 sm:text-sm"
+                      className="rounded-lg border border-[#1E293B] bg-[#161E31] px-3.5 py-1.5 font-tech text-xs font-medium text-[#F8FAFC] sm:text-sm"
                     >
                       {tech}
                     </span>

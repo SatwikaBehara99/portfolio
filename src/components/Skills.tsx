@@ -43,8 +43,8 @@ export function Skills() {
           <TechTicker />
         </div>
 
-        {/* Balanced Responsive Categorized Skills Grid (3x2 desktop, 2x3 tablet/laptop, 1x6 mobile) */}
-        <StaggerContainer className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
+        {/* Balanced Responsive Categorized Skills Grid (3x2 desktop, 2x3 tablet/laptop, 1x6 compact mobile) */}
+        <StaggerContainer className="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3 xl:gap-6">
           {SKILL_CATEGORIES.map((category) => {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             return (
@@ -52,27 +52,27 @@ export function Skills() {
                 <motion.article
                   whileHover={prefersReduced ? undefined : { y: -3 }}
                   transition={{ duration: 0.22 }}
-                  className="surface-card group flex w-full flex-col rounded-2xl p-6"
+                  className="surface-card group flex w-full flex-col rounded-2xl p-4 sm:p-6"
                 >
-                  <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+                  <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-3.5 sm:pb-4">
                     <div>
                       <h3 className="type-card font-bold text-[var(--text-primary)]">
                         {category.title}
                       </h3>
-                      <p className="mt-1.5 text-[0.95rem] text-[var(--text-secondary)] sm:text-base">
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)] sm:text-base">
                         {category.subtitle}
                       </p>
                     </div>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[#38BDF8] transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </div>
 
-                  <ul className="mt-4 flex flex-wrap gap-2">
+                  <ul className="mt-3.5 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                     {category.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3.5 py-1.5 text-sm font-medium text-slate-100 transition-colors hover:border-blue-400 hover:text-white"
+                        className="rounded-lg border border-[#1E293B] bg-[#161E31] px-2.5 py-1 text-[13px] font-medium text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-white sm:px-3.5 sm:py-1.5 sm:text-sm"
                       >
                         {skill}
                       </li>

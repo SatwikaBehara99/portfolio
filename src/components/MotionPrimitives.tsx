@@ -247,8 +247,8 @@ export function SectionHeader({
   return (
     <Reveal direction="right" distance={10} className="mb-10 max-w-4xl sm:mb-12">
       <div className="flex items-center gap-3">
-        <span className="h-[3px] w-8 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="font-tech text-xs font-bold uppercase tracking-[0.18em] text-blue-400 sm:text-sm">
+        <span className="h-[3px] w-8 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+        <p className="font-tech text-xs font-bold uppercase tracking-[0.18em] text-[#38BDF8] sm:text-sm">
           {eyebrow}
         </p>
       </div>
