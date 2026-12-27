@@ -256,7 +256,7 @@ export function SectionHeader({
         {title}
       </h2>
       {subtitle ? (
-        <p className="type-body mt-3.5 text-[var(--text-secondary)]">
+        <p className="type-body mt-3.5 max-w-3xl text-[var(--text-secondary)]">
           {subtitle}
         </p>
       ) : null}

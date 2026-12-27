@@ -31,11 +31,11 @@ export function Skills() {
       id="skills"
       className="scroll-mt-4 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <SectionHeader
-          eyebrow="Technical Skills"
-          title="Languages, frameworks & AI stack"
-          subtitle="Core technologies applied across Generative AI pipelines, full-stack web platforms, and React Native Android builds."
+          eyebrow="Core Capabilities"
+          title="Technical Skills"
+          subtitle="Languages, frameworks & AI stack applied across Generative AI pipelines, full-stack web platforms, and React Native Android builds."
         />
 
         {/* Continuous Infinite Horizontal Technology Ticker */}
@@ -43,8 +43,8 @@ export function Skills() {
           <TechTicker />
         </div>
 
-        {/* Density-Balanced 2-Column Categorized Skills Grid */}
-        <StaggerContainer className="grid gap-5 md:grid-cols-2">
+        {/* Balanced Responsive Categorized Skills Grid (3x2 desktop, 2x3 tablet/laptop, 1x6 mobile) */}
+        <StaggerContainer className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
           {SKILL_CATEGORIES.map((category) => {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             return (

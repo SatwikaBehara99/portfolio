@@ -118,14 +118,14 @@ export function ContactSection() {
       id="contact"
       className="scroll-mt-4 pb-18 pt-14 sm:pb-22 sm:pt-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <SectionHeader
-          eyebrow="Contact & Resume"
-          title="Get in touch"
+          eyebrow="Let's Connect"
+          title="Contact & Resume"
           subtitle="Open to Generative AI, LLM Engineering, and Full-Stack Developer opportunities. Send a message below or connect directly."
         />
 
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid gap-8 lg:grid-cols-12 xl:gap-10">
           {/* Direct Contact + Resume */}
           <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-5">
             <div className="surface-card rounded-2xl p-6 sm:p-7">
@@ -269,7 +269,7 @@ export function ContactSection() {
                 Send a Message
               </h3>
               <p className="type-body mt-1.5 text-[var(--text-secondary)]">
-                Validated server-side and delivered directly to {PROFILE.email}.
+                Validated server-side with Zod; delivered via Resend when configured in environment variables, or reach out directly at {PROFILE.email}.
               </p>
 
               <input

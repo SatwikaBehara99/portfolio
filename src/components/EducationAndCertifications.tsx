@@ -14,16 +14,16 @@ export function EducationAndCertifications() {
       id="education"
       className="scroll-mt-4 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <SectionHeader
           eyebrow="Academic & Credentials"
           title="Education & Certifications"
           subtitle="Computer Science Engineering foundation in AI & ML paired with verified technical certifications."
         />
 
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid gap-8 lg:grid-cols-12 xl:gap-10">
           {/* Education Column */}
-          <div className="min-w-0 space-y-5 lg:col-span-7">
+          <div className="min-w-0 space-y-5 lg:col-span-6">
             <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-blue-400 sm:text-base">
               Education
             </h3>
@@ -77,7 +77,7 @@ export function EducationAndCertifications() {
           </div>
 
           {/* Certifications Column */}
-          <div id="certifications" className="scroll-mt-4 min-w-0 space-y-5 lg:col-span-5">
+          <div id="certifications" className="scroll-mt-4 min-w-0 space-y-5 lg:col-span-6">
             <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-blue-400 sm:text-base">
               Certifications
             </h3>

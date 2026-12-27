@@ -44,16 +44,42 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
 }
 
+/* Full-Viewport Container System (~93.5% viewport width on desktop up to 1780px) */
+.site-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    max-width: min(93.5vw, 1780px);
+    padding-inline: 2rem;
+  }
+}
+
 /* Coherent Responsive Typography Scale */
 .type-hero {
-  font-size: clamp(2.25rem, 4.3vw, 3.55rem);
-  line-height: 1.09;
-  letter-spacing: -0.028em;
+  font-size: clamp(2.4rem, 4.4vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.type-hero-headline {
+  font-size: clamp(1.38rem, 2.15vw, 2.25rem);
+  line-height: 1.24;
+  letter-spacing: -0.018em;
 }
 
 .type-section {
-  font-size: clamp(2.2rem, 3.8vw, 3.45rem);
-  line-height: 1.1;
+  font-size: clamp(2.25rem, 3.85vw, 3.9rem);
+  line-height: 1.08;
   letter-spacing: -0.026em;
 }
 

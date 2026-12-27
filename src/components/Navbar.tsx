@@ -101,7 +101,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+          className="site-container flex h-16 items-center justify-between"
         >
           <motion.a
             href="#hero"

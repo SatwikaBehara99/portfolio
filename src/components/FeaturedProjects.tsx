@@ -993,10 +993,10 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
       id="projects"
       className="scroll-mt-4 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <SectionHeader
-          eyebrow="Featured Projects"
-          title="Selected engineering work"
+          eyebrow="Portfolio Showcase"
+          title="Featured Projects"
           subtitle="Five primary projects spanning multi-client local commerce, AI personal finance, full-stack e-commerce, RAG pipelines, and NLP classification."
         />
 
