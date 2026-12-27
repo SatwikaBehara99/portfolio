@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { scrollToHashTarget } from "@/lib/navigation";
 import { ScrollProgressBar } from "./MotionPrimitives";
 
 const NAV_LINKS = [
@@ -50,12 +51,33 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && /^#(about|skills|experience|projects|education|contact|certifications)$/.test(hash)) {
+      const raf = window.requestAnimationFrame(() => {
+        scrollToHashTarget(hash, { updateHash: false, onNavigate: (id) => setActiveId(id) });
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMobile = false
+  ) => {
+    if (!href.startsWith("#")) return;
+    e.preventDefault();
+    if (closeMobile) setMobileOpen(false);
+    scrollToHashTarget(href, { onNavigate: (id) => setActiveId(id) });
+  };
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -83,6 +105,7 @@ export function Navbar() {
         >
           <motion.a
             href="#hero"
+            onClick={(e) => handleNavClick(e, "#hero")}
             whileHover={prefersReduced ? undefined : { scale: 1.02 }}
             whileTap={prefersReduced ? undefined : { scale: 0.98 }}
             className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
@@ -103,6 +126,7 @@ export function Navbar() {
                 <a
                   key={link.id}
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className={`group relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
                       ? "text-[var(--text-primary)]"
@@ -175,7 +199,7 @@ export function Navbar() {
                       initial={prefersReduced ? false : { opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.03 }}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(e) => handleNavClick(e, link.href, true)}
                       className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                         isActive
                           ? "bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]"
@@ -199,7 +223,7 @@ export function Navbar() {
                   </a>
                   <a
                     href="#contact"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => handleNavClick(e, "#contact", true)}
                     className="inline-flex flex-1 items-center justify-center rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-white"
                   >
                     Let&apos;s Connect

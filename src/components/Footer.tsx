@@ -4,6 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FileText, Mail } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { scrollToHashTarget } from "@/lib/navigation";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 export function Footer() {
@@ -20,13 +21,34 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--text-secondary)]">
-          <a href="#projects" className="link-underline hover:text-[var(--text-primary)]">
+          <a
+            href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToHashTarget("#projects");
+            }}
+            className="link-underline hover:text-[var(--text-primary)]"
+          >
             Projects
           </a>
-          <a href="#experience" className="link-underline hover:text-[var(--text-primary)]">
+          <a
+            href="#experience"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToHashTarget("#experience");
+            }}
+            className="link-underline hover:text-[var(--text-primary)]"
+          >
             Experience
           </a>
-          <a href="#skills" className="link-underline hover:text-[var(--text-primary)]">
+          <a
+            href="#skills"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToHashTarget("#skills");
+            }}
+            className="link-underline hover:text-[var(--text-primary)]"
+          >
             Skills
           </a>
           <a

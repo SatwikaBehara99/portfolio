@@ -991,7 +991,7 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
   return (
     <section
       id="projects"
-      className="scroll-mt-24 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-20 sm:py-24"
+      className="scroll-mt-4 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader

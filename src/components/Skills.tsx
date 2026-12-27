@@ -29,7 +29,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-24 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-20 sm:py-24"
+      className="scroll-mt-4 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -59,7 +59,7 @@ export function Skills() {
                       <h3 className="type-card font-bold text-[var(--text-primary)]">
                         {category.title}
                       </h3>
-                      <p className="mt-1 text-sm text-[var(--text-muted)]">
+                      <p className="mt-1.5 text-[0.95rem] text-[var(--text-secondary)] sm:text-base">
                         {category.subtitle}
                       </p>
                     </div>

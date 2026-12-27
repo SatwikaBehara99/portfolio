@@ -12,7 +12,7 @@ export function EducationAndCertifications() {
   return (
     <section
       id="education"
-      className="scroll-mt-24 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-20 sm:py-24"
+      className="scroll-mt-4 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -24,7 +24,7 @@ export function EducationAndCertifications() {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Education Column */}
           <div className="min-w-0 space-y-5 lg:col-span-7">
-            <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-blue-400">
+            <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-blue-400 sm:text-base">
               Education
             </h3>
 
@@ -42,10 +42,10 @@ export function EducationAndCertifications() {
                           <GraduationCap className="h-5 w-5" aria-hidden="true" />
                         </span>
                         <div>
-                          <h4 className="type-card font-bold text-white">
+                          <h4 className="type-institution font-bold text-white">
                             {edu.institution}
                           </h4>
-                          <p className="mt-1 text-base font-semibold text-slate-200">
+                          <p className="mt-1.5 text-base font-semibold text-slate-200 sm:text-[1.08rem]">
                             {edu.degree}
                           </p>
                         </div>
@@ -56,7 +56,7 @@ export function EducationAndCertifications() {
                       </span>
                     </div>
 
-                    <p className="mt-3.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                    <p className="type-body mt-3.5 text-[var(--text-secondary)]">
                       {edu.focus}
                     </p>
 
@@ -77,8 +77,8 @@ export function EducationAndCertifications() {
           </div>
 
           {/* Certifications Column */}
-          <div id="certifications" className="scroll-mt-24 min-w-0 space-y-5 lg:col-span-5">
-            <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-blue-400">
+          <div id="certifications" className="scroll-mt-4 min-w-0 space-y-5 lg:col-span-5">
+            <h3 className="font-tech text-sm font-bold uppercase tracking-wider text-blue-400 sm:text-base">
               Certifications
             </h3>
 
@@ -97,10 +97,10 @@ export function EducationAndCertifications() {
                       <span className="font-tech text-xs font-bold uppercase tracking-wider text-blue-400">
                         {cert.issuer} · {cert.category}
                       </span>
-                      <h4 className="mt-1 text-base font-bold text-white sm:text-lg">
+                      <h4 className="type-cert mt-1.5 font-bold text-white">
                         {cert.title}
                       </h4>
-                      <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
+                      <p className="mt-1.5 text-sm text-[var(--text-secondary)] sm:text-[0.95rem]">
                         {cert.credentialDetail}
                       </p>
                     </div>

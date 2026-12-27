@@ -116,7 +116,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 pb-24 pt-20 sm:pb-28 sm:pt-24"
+      className="scroll-mt-4 pb-18 pt-14 sm:pb-22 sm:pt-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -138,7 +138,7 @@ export function ContactSection() {
                   Available for Roles
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              <p className="type-body mt-2 text-[var(--text-secondary)]">
                 Reach out directly for interviews, engineering roles, or project discussions.
               </p>
 
@@ -229,7 +229,7 @@ export function ContactSection() {
                 </div>
                 <FileText className="h-5 w-5 text-blue-400" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
+              <p className="type-body mt-2 text-[var(--text-secondary)]">
                 View in browser or download the latest PDF directly.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
@@ -268,7 +268,7 @@ export function ContactSection() {
               <h3 className="type-card font-bold text-[var(--text-primary)]">
                 Send a Message
               </h3>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)] sm:text-base">
+              <p className="type-body mt-1.5 text-[var(--text-secondary)]">
                 Validated server-side and delivered directly to {PROFILE.email}.
               </p>
 

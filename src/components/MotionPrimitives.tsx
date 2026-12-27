@@ -68,8 +68,8 @@ export function Reveal({
     <motion.div
       initial={initialByDirection[direction]}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.52, delay, ease: EASE_CURVE }}
+      viewport={{ once: true, amount: 0.02 }}
+      transition={{ duration: 0.34, delay: Math.min(delay, 0.12), ease: EASE_CURVE }}
       className={className}
     >
       {children}
@@ -80,7 +80,7 @@ export function Reveal({
 export function ImageClipReveal({
   children,
   className,
-  delay = 0.06,
+  delay = 0.04,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -94,10 +94,10 @@ export function ImageClipReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.97, clipPath: "inset(4% 0% 4% 0% round 16px)" }}
+      initial={{ opacity: 0, scale: 0.98, clipPath: "inset(3% 0% 3% 0% round 16px)" }}
       whileInView={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.58, delay, ease: EASE_CURVE }}
+      viewport={{ once: true, amount: 0.04 }}
+      transition={{ duration: 0.38, delay, ease: EASE_CURVE }}
       className={className}
     >
       {children}
@@ -108,7 +108,7 @@ export function ImageClipReveal({
 export function StaggerContainer({
   children,
   className,
-  stagger = 0.065,
+  stagger = 0.045,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -124,7 +124,7 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.02 }}
       variants={{
         hidden: {},
         visible: {
@@ -245,18 +245,18 @@ export function SectionHeader({
   subtitle?: string;
 }) {
   return (
-    <Reveal direction="right" distance={18} className="mb-12 max-w-3xl sm:mb-14">
+    <Reveal direction="right" distance={10} className="mb-10 max-w-4xl sm:mb-12">
       <div className="flex items-center gap-3">
         <span className="h-[3px] w-8 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
         <p className="font-tech text-xs font-bold uppercase tracking-[0.18em] text-blue-400 sm:text-sm">
           {eyebrow}
         </p>
       </div>
-      <h2 className="type-section mt-3.5 font-extrabold text-[var(--text-primary)]">
+      <h2 className="type-section mt-3 font-extrabold text-[var(--text-primary)]">
         {title}
       </h2>
       {subtitle ? (
-        <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.1rem]">
+        <p className="type-body mt-3.5 text-[var(--text-secondary)]">
           {subtitle}
         </p>
       ) : null}
