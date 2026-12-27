@@ -30,7 +30,7 @@ export function AdditionalEngineering() {
                 className="surface-card flex w-full flex-col rounded-3xl p-6 sm:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-[#151e31] px-3.5 py-1 font-tech text-xs font-semibold text-blue-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#334155] bg-[#161E31] px-3.5 py-1 font-tech text-xs font-semibold text-[#38BDF8]">
                     <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                     {item.organization}
                   </span>
@@ -68,7 +68,7 @@ export function AdditionalEngineering() {
                   {item.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3 py-1.5 font-tech text-xs font-medium text-slate-100 sm:text-sm"
+                      className="rounded-lg border border-[#1E293B] bg-[#161E31] px-3 py-1.5 font-tech text-xs font-medium text-[#F8FAFC] sm:text-sm"
                     >
                       {tech}
                     </span>

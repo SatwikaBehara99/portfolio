@@ -26,9 +26,9 @@ import {
 } from "./MotionPrimitives";
 
 export interface OptionalProjectAssets {
-  quickpickCustomerAndroid: boolean;
-  quickpickMerchantAndroid: boolean;
-  spendwiseAndroid: boolean;
+  quickpickCustomerScreens: Record<string, string>;
+  quickpickMerchantScreens: Record<string, string>;
+  spendwiseAndroidScreens: Record<string, string>;
   buybasketScreens: string[];
 }
 
@@ -74,7 +74,7 @@ function ProjectHeadingWithGitHub({
           aria-label={`View ${projectName} GitHub Repository`}
           whileHover={prefersReduced ? undefined : { scale: 1.04, y: -1 }}
           whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-700/90 bg-[#141d30] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-blue-400 hover:bg-blue-500/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#334155] bg-[#161E31] px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:bg-[#38BDF8]/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
         >
           <GitHubIcon className="h-3.5 w-3.5" />
           <span>GitHub</span>
@@ -167,8 +167,24 @@ function QuickPickCard({
 }) {
   const webSurfaces = (project.surfaces || []).filter((s) => Boolean(s.imagePath));
   const [activeId, setActiveId] = useState(webSurfaces[0]?.id || "customer-web");
+  const [mobileAndroidTab, setMobileAndroidTab] = useState<"customer" | "merchant">("customer");
   const prefersReduced = useReducedMotion();
-  const active = webSurfaces.find((s) => s.id === activeId) || webSurfaces[0];
+  const activeIdx = Math.max(
+    0,
+    webSurfaces.findIndex((s) => s.id === activeId)
+  );
+  const active = webSurfaces[activeIdx] || webSurfaces[0];
+
+  const handleWebTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (webSurfaces.length === 0) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveId(webSurfaces[(activeIdx + 1) % webSurfaces.length].id);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveId(webSurfaces[(activeIdx - 1 + webSurfaces.length) % webSurfaces.length].id);
+    }
+  };
 
   const webAndRepoLinks = project.links.filter((l) => !l.kind.startsWith("apk"));
 
@@ -184,9 +200,7 @@ function QuickPickCard({
         "AI natural-language item & shop search",
         "Open-now verified storefront cards",
       ],
-      nativeScreenshotPath: assets.quickpickCustomerAndroid
-        ? "/images/projects/quickpick/customer-android.png"
-        : undefined,
+      nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-home"],
     },
     {
       id: "qp-c-catalog",
@@ -199,6 +213,7 @@ function QuickPickCard({
         "Live stock availability indicators",
         "Quick add-to-cart pre-order actions",
       ],
+      nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-catalog"],
     },
     {
       id: "qp-c-cart",
@@ -211,6 +226,7 @@ function QuickPickCard({
         "Scheduled pickup window selection",
         "Direct pre-order submission to NestJS API",
       ],
+      nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-cart"],
     },
     {
       id: "qp-c-orders",
@@ -223,6 +239,7 @@ function QuickPickCard({
         "Unique 6-digit pickup verification code",
         "Store address & collection instructions",
       ],
+      nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-orders"],
     },
   ];
 
@@ -238,9 +255,7 @@ function QuickPickCard({
         "Pending & preparing order count overview",
         "Quick navigation to queue & verification",
       ],
-      nativeScreenshotPath: assets.quickpickMerchantAndroid
-        ? "/images/projects/quickpick/merchant-android.png"
-        : undefined,
+      nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-overview"],
     },
     {
       id: "qp-m-orders",
@@ -253,6 +268,7 @@ function QuickPickCard({
         "Order item breakdown & customer pickup slot",
         "One-tap status updates synced to customer app",
       ],
+      nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-orders"],
     },
     {
       id: "qp-m-products",
@@ -265,6 +281,7 @@ function QuickPickCard({
         "Stock quantity & in-stock availability toggles",
         "Instant sync with web & customer catalog",
       ],
+      nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-products"],
     },
     {
       id: "qp-m-verify",
@@ -277,6 +294,7 @@ function QuickPickCard({
         "Server-side JWT & order ownership validation",
         "Order completion & audit state transition",
       ],
+      nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-verify"],
     },
   ];
 
@@ -319,6 +337,7 @@ function QuickPickCard({
           <div
             role="tablist"
             aria-label="QuickPick Web Surfaces"
+            onKeyDown={handleWebTabKeyDown}
             className="flex flex-wrap gap-2"
           >
             {webSurfaces.map((surface) => {
@@ -423,7 +442,70 @@ function QuickPickCard({
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          {/* Mobile Customer / Merchant App Toggle (< md) */}
+          <div
+            role="tablist"
+            aria-label="QuickPick Android Applications Switcher"
+            className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-[#1E293B] bg-[#06080F] p-1 md:hidden"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileAndroidTab === "customer"}
+              onClick={() => setMobileAndroidTab("customer")}
+              className={`min-h-[40px] rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                mobileAndroidTab === "customer"
+                  ? "bg-[#2563EB] text-white shadow-sm"
+                  : "text-[#94A3B8] hover:text-[#F8FAFC]"
+              }`}
+            >
+              Customer App
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileAndroidTab === "merchant"}
+              onClick={() => setMobileAndroidTab("merchant")}
+              className={`min-h-[40px] rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                mobileAndroidTab === "merchant"
+                  ? "bg-[#4F46E5] text-white shadow-sm"
+                  : "text-[#94A3B8] hover:text-[#F8FAFC]"
+              }`}
+            >
+              Merchant App
+            </button>
+          </div>
+
+          <div className="md:hidden">
+            {mobileAndroidTab === "customer" ? (
+              <AndroidMockup
+                appName="QuickPick Customer App"
+                packageName="com.quickpick.customer"
+                roleLabel="Customer Mobile App"
+                accentColor="blue"
+                description="Customer-facing Android application for neighborhood shop discovery, live catalog browsing, pre-orders, and 6-digit pickup verification."
+                screens={customerAndroidScreens}
+                apkHref="https://expo.dev/artifacts/eas/g3SuCZdwWTvMgDo1n_CAX-INrxWDvrK22C5Eb8_PzAk.apk"
+                apkLabel="Download Customer APK"
+                testIdPrefix="quickpick-customer-android-mobile"
+              />
+            ) : (
+              <AndroidMockup
+                appName="QuickPick Merchant App"
+                packageName="com.quickpick.merchant"
+                roleLabel="Merchant Mobile App"
+                accentColor="indigo"
+                description="Merchant-facing Android application for incoming order management, inventory updates, store availability, and counter pickup OTP verification."
+                screens={merchantAndroidScreens}
+                apkHref="https://expo.dev/artifacts/eas/FrWHKcxEsrb9Z-jAwwQ8T2eHO8Me9cPN0YmzuTYUaNI.apk"
+                apkLabel="Download Merchant APK"
+                testIdPrefix="quickpick-merchant-android-mobile"
+              />
+            )}
+          </div>
+
+          {/* Desktop & Tablet Side-by-Side Presentation (>= md) */}
+          <div className="hidden gap-5 md:grid md:grid-cols-2">
             <AndroidMockup
               appName="QuickPick Customer App"
               packageName="com.quickpick.customer"
@@ -493,9 +575,7 @@ function SpendWiseCard({
         "Available Budget vs. Reserved Savings summary",
         "Category breakdown & monthly bar charts",
       ],
-      nativeScreenshotPath: assets.spendwiseAndroid
-        ? "/images/projects/spendwise/android-app.png"
-        : undefined,
+      nativeScreenshotPath: assets.spendwiseAndroidScreens["sw-dashboard"],
     },
     {
       id: "sw-transactions",
@@ -508,6 +588,7 @@ function SpendWiseCard({
         "Category, type & date-range filtering",
         "Supabase Storage receipt attachment support",
       ],
+      nativeScreenshotPath: assets.spendwiseAndroidScreens["sw-transactions"],
     },
     {
       id: "sw-budgets",
@@ -520,6 +601,7 @@ function SpendWiseCard({
         "Category-level limits without double-counting",
         "Healthy / warning / exceeded alert states",
       ],
+      nativeScreenshotPath: assets.spendwiseAndroidScreens["sw-budgets"],
     },
     {
       id: "sw-insights",
@@ -532,6 +614,7 @@ function SpendWiseCard({
         "Spending pattern summaries & savings tips",
         "Protected by Supabase Auth & PostgreSQL RLS",
       ],
+      nativeScreenshotPath: assets.spendwiseAndroidScreens["sw-insights"],
     },
   ];
 
@@ -655,6 +738,17 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
   );
   const active = surfaces[activeIdx] || surfaces[0];
 
+  const handleBuyBasketKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (surfaces.length === 0) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveId(surfaces[(activeIdx + 1) % surfaces.length].id);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveId(surfaces[(activeIdx - 1 + surfaces.length) % surfaces.length].id);
+    }
+  };
+
   return (
     <InteractiveTiltCard className="group/tilt rounded-3xl">
       <article
@@ -687,7 +781,12 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
 
         <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 space-y-3.5 lg:col-span-6">
-            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="BuyBasket screens">
+            <div
+              className="flex flex-wrap gap-1.5"
+              role="tablist"
+              aria-label="BuyBasket screens"
+              onKeyDown={handleBuyBasketKeyDown}
+            >
               {surfaces.map((surface) => {
                 const selected = surface.id === activeId;
                 return (
@@ -802,8 +901,8 @@ function LmsProjectCard({ project }: { project: FeaturedProject }) {
           </div>
 
           {project.projectLabel ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-[#151e31] px-3.5 py-1 font-tech text-xs font-medium text-slate-200">
-              <Users className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#334155] bg-[#161E31] px-3.5 py-1 font-tech text-xs font-medium text-[#F8FAFC]">
+              <Users className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
               {project.projectLabel}
             </span>
           ) : null}
@@ -973,7 +1072,7 @@ function MentalHealthCard({ project }: { project: FeaturedProject }) {
             </div>
 
             {project.disclaimer ? (
-              <p className="rounded-xl border border-slate-700/80 bg-[#0d1422] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <p className="rounded-xl border border-[#1E293B] bg-[#161E31] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {project.disclaimer}
               </p>
             ) : null}
@@ -1001,10 +1100,10 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
           subtitle="Five primary projects spanning multi-client local commerce, AI personal finance, full-stack e-commerce, RAG pipelines, and NLP classification."
         />
 
-        {/* Quick-Jump Project Index for Fast Recruiter Navigation */}
+        {/* Quick-Jump Project Index (Horizontal Rail on Mobile, Wrap on Desktop) */}
         <nav
           aria-label="Featured projects quick jump"
-          className="mb-8 flex flex-wrap items-center gap-2 sm:mb-10"
+          className="no-scrollbar mb-8 flex items-center gap-2 overflow-x-auto pb-1 sm:mb-10 sm:flex-wrap sm:overflow-visible"
         >
           {FEATURED_PROJECTS.map((proj) => (
             <a
@@ -1014,9 +1113,9 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
                 e.preventDefault();
                 scrollToHashTarget(`#${proj.slug}`);
               }}
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-white sm:text-sm"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#1E293B] bg-[#111726] px-4 py-1.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#3B82F6] hover:text-[#F8FAFC] sm:text-sm"
             >
-              <span className="font-tech text-[11px] font-bold text-blue-400">
+              <span className="font-tech text-[11px] font-bold text-[#38BDF8]">
                 {proj.index}
               </span>
               <span>{proj.shortTitle}</span>

@@ -82,13 +82,16 @@ const TICKER_ROWS: TickerRow[] = [
 function TickerChip({ name, highlight = false }: { name: string; highlight?: boolean }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-5 sm:text-[0.94rem] ${
+      className={`inline-flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors sm:px-5 sm:py-2.5 sm:text-[0.94rem] ${
         highlight
-          ? "border-slate-700/90 bg-[#151e31] text-slate-100 hover:border-blue-400 hover:bg-blue-500/15 hover:text-white"
-          : "border-slate-700/75 bg-[#121929] text-slate-100 hover:border-blue-400 hover:bg-blue-500/15 hover:text-white"
+          ? "border-[#334155] bg-[#161E31] text-[#F8FAFC] hover:border-[#38BDF8] hover:bg-[#38BDF8]/12 hover:text-white"
+          : "border-[#1E293B] bg-[#111726] text-[#F8FAFC] hover:border-[#3B82F6] hover:bg-[#2563EB]/15 hover:text-white"
       }`}
     >
-      <span className="h-2 w-2 rounded-full bg-blue-400" aria-hidden="true" />
+      <span
+        className={`h-2 w-2 rounded-full ${highlight ? "bg-[#38BDF8]" : "bg-[#3B82F6]"}`}
+        aria-hidden="true"
+      />
       <span>{name}</span>
     </span>
   );
@@ -102,7 +105,7 @@ export function TechTicker() {
         return (
           <div key={row.id} className="space-y-2">
             <div className="flex items-center gap-3 px-1">
-              <span className="font-tech text-xs font-bold uppercase tracking-[0.14em] text-blue-400">
+              <span className="font-tech text-xs font-bold uppercase tracking-[0.14em] text-[#38BDF8]">
                 {row.label}
               </span>
               <span className="h-px flex-1 bg-[var(--border-subtle)]" aria-hidden="true" />
