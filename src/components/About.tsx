@@ -4,6 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Cpu, Database, Layers, Smartphone } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { scrollToHashTarget } from "@/lib/navigation";
 import { Reveal, SectionHeader, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 const PILLAR_ICONS = [Cpu, Layers, Smartphone, Database];
@@ -14,7 +15,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-b border-[var(--border-subtle)] py-20 sm:py-24"
+      className="scroll-mt-4 border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -32,7 +33,7 @@ export function About() {
             {PROFILE.aboutParagraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="text-base leading-[1.8] text-[var(--text-secondary)] sm:text-[1.08rem]"
+                className="type-body text-[var(--text-secondary)]"
               >
                 {paragraph}
               </p>
@@ -51,6 +52,10 @@ export function About() {
               </motion.a>
               <a
                 href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToHashTarget("#projects");
+                }}
                 className="link-underline inline-flex items-center gap-2 px-1 py-2 text-sm font-semibold text-blue-400 sm:text-base"
               >
                 Explore Featured Projects →
@@ -74,7 +79,7 @@ export function About() {
                     <h3 className="type-card font-bold text-[var(--text-primary)]">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.95rem]">
+                    <p className="mt-2.5 text-[0.98rem] leading-relaxed text-[var(--text-secondary)] sm:text-[1.04rem]">
                       {pillar.description}
                     </p>
                   </motion.div>

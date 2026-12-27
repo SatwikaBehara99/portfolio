@@ -12,7 +12,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="scroll-mt-24 border-b border-[var(--border-subtle)] py-20 sm:py-24"
+      className="scroll-mt-4 border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -61,10 +61,10 @@ export function Experience() {
                         {exp.company}
                       </span>
                     </div>
-                    <h3 className="mt-2.5 text-lg font-semibold text-blue-400 sm:text-xl">
+                    <h3 className="mt-2.5 text-xl font-semibold text-blue-400 sm:text-[1.35rem]">
                       {exp.role}
                     </h3>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                    <p className="type-body mt-2.5 max-w-3xl text-[var(--text-secondary)]">
                       {exp.summary}
                     </p>
                   </div>
@@ -84,10 +84,10 @@ export function Experience() {
                   {exp.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200 sm:text-base"
+                      className="flex items-start gap-2.5 text-[0.98rem] leading-relaxed text-slate-200 sm:text-[1.06rem]"
                     >
                       <CheckCircle2
-                        className="mt-1 h-4 w-4 shrink-0 text-blue-400"
+                        className="mt-1.5 h-4 w-4 shrink-0 text-blue-400"
                         aria-hidden="true"
                       />
                       <span>{item}</span>

@@ -12,7 +12,7 @@ export function AdditionalEngineering() {
   return (
     <section
       id="additional-work"
-      className="scroll-mt-24 border-b border-[var(--border-subtle)] py-20 sm:py-24"
+      className="scroll-mt-4 border-b border-[var(--border-subtle)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -39,13 +39,13 @@ export function AdditionalEngineering() {
                   </span>
                 </div>
 
-                <h3 className="type-card mt-4 font-bold text-[var(--text-primary)]">
+                <h3 className="type-contribution mt-4 font-bold text-[var(--text-primary)]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm font-medium text-indigo-300">
+                <p className="mt-1.5 text-base font-semibold text-indigo-300">
                   {item.roleContext}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                <p className="type-body mt-3 text-[var(--text-secondary)]">
                   {item.summary}
                 </p>
 
@@ -53,10 +53,10 @@ export function AdditionalEngineering() {
                   {item.contributions.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200 sm:text-[0.96rem]"
+                      className="flex items-start gap-2.5 text-[0.98rem] leading-relaxed text-slate-200 sm:text-[1.06rem]"
                     >
                       <CheckCircle2
-                        className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                        className="mt-1.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
                         aria-hidden="true"
                       />
                       <span>{point}</span>

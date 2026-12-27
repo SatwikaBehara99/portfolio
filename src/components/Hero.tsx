@@ -13,6 +13,7 @@ import {
   Send,
 } from "lucide-react";
 import { PORTRAIT_PATH, PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { scrollToHashTarget } from "@/lib/navigation";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { EASE_CURVE, InteractiveTiltCard } from "./MotionPrimitives";
 
@@ -148,6 +149,10 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
           >
             <motion.a
               href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToHashTarget("#projects");
+              }}
               whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
               className="btn-shimmer group inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
@@ -175,6 +180,10 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
 
             <motion.a
               href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToHashTarget("#contact");
+              }}
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
               className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
