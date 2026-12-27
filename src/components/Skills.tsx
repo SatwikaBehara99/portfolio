@@ -36,7 +36,6 @@ export function Skills() {
           eyebrow="Technical Skills"
           title="Languages, frameworks & AI stack"
           subtitle="Core technologies applied across Generative AI pipelines, full-stack web platforms, and React Native Android builds."
-          prominent
         />
 
         {/* Continuous Infinite Horizontal Technology Ticker */}
@@ -56,7 +55,7 @@ export function Skills() {
                   className="surface-card group rounded-2xl p-5 sm:p-6"
                 >
                   <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
-                    <h3 className="text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                    <h3 className="type-card font-bold text-[var(--text-primary)]">
                       {category.title}
                     </h3>
                     <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">

@@ -16,7 +16,6 @@ export function Experience() {
           eyebrow="Experience"
           title="Professional Experience"
           subtitle="Industry engineering contributions across full-stack rental platforms, internal CRM systems, and supervised NLP classification."
-          prominent
         />
 
         <div className="relative space-y-8 pl-7 sm:pl-11">
@@ -55,11 +54,11 @@ export function Experience() {
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400">
                         <Briefcase className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <span className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                      <span className="type-company font-bold text-white">
                         {exp.company}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-base font-semibold text-blue-400 sm:text-lg">
+                    <h3 className="mt-2 text-lg font-semibold text-blue-400 sm:text-xl">
                       {exp.role}
                     </h3>
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">

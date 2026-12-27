@@ -60,8 +60,8 @@ function ProjectHeadingWithGitHub({
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-3">
-      <h3 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+    <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-2 md:flex-nowrap">
+      <h3 className="type-project min-w-0 font-bold text-[var(--text-primary)]">
         {title}
       </h3>
       {githubUrl ? (
@@ -71,11 +71,12 @@ function ProjectHeadingWithGitHub({
           rel="noopener noreferrer"
           title="View GitHub Repository"
           aria-label={`View ${projectName} GitHub Repository`}
-          whileHover={prefersReduced ? undefined : { scale: 1.08, y: -1 }}
-          whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-[#151e31] text-slate-300 transition-colors hover:border-blue-400 hover:bg-blue-500/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          whileHover={prefersReduced ? undefined : { scale: 1.04, y: -1 }}
+          whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-700/90 bg-[#141d30] px-3 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:border-blue-400 hover:bg-blue-500/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
         >
-          <GitHubIcon className="h-4 w-4" />
+          <GitHubIcon className="h-3.5 w-3.5" />
+          <span>GitHub</span>
         </motion.a>
       ) : null}
     </div>
@@ -285,8 +286,8 @@ function QuickPickCard({
         data-project-order="1"
         className="surface-card rounded-3xl border-[var(--accent-primary)]/30 p-6 sm:p-8"
       >
-        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
+        <div className="border-b border-[var(--border-subtle)] pb-6">
+          <div className="w-full">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[var(--accent-primary)] px-3 py-1 font-tech text-xs font-bold text-white">
                 PROJECT {project.index}
@@ -300,7 +301,7 @@ function QuickPickCard({
               githubUrl={project.githubUrl}
               projectName={project.shortTitle}
             />
-            <p className="mt-2.5 text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
               {project.tagline}
             </p>
           </div>
@@ -997,7 +998,6 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
           eyebrow="Featured Projects"
           title="Selected engineering work"
           subtitle="Five primary projects spanning multi-client local commerce, AI personal finance, full-stack e-commerce, RAG pipelines, and NLP classification."
-          prominent
         />
 
         <div className="space-y-8">
