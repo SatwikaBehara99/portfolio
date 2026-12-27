@@ -6,7 +6,7 @@
   --bg-section: #0d121d;
   --bg-elevated: #121826;
   --bg-subtle: #171f31;
-  --bg-glass: rgba(9, 12, 20, 0.86);
+  --bg-glass: rgba(9, 12, 20, 0.88);
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
@@ -22,20 +22,21 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  transition: background-color 0.24s ease, color 0.24s ease;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -46,37 +47,38 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Coherent Responsive Typography Scale */
 .type-hero {
-  font-size: clamp(2.1rem, 4.1vw, 3.35rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.2rem, 4.3vw, 3.45rem);
+  line-height: 1.09;
+  letter-spacing: -0.028em;
 }
 
 .type-section {
-  font-size: clamp(1.95rem, 3.3vw, 2.85rem);
-  line-height: 1.14;
-  letter-spacing: -0.022em;
+  font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.024em;
 }
 
 .type-project {
-  font-size: clamp(1.38rem, 2.15vw, 1.98rem);
+  font-size: clamp(1.42rem, 2.25vw, 2.04rem);
   line-height: 1.22;
   letter-spacing: -0.018em;
 }
 
 .type-company {
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.42rem, 2.2vw, 1.88rem);
+  line-height: 1.2;
+  letter-spacing: -0.016em;
 }
 
 .type-card {
-  font-size: clamp(1.06rem, 1.3vw, 1.22rem);
-  line-height: 1.35;
+  font-size: clamp(1.12rem, 1.45vw, 1.32rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
 }
 
 .type-body-lead {
-  font-size: clamp(1.08rem, 1.35vw, 1.26rem);
-  line-height: 1.6;
+  font-size: clamp(1.14rem, 1.48vw, 1.34rem);
+  line-height: 1.58;
 }
 
 .bg-subtle-grid {

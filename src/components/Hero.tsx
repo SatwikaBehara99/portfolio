@@ -11,7 +11,6 @@ import {
   GraduationCap,
   MapPin,
   Send,
-  Sparkles,
 } from "lucide-react";
 import { PORTRAIT_PATH, PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
@@ -27,7 +26,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
   const prefersReduced = useReducedMotion();
   const [tickerIndex, setTickerIndex] = useState(0);
   const { scrollY } = useScroll();
-  const rightParallaxY = useTransform(scrollY, [0, 500], [0, 24]);
+  const rightParallaxY = useTransform(scrollY, [0, 500], [0, 22]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -56,27 +55,27 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
         <>
           <motion.div
             aria-hidden="true"
-            animate={{ scale: [1, 1.08, 1], opacity: [0.08, 0.13, 0.08] }}
+            animate={{ scale: [1, 1.07, 1], opacity: [0.07, 0.11, 0.07] }}
             transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute -top-36 right-6 h-[460px] w-[460px] rounded-full bg-[var(--accent-primary)] blur-3xl"
+            className="pointer-events-none absolute -top-36 right-6 h-[440px] w-[440px] rounded-full bg-[var(--accent-primary)] blur-3xl"
           />
           <motion.div
             aria-hidden="true"
-            animate={{ scale: [1.05, 0.96, 1.05], opacity: [0.05, 0.09, 0.05] }}
+            animate={{ scale: [1.05, 0.96, 1.05], opacity: [0.04, 0.08, 0.04] }}
             transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
             className="pointer-events-none absolute -bottom-32 left-4 h-[340px] w-[340px] rounded-full bg-[var(--accent-secondary)] blur-3xl"
           />
         </>
       ) : null}
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
-        {/* Primary Content Column */}
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-18 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-22">
+        {/* Left Content Column */}
         <div className="min-w-0 lg:col-span-7">
           <motion.div
             {...fadeUp(0)}
-            className="mb-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs shadow-xs sm:rounded-full"
+            className="mb-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-1.5 text-xs shadow-xs sm:rounded-full"
           >
-            <span className="inline-flex items-center gap-2 font-medium text-blue-400">
+            <span className="inline-flex items-center gap-2 font-semibold text-blue-400">
               <span className="relative flex h-2 w-2">
                 {!prefersReduced ? (
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
@@ -94,14 +93,14 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
 
           <motion.p
             {...fadeUp(0.06)}
-            className="text-sm font-semibold tracking-wide text-blue-400 sm:text-base"
+            className="text-sm font-bold tracking-wide text-blue-400 sm:text-base"
           >
             {PROFILE.name} · {PROFILE.positioning}
           </motion.p>
 
           <motion.h1
             {...fadeUp(0.12)}
-            className="type-hero mt-3 font-bold text-[var(--text-primary)]"
+            className="type-hero mt-3 font-extrabold text-[var(--text-primary)]"
           >
             {PROFILE.heroHeading}
           </motion.h1>
@@ -127,7 +126,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
                   transition={{ duration: 0.3, ease: EASE_CURVE }}
-                  className="block font-tech text-xs text-indigo-300 sm:text-sm"
+                  className="block font-tech text-xs font-medium text-indigo-300 sm:text-sm"
                 >
                   {FOCUS_TICKER[tickerIndex]}
                 </motion.span>
@@ -145,7 +144,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
           {/* Interactive CTA Buttons */}
           <motion.div
             {...fadeUp(0.25)}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
             <motion.a
               href="#projects"
@@ -191,7 +190,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
           {/* Secondary Profile Links */}
           <motion.div
             {...fadeUp(0.3)}
-            className="mt-7 flex flex-wrap items-center gap-5 text-sm text-[var(--text-secondary)]"
+            className="mt-6 flex flex-wrap items-center gap-5 text-sm text-[var(--text-secondary)]"
           >
             <motion.a
               href={PROFILE.github}
@@ -228,9 +227,28 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
               <span>View Resume</span>
             </motion.a>
           </motion.div>
+
+          {/* Compact Academic Identity Strip (Moved cleanly out of photograph) */}
+          <motion.div
+            {...fadeUp(0.35)}
+            className="mt-6 inline-flex items-start gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/90 px-4 py-3"
+          >
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="text-xs leading-relaxed sm:text-sm">
+              <p className="font-semibold text-[var(--text-primary)]">
+                {PROFILE.heroEducation.degree}
+              </p>
+              <p className="text-[var(--text-secondary)]">
+                {PROFILE.heroEducation.institution} ·{" "}
+                <span className="font-semibold text-blue-400">{PROFILE.heroEducation.cgpa}</span>
+              </p>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Right Column: Prominent Personal Portrait */}
+        {/* Right Column: Clean, Natural Personal Photograph (No Overlays or Filters) */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, scale: 0.94, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -239,49 +257,21 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
           className="min-w-0 lg:col-span-5"
         >
           {hasPortrait ? (
-            <InteractiveTiltCard className="group/tilt mx-auto max-w-[400px] rounded-3xl lg:max-w-[430px]">
-              {/* Subtle radial lighting backdrop behind frame */}
+            <InteractiveTiltCard className="group/tilt mx-auto max-w-[390px] rounded-3xl lg:max-w-[430px]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-blue-500/20 via-indigo-500/10 to-transparent opacity-70 blur-xl"
+                className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-blue-500/18 via-indigo-500/8 to-transparent opacity-65 blur-xl"
               />
-              <div className="surface-card relative overflow-hidden rounded-3xl border-[var(--border-strong)] p-3.5">
-                <div className="relative aspect-[4/4.5] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0b101b]">
+              <div className="surface-card relative overflow-hidden rounded-3xl border-[var(--border-strong)] p-2.5 shadow-2xl">
+                <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0b101b]">
                   <Image
                     src={PORTRAIT_PATH}
                     alt="Behara Satwika — Generative AI and Full-Stack Developer"
                     fill
                     priority
-                    sizes="(max-width: 768px) 90vw, 420px"
-                    className="object-cover object-[48%_22%] transition-transform duration-500 ease-out group-hover/tilt:scale-[1.03]"
+                    sizes="(max-width: 768px) 90vw, 430px"
+                    className="object-cover object-[46%_22%] scale-[1.34] origin-[46%_24%] transition-transform duration-500 ease-out group-hover/tilt:scale-[1.38]"
                   />
-                  {/* Refined bottom vignette for caption legibility */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#090c14]/85 via-[#090c14]/30 to-transparent"
-                  />
-                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#090c14]/75 px-3.5 py-2 backdrop-blur-md">
-                    <div>
-                      <p className="text-sm font-bold text-white">{PROFILE.name}</p>
-                      <p className="text-[11px] text-slate-300">
-                        Generative AI &amp; Full-Stack Developer
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-blue-400/30 bg-blue-500/15 px-2.5 py-1 font-tech text-[10px] font-semibold text-blue-300">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
-                      AI &amp; ML
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-3 flex items-center justify-between px-1.5 text-xs text-[var(--text-secondary)]">
-                  <span className="inline-flex items-center gap-1.5 font-medium">
-                    <GraduationCap className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
-                    B.Tech CSE (AI &amp; ML) · CGPA 8.88
-                  </span>
-                  <span className="font-tech text-[11px] text-[var(--text-muted)]">
-                    Web · AI · Android
-                  </span>
                 </div>
               </div>
             </InteractiveTiltCard>

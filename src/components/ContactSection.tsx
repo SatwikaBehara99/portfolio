@@ -114,7 +114,10 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20">
+    <section
+      id="contact"
+      className="scroll-mt-24 pb-24 pt-20 sm:pb-28 sm:pt-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Contact & Resume"
@@ -125,22 +128,22 @@ export function ContactSection() {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Direct Contact + Resume */}
           <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-5">
-            <div className="surface-card rounded-2xl p-6">
+            <div className="surface-card rounded-2xl p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="type-card font-bold text-[var(--text-primary)]">
                   Direct Contact
                 </h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                   Available for Roles
                 </span>
               </div>
-              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 Reach out directly for interviews, engineering roles, or project discussions.
               </p>
 
-              <div className="mt-4 space-y-2.5 text-sm">
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]">
+              <div className="mt-5 space-y-3 text-sm sm:text-base">
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5 transition-colors hover:border-[var(--accent-primary)]">
                   <a
                     href={`mailto:${PROFILE.email}`}
                     className="flex min-w-0 flex-1 items-center gap-3"
@@ -155,16 +158,16 @@ export function ContactSection() {
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
                     title="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-tech text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-blue-400 hover:text-white"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 font-tech text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-blue-400 hover:text-white"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                         <span className="text-emerald-300">Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Copy</span>
                       </>
                     )}
@@ -174,26 +177,26 @@ export function ContactSection() {
                 <motion.a
                   href="tel:+916303685190"
                   whileHover={prefersReduced ? undefined : { x: 3 }}
-                  className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3 transition-colors hover:border-[var(--accent-primary)]"
+                  className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5 transition-colors hover:border-[var(--accent-primary)]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
                   <span className="font-medium text-[var(--text-primary)]">{PROFILE.phone}</span>
                 </motion.a>
 
-                <div className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3">
+                <div className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]" aria-hidden="true" />
                   <span className="text-[var(--text-secondary)]">{PROFILE.location}</span>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <motion.a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-blue-300 sm:text-sm"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
@@ -205,7 +208,7 @@ export function ContactSection() {
                   rel="noopener noreferrer"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-blue-300 sm:text-sm"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
@@ -214,31 +217,31 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="surface-card rounded-2xl p-6">
+            <div className="surface-card rounded-2xl p-6 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="font-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                  <p className="font-tech text-xs font-semibold uppercase tracking-wider text-blue-400">
                     Curriculum Vitae
                   </p>
-                  <h3 className="mt-0.5 text-lg font-bold text-[var(--text-primary)]">
+                  <h3 className="type-card mt-1 font-bold text-[var(--text-primary)]">
                     Resume
                   </h3>
                 </div>
-                <FileText className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
+                <FileText className="h-5 w-5 text-blue-400" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-sm text-[var(--text-secondary)]">
+              <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
                 View in browser or download the latest PDF directly.
               </p>
-              <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <motion.a
                   href={RESUME_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-blue-300 sm:text-sm"
                 >
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>View Resume</span>
                 </motion.a>
                 <motion.a
@@ -246,9 +249,9 @@ export function ContactSection() {
                   download="Behara-Satwika-Resume.pdf"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="btn-shimmer inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95"
+                  className="btn-shimmer inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:text-sm"
                 >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume</span>
                 </motion.a>
               </div>
@@ -262,10 +265,10 @@ export function ContactSection() {
               noValidate
               className="surface-card rounded-2xl p-6 sm:p-8"
             >
-              <h3 className="text-xl font-bold text-[var(--text-primary)]">
+              <h3 className="type-card font-bold text-[var(--text-primary)]">
                 Send a Message
               </h3>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)] sm:text-base">
                 Validated server-side and delivered directly to {PROFILE.email}.
               </p>
 
@@ -280,7 +283,7 @@ export function ContactSection() {
                 className="hidden"
               />
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -296,7 +299,7 @@ export function ContactSection() {
                     value={form.fullName}
                     onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
                     placeholder="Your Name"
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none sm:text-base"
                   />
                 </div>
 
@@ -315,7 +318,7 @@ export function ContactSection() {
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none sm:text-base"
                   />
                 </div>
               </div>
@@ -335,7 +338,7 @@ export function ContactSection() {
                   value={form.subject}
                   onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
                   placeholder="Generative AI / Full-Stack Opportunity"
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none sm:text-base"
                 />
               </div>
 
@@ -354,7 +357,7 @@ export function ContactSection() {
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                   placeholder="Share details about the role, team, or project..."
-                  className="w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none sm:text-base"
                 />
               </div>
 
@@ -378,8 +381,8 @@ export function ContactSection() {
                 </div>
               )}
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-xs text-[var(--text-muted)]">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-xs text-[var(--text-muted)] sm:text-sm">
                   Protected with Zod validation &amp; spam filtering.
                 </p>
                 <motion.button

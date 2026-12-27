@@ -10,12 +10,15 @@ export function Experience() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="experience" className="border-b border-[var(--border-subtle)] py-20 sm:py-24">
+    <section
+      id="experience"
+      className="scroll-mt-24 border-b border-[var(--border-subtle)] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Experience"
           title="Professional Experience"
-          subtitle="Industry engineering contributions across full-stack rental platforms, internal CRM systems, and supervised NLP classification."
+          subtitle="Formal industry internships delivering customer-facing web platforms, REST API integrations, and supervised NLP classification."
         />
 
         <div className="relative space-y-8 pl-7 sm:pl-11">
@@ -50,15 +53,15 @@ export function Experience() {
               >
                 <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-start">
                   <div>
-                    <div className="inline-flex items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400">
-                        <Briefcase className="h-4 w-4" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-2.5">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400">
+                        <Briefcase className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
-                      <span className="type-company font-bold text-white">
+                      <span className="type-company font-extrabold text-white">
                         {exp.company}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-lg font-semibold text-blue-400 sm:text-xl">
+                    <h3 className="mt-2.5 text-lg font-semibold text-blue-400 sm:text-xl">
                       {exp.role}
                     </h3>
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
@@ -68,20 +71,20 @@ export function Experience() {
 
                   <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
                     <span className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-[#151e31] px-4 py-1.5 font-tech text-xs font-semibold text-slate-100 sm:text-sm">
-                      <Calendar className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+                      <Calendar className="h-4 w-4 text-blue-400" aria-hidden="true" />
                       {exp.period}
                     </span>
-                    <span className="font-tech text-xs text-[var(--text-muted)]">
+                    <span className="font-tech text-xs text-[var(--text-muted)] sm:text-sm">
                       {exp.location}
                     </span>
                   </div>
                 </div>
 
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-3.5 sm:grid-cols-2">
                   {exp.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200 sm:text-[0.96rem]"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200 sm:text-base"
                     >
                       <CheckCircle2
                         className="mt-1 h-4 w-4 shrink-0 text-blue-400"
@@ -96,7 +99,7 @@ export function Experience() {
                   {exp.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3 py-1 font-tech text-xs font-medium text-slate-200"
+                      className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3.5 py-1.5 font-tech text-xs font-medium text-slate-100 sm:text-sm"
                     >
                       {tech}
                     </span>
