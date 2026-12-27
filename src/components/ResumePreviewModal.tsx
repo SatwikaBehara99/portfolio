@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import {
   Award,
   Briefcase,
@@ -53,7 +53,7 @@ export function ResumePreviewModal({ open, onClose }: ResumePreviewModalProps) {
   return (
     <AnimatePresence>
       {open ? (
-        <motion.div
+        <m.div
           role="dialog"
           aria-modal="true"
           aria-labelledby="resume-modal-title"
@@ -64,7 +64,7 @@ export function ResumePreviewModal({ open, onClose }: ResumePreviewModalProps) {
           className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-3 backdrop-blur-md sm:p-6"
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.97, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
@@ -242,8 +242,8 @@ export function ResumePreviewModal({ open, onClose }: ResumePreviewModalProps) {
                 </div>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

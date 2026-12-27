@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import dynamic from "next/dynamic";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Code2,
@@ -19,7 +20,11 @@ import { PORTRAIT_PATH, PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { scrollToHashTarget } from "@/lib/navigation";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { EASE_CURVE, InteractiveTiltCard } from "./MotionPrimitives";
-import { ResumePreviewModal } from "./ResumePreviewModal";
+
+const ResumePreviewModal = dynamic(
+  () => import("./ResumePreviewModal").then((mod) => mod.ResumePreviewModal),
+  { ssr: false }
+);
 
 const FOCUS_TICKER = [
   "Generative AI & RAG Pipelines",
@@ -38,8 +43,6 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
   const prefersReduced = useReducedMotion();
   const [tickerIndex, setTickerIndex] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const { scrollY } = useScroll();
-  const rightParallaxY = useTransform(scrollY, [0, 500], [0, 20]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -49,14 +52,9 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
     return () => window.clearInterval(timer);
   }, [prefersReduced]);
 
-  const fadeUp = (delay = 0) =>
-    prefersReduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 14 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.42, delay, ease: EASE_CURVE },
-        };
+  // Immediate SSR paint (opacity: 1) so FCP/LCP never stall waiting for Framer Motion hydration
+  const fadeUp = () => ({ className: undefined as string | undefined });
+  void fadeUp;
 
   return (
     <>
@@ -76,12 +74,9 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
 
         <div className="site-container relative grid items-center gap-8 pb-8 pt-7 sm:pb-12 sm:pt-12 lg:grid-cols-12 lg:gap-12 lg:pb-14 lg:pt-16 xl:gap-16">
           {/* Left Content Column */}
-          <div className="min-w-0 lg:col-span-7 xl:col-span-7">
+          <div className="hero-settle min-w-0 lg:col-span-7 xl:col-span-7">
             {/* Availability + Location Pill */}
-            <motion.div
-              {...fadeUp(0)}
-              className="mb-4 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-[#1E293B] bg-[#111726] px-4 py-1.5 text-xs shadow-xs sm:mb-5 sm:rounded-full sm:text-sm"
-            >
+            <div className="mb-4 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-[#1E293B] bg-[#111726] px-4 py-1.5 text-xs shadow-xs sm:mb-5 sm:rounded-full sm:text-sm">
               <span className="inline-flex items-center gap-2 font-semibold text-[#38BDF8]">
                 <span className="relative flex h-2 w-2">
                   {!prefersReduced ? (
@@ -96,23 +91,17 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                 <MapPin className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
                 {PROFILE.location}
               </span>
-            </motion.div>
+            </div>
 
             {/* Mobile First-Fold Identity + Compact Natural Portrait Lockup (< lg) */}
             <div className="flex items-start justify-between gap-4 lg:block">
               <div className="min-w-0 flex-1">
-                <motion.h1
-                  {...fadeUp(0.05)}
-                  className="type-hero font-extrabold text-[#F8FAFC]"
-                >
+                <h1 className="type-hero font-extrabold text-[#F8FAFC]">
                   {PROFILE.name}
-                </motion.h1>
+                </h1>
 
                 {/* Distinct Professional Role Badges */}
-                <motion.div
-                  {...fadeUp(0.1)}
-                  className="mt-3.5 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3"
-                >
+                <div className="mt-3.5 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
                   <span className="inline-flex items-center gap-2 rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-3 py-1.5 text-xs font-bold text-[#38BDF8] sm:px-3.5 sm:py-2 sm:text-base xl:px-4 xl:py-2.5 xl:text-[1.06rem]">
                     <Sparkles className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
                     <span>Generative AI &amp; LLM Developer</span>
@@ -121,16 +110,11 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                     <Code2 className="h-3.5 w-3.5 shrink-0 text-[#818CF8] sm:h-4 sm:w-4" aria-hidden="true" />
                     <span>Full-Stack Developer</span>
                   </span>
-                </motion.div>
+                </div>
               </div>
 
               {hasPortrait ? (
-                <motion.div
-                  initial={prefersReduced ? false : { opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.42, delay: 0.08, ease: EASE_CURVE }}
-                  className="shrink-0 lg:hidden"
-                >
+                <div className="shrink-0 lg:hidden">
                   <div className="overflow-hidden rounded-2xl border border-[#334155] bg-[#111726] p-1 shadow-lg">
                     <div className="relative h-24 w-20 overflow-hidden rounded-xl bg-[#0B0F19] sm:h-32 sm:w-28">
                       <Image
@@ -138,39 +122,30 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                         alt="Behara Satwika — Portrait"
                         fill
                         priority
+                        quality={85}
                         sizes="(max-width: 640px) 84px, 116px"
                         className="object-cover object-[46%_20%] scale-[1.28] origin-[46%_22%]"
                       />
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ) : null}
             </div>
 
             {/* Strong Value Statement */}
-            <motion.p
-              {...fadeUp(0.14)}
-              className="type-hero-headline mt-4 max-w-3xl font-semibold text-[#E2E8F0] sm:mt-5"
-            >
+            <p className="type-hero-headline mt-4 max-w-3xl font-semibold text-[#E2E8F0] sm:mt-5">
               {PROFILE.heroHeading}
-            </motion.p>
+            </p>
 
             {/* Animated Focus Ticker */}
-            <motion.div
-              {...fadeUp(0.18)}
-              className="mt-3.5 flex items-center gap-2.5 text-sm font-medium text-[#F8FAFC] sm:mt-4"
-            >
-              <motion.span
-                initial={prefersReduced ? false : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.45, delay: 0.2, ease: EASE_CURVE }}
-                style={{ transformOrigin: "left" }}
+            <div className="mt-3.5 flex items-center gap-2.5 text-sm font-medium text-[#F8FAFC] sm:mt-4">
+              <span
                 className="h-[2px] w-7 shrink-0 rounded-full bg-[#38BDF8]"
                 aria-hidden="true"
               />
               <div className="relative h-6 overflow-hidden">
                 <AnimatePresence mode="wait">
-                  <motion.span
+                  <m.span
                     key={tickerIndex}
                     initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -179,24 +154,18 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                     className="block font-tech text-xs font-medium text-[#38BDF8] sm:text-sm"
                   >
                     {FOCUS_TICKER[tickerIndex]}
-                  </motion.span>
+                  </m.span>
                 </AnimatePresence>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.p
-              {...fadeUp(0.22)}
-              className="type-body mt-3.5 max-w-2xl text-[#CBD5E1] sm:mt-4"
-            >
+            <p className="type-body mt-3.5 max-w-2xl text-[#CBD5E1] sm:mt-4">
               {PROFILE.heroSummary}
-            </motion.p>
+            </p>
 
             {/* Primary & Secondary Action Buttons */}
-            <motion.div
-              {...fadeUp(0.26)}
-              className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7"
-            >
-              <motion.a
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
+              <m.a
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
@@ -211,9 +180,9 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
-              </motion.a>
+              </m.a>
 
-              <motion.a
+              <m.a
                 href={RESUME_PATH}
                 download="Behara-Satwika-Resume.pdf"
                 whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
@@ -225,9 +194,9 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                   aria-hidden="true"
                 />
                 <span>Download Resume</span>
-              </motion.a>
+              </m.a>
 
-              <motion.a
+              <m.a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
@@ -242,15 +211,12 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                   aria-hidden="true"
                 />
                 <span>Let&apos;s Connect</span>
-              </motion.a>
-            </motion.div>
+              </m.a>
+            </div>
 
             {/* Secondary Profile Links + Resume Quick Preview Trigger */}
-            <motion.div
-              {...fadeUp(0.3)}
-              className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#CBD5E1] sm:mt-6 sm:gap-x-5"
-            >
-              <motion.a
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#CBD5E1] sm:mt-6 sm:gap-x-5">
+              <m.a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -260,9 +226,9 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                 <GitHubIcon className="h-4 w-4" />
                 <span>GitHub</span>
                 <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-              </motion.a>
+              </m.a>
               <span className="h-3.5 w-px bg-[#1E293B]" aria-hidden="true" />
-              <motion.a
+              <m.a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -272,7 +238,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                 <LinkedInIcon className="h-4 w-4" />
                 <span>LinkedIn</span>
                 <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-              </motion.a>
+              </m.a>
               <span className="h-3.5 w-px bg-[#1E293B]" aria-hidden="true" />
               <button
                 type="button"
@@ -283,7 +249,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                 <span>Quick Preview Resume</span>
               </button>
               <span className="hidden h-3.5 w-px bg-[#1E293B] sm:inline-block" aria-hidden="true" />
-              <motion.a
+              <m.a
                 href={RESUME_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -292,14 +258,11 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Open PDF</span>
-              </motion.a>
-            </motion.div>
+              </m.a>
+            </div>
 
             {/* Compact Academic Identity Strip */}
-            <motion.div
-              {...fadeUp(0.34)}
-              className="mt-5 inline-flex items-start gap-3 rounded-2xl border border-[#1E293B] bg-[#111726]/95 px-4 py-3 sm:mt-6"
-            >
+            <div className="mt-5 inline-flex items-start gap-3 rounded-2xl border border-[#1E293B] bg-[#111726]/95 px-4 py-3 sm:mt-6">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-[#38BDF8]">
                 <GraduationCap className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -314,17 +277,11 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                   </span>
                 </p>
               </div>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Right Column Desktop Portrait (Clean Warm-to-Cool Edge Framing, Zero Text Overlays) */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.96, y: 14 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: EASE_CURVE }}
-            style={prefersReduced ? undefined : { y: rightParallaxY }}
-            className="hidden min-w-0 lg:col-span-5 lg:block xl:col-span-5"
-          >
+          {/* Right Column Desktop Portrait (Immediate SSR Paint + Subtle Hover Tilt) */}
+          <div className="hero-settle hidden min-w-0 lg:col-span-5 lg:block xl:col-span-5">
             {hasPortrait ? (
               <InteractiveTiltCard className="group/tilt ml-auto max-w-[460px] rounded-3xl xl:max-w-[500px]">
                 <div
@@ -338,6 +295,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                       alt="Behara Satwika — Generative AI and Full-Stack Developer"
                       fill
                       priority
+                      quality={85}
                       sizes="(max-width: 1280px) 440px, 500px"
                       className="object-cover object-[46%_22%] scale-[1.34] origin-[46%_24%] transition-transform duration-500 ease-out group-hover/tilt:scale-[1.38]"
                     />
@@ -349,7 +307,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                 </div>
               </InteractiveTiltCard>
             ) : null}
-          </motion.div>
+          </div>
         </div>
 
         {/* Factual Recruiter Quick-Scan Engineering Bar */}
@@ -372,7 +330,9 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
         </div>
       </section>
 
-      <ResumePreviewModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      {resumeOpen ? (
+        <ResumePreviewModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      ) : null}
     </>
   );
 }

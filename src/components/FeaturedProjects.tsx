@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
@@ -66,7 +66,7 @@ function ProjectHeadingWithGitHub({
         {title}
       </h3>
       {githubUrl ? (
-        <motion.a
+        <m.a
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -78,7 +78,7 @@ function ProjectHeadingWithGitHub({
         >
           <GitHubIcon className="h-3.5 w-3.5" />
           <span>GitHub</span>
-        </motion.a>
+        </m.a>
       ) : null}
     </div>
   );
@@ -95,7 +95,7 @@ function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
         const isPrimary = idx === 0;
         const isApk = link.kind.startsWith("apk");
         return (
-          <motion.a
+          <m.a
             key={link.label}
             href={link.href}
             target="_blank"
@@ -113,7 +113,7 @@ function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
             <Icon className="h-3.5 w-3.5" />
             <span>{link.label}</span>
             <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-          </motion.a>
+          </m.a>
         );
       })}
     </div>
@@ -150,7 +150,9 @@ function BrowserFrame({
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 1024px) 92vw, 720px"
+          sizes="(max-width: 1023px) 92vw, 720px"
+          quality={85}
+          loading="lazy"
           className="object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
         />
       </div>
@@ -192,54 +194,54 @@ function QuickPickCard({
     {
       id: "qp-c-home",
       tabLabel: "Home",
-      screenTitle: "Nearby Shop Discovery",
+      screenTitle: "Home — Nearby Shop Discovery",
       routeFile: "(customer)/index.tsx",
-      summary: "City-aware shop discovery with natural-language search and live store status.",
+      summary: "Nearby shop discovery, natural-language AI search, pickup city filter, and popular store categories.",
       modules: [
-        "Pickup city selector & neighborhood filter",
+        "Pickup city & GPS neighborhood selector",
         "AI natural-language item & shop search",
-        "Open-now verified storefront cards",
+        "Popular categories & open-for-pickup stores",
       ],
       nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-home"],
     },
     {
-      id: "qp-c-catalog",
-      tabLabel: "Catalog",
-      screenTitle: "Store Product Catalog",
-      routeFile: "(customer)/shop/[id].tsx",
-      summary: "Browse real PostgreSQL store inventory, pricing, and category filters.",
-      modules: [
-        "Category-organized shop item catalog",
-        "Live stock availability indicators",
-        "Quick add-to-cart pre-order actions",
-      ],
-      nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-catalog"],
-    },
-    {
       id: "qp-c-cart",
       tabLabel: "Cart",
-      screenTitle: "Pre-Order Checkout",
+      screenTitle: "Cart — Pre-Order Checkout",
       routeFile: "(customer)/cart.tsx",
-      summary: "Zero-delivery-fee pickup basket grouped by local storefront.",
+      summary: "Order items, item quantities, pickup date & time scheduling, shopkeeper notes, and payment selection.",
       modules: [
-        "Item quantity controls & subtotal summary",
-        "Scheduled pickup window selection",
-        "Direct pre-order submission to NestJS API",
+        "Item quantity controls & store line totals",
+        "Pickup date & time slot selector",
+        "Cash at shop / pay-at-pickup & demo UPI options",
       ],
       nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-cart"],
     },
     {
       id: "qp-c-orders",
-      tabLabel: "Pickup",
-      screenTitle: "Order & Pickup Pass",
-      routeFile: "(customer)/order/[id].tsx",
-      summary: "Live order preparation state and 6-digit counter verification code.",
+      tabLabel: "Orders",
+      screenTitle: "Orders — Customer Order History",
+      routeFile: "(customer)/orders.tsx",
+      summary: "Customer order history tracking shop names, order totals, fulfillment status badges, and pickup OTP.",
       modules: [
-        "Pending → Preparing → Ready status tracker",
-        "Unique 6-digit pickup verification code",
-        "Store address & collection instructions",
+        "Order history cards with status badges",
+        "Quick-access 6-digit Pickup OTP display",
+        "Live order refresh from NestJS backend",
       ],
       nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-orders"],
+    },
+    {
+      id: "qp-c-pickup",
+      tabLabel: "Pickup Pass",
+      screenTitle: "Pickup Pass — Order Detail & OTP",
+      routeFile: "(customer)/order/[id].tsx",
+      summary: "Order-detail pass displaying 6-digit pickup verification OTP, live tracking steps, and collection instructions.",
+      modules: [
+        "Highlighted 6-digit pickup verification OTP",
+        "Multi-stage status tracking (Accepted → Ready)",
+        "Store address & counter collection instructions",
+      ],
+      nativeScreenshotPath: assets.quickpickCustomerScreens["qp-c-pickup"],
     },
   ];
 
@@ -247,54 +249,54 @@ function QuickPickCard({
     {
       id: "qp-m-overview",
       tabLabel: "Overview",
-      screenTitle: "Merchant Dashboard",
+      screenTitle: "Overview — Merchant Operations Dashboard",
       routeFile: "(merchant)/index.tsx",
-      summary: "Real-time store operational summary and storefront availability controls.",
+      summary: "Approved shop dashboard showing storefront availability, daily summary, and live order stage counts.",
       modules: [
-        "Store open/closed availability toggle",
-        "Pending & preparing order count overview",
-        "Quick navigation to queue & verification",
+        "Pause/open storefront pickup toggle",
+        "Pending, Confirmed, Preparing & Ready counters",
+        "Direct shortcut to 6-digit pickup verification",
       ],
       nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-overview"],
     },
     {
       id: "qp-m-orders",
       tabLabel: "Orders",
-      screenTitle: "Incoming Order Queue",
+      screenTitle: "Orders — Incoming Queue & Management",
       routeFile: "(merchant)/orders.tsx",
-      summary: "Accept incoming customer pre-orders and advance fulfillment stages.",
+      summary: "Searchable incoming order queue filtered by stage with item breakdown and verified pickup OTPs.",
       modules: [
-        "New pre-order arrival queue",
-        "Order item breakdown & customer pickup slot",
-        "One-tap status updates synced to customer app",
+        "Filter pills (All, Pending, Confirmed, Preparing, Ready)",
+        "Order items, pickup timing & payment mode",
+        "Customer contact details blurred for privacy",
       ],
       nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-orders"],
     },
     {
-      id: "qp-m-products",
-      tabLabel: "Products",
-      screenTitle: "Inventory Management",
-      routeFile: "(merchant)/products.tsx",
-      summary: "Manage catalog items, pricing, custom categories, and stock counts.",
-      modules: [
-        "Add & edit store product listings",
-        "Stock quantity & in-stock availability toggles",
-        "Instant sync with web & customer catalog",
-      ],
-      nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-products"],
-    },
-    {
       id: "qp-m-verify",
       tabLabel: "Verify",
-      screenTitle: "Pickup OTP Verification",
+      screenTitle: "Verify — Six-Digit Pickup Handover",
       routeFile: "(merchant)/verify.tsx",
-      summary: "Verify customer 6-digit pickup code at the store counter to complete order.",
+      summary: "Counter handover workflow verifying the customer's 6-digit Express Pickup Pass against Ready orders.",
       modules: [
-        "6-digit pickup verification input",
-        "Server-side JWT & order ownership validation",
-        "Order completion & audit state transition",
+        "6-digit counter OTP verification input",
+        "Server-side order readiness & store ownership check",
+        "Awaiting counter pickup queue list",
       ],
       nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-verify"],
+    },
+    {
+      id: "qp-m-products",
+      tabLabel: "Products",
+      screenTitle: "Products — Catalog & Inventory",
+      routeFile: "(merchant)/products.tsx",
+      summary: "Store product catalog with category filters, live stock quantities, pricing, and quick enable/disable actions.",
+      modules: [
+        "Searchable & category-filtered catalog list",
+        "Stock quantity badges, unit pricing & + Add Product",
+        "One-tap Enable/Disable & Edit store controls",
+      ],
+      nativeScreenshotPath: assets.quickpickMerchantScreens["qp-m-products"],
     },
   ];
 
@@ -349,19 +351,12 @@ function QuickPickCard({
                   type="button"
                   aria-selected={selected}
                   onClick={() => setActiveId(surface.id)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                     selected
-                      ? "border-[var(--accent-primary)] text-white"
+                      ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white shadow-sm"
                       : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  {selected ? (
-                    <motion.span
-                      layoutId={prefersReduced ? undefined : "quickpick-web-tab"}
-                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-[var(--accent-primary)]"
-                    />
-                  ) : null}
                   <Monitor className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
                   <span className="relative z-10">{surface.label}</span>
                 </button>
@@ -371,7 +366,7 @@ function QuickPickCard({
 
           {active && active.imagePath ? (
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={active.id}
                 initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -418,7 +413,7 @@ function QuickPickCard({
                     </a>
                   ) : null}
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           ) : null}
         </div>
@@ -438,7 +433,7 @@ function QuickPickCard({
               </h4>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              Explore the interactive screen flows for both React Native + Expo Android applications sharing live inventory and pickup verification via the centralized NestJS API.
+              Genuine screen captures from the published QuickPick Customer &amp; Merchant Android APKs sharing live inventory and OTP pickup verification via the centralized NestJS API.
             </p>
           </div>
 
@@ -796,19 +791,12 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
                     type="button"
                     aria-selected={selected}
                     onClick={() => setActiveId(surface.id)}
-                    className={`relative rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`relative rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
                       selected
-                        ? "border-[var(--accent-primary)] text-white"
+                        ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white shadow-sm"
                         : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                     }`}
                   >
-                    {selected ? (
-                      <motion.span
-                        layoutId={prefersReduced ? undefined : "buybasket-tab"}
-                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 rounded-full bg-[var(--accent-primary)]"
-                      />
-                    ) : null}
                     <span className="relative z-10">{surface.label}</span>
                   </button>
                 );
@@ -817,7 +805,7 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
 
             {active && active.imagePath ? (
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={active.id}
                   initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -830,7 +818,7 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
                     caption={active.title}
                     aspectClass="aspect-[2.16/1]"
                   />
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             ) : null}
 
@@ -965,7 +953,7 @@ function LmsProjectCard({ project }: { project: FeaturedProject }) {
                 { step: "3", title: "Vector Search", meta: "PostgreSQL pgvector · HNSW" },
                 { step: "4", title: "Context-Grounded Answer", meta: "JWT · RBAC · Student Portal" },
               ].map((stage, idx, arr) => (
-                <motion.div
+                <m.div
                   key={stage.step}
                   initial={prefersReduced ? false : { opacity: 0, x: 10 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -990,7 +978,7 @@ function LmsProjectCard({ project }: { project: FeaturedProject }) {
                       <ArrowRight className="h-3.5 w-3.5 rotate-90" aria-hidden="true" />
                     </div>
                   ) : null}
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>

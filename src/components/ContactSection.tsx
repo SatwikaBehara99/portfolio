@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { m, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
   Check,
@@ -20,7 +21,11 @@ import {
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Reveal, SectionHeader } from "./MotionPrimitives";
-import { ResumePreviewModal } from "./ResumePreviewModal";
+
+const ResumePreviewModal = dynamic(
+  () => import("./ResumePreviewModal").then((mod) => mod.ResumePreviewModal),
+  { ssr: false }
+);
 
 interface FormState {
   fullName: string;
@@ -177,14 +182,14 @@ export function ContactSection() {
                   </button>
                 </div>
 
-                <motion.a
+                <m.a
                   href="tel:+916303685190"
                   whileHover={prefersReduced ? undefined : { x: 3 }}
                   className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5 transition-colors hover:border-[var(--accent-primary)]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
                   <span className="font-medium text-[var(--text-primary)]">{PROFILE.phone}</span>
-                </motion.a>
+                </m.a>
 
                 <div className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]" aria-hidden="true" />
@@ -193,7 +198,7 @@ export function ContactSection() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-3">
-                <motion.a
+                <m.a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -204,8 +209,8 @@ export function ContactSection() {
                   <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
                   <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </motion.a>
-                <motion.a
+                </m.a>
+                <m.a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -216,7 +221,7 @@ export function ContactSection() {
                   <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
                   <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </motion.a>
+                </m.a>
               </div>
             </div>
 
@@ -236,7 +241,7 @@ export function ContactSection() {
                 View in browser or download the latest PDF directly.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
-                <motion.button
+                <m.button
                   type="button"
                   onClick={() => setResumeOpen(true)}
                   whileHover={prefersReduced ? undefined : { y: -2 }}
@@ -245,8 +250,8 @@ export function ContactSection() {
                 >
                   <Eye className="h-4 w-4" aria-hidden="true" />
                   <span>Preview</span>
-                </motion.button>
-                <motion.a
+                </m.button>
+                <m.a
                   href={RESUME_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -256,8 +261,8 @@ export function ContactSection() {
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>Open PDF</span>
-                </motion.a>
-                <motion.a
+                </m.a>
+                <m.a
                   href={RESUME_PATH}
                   download="Behara-Satwika-Resume.pdf"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
@@ -266,7 +271,7 @@ export function ContactSection() {
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download</span>
-                </motion.a>
+                </m.a>
               </div>
             </div>
           </Reveal>
@@ -398,7 +403,7 @@ export function ContactSection() {
                 <p className="text-xs text-[var(--text-muted)] sm:text-sm">
                   Protected with Zod validation &amp; spam filtering.
                 </p>
-                <motion.button
+                <m.button
                   type="submit"
                   disabled={status.kind === "loading"}
                   whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
@@ -416,14 +421,16 @@ export function ContactSection() {
                       <span>Send Message</span>
                     </>
                   )}
-                </motion.button>
+                </m.button>
               </div>
             </form>
           </Reveal>
         </div>
       </div>
 
-      <ResumePreviewModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      {resumeOpen ? (
+        <ResumePreviewModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      ) : null}
     </section>
   );
 }

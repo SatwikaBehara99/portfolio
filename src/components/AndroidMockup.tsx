@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import {
   BarChart3,
   CheckCircle2,
@@ -452,7 +452,7 @@ export function AndroidMockup({
   };
 
   return (
-    <motion.div
+    <m.div
       data-testid={`${testIdPrefix}-card`}
       whileHover={prefersReduced ? undefined : { y: -4 }}
       transition={{ duration: 0.25, ease: EASE_CURVE }}
@@ -547,87 +547,113 @@ export function AndroidMockup({
               className="absolute -right-[3px] top-32 h-6 w-[3px] rounded-r-sm bg-slate-600/90"
             />
 
-            <div className="relative rounded-[2.15rem] border-[5px] border-slate-700/90 bg-slate-950 p-2 shadow-2xl">
+            <div className="relative rounded-[2.15rem] border-[5px] border-[#334155] bg-[#06080F] p-2 shadow-2xl">
               <div className="relative overflow-hidden rounded-[1.6rem] bg-[#070b14]">
-                {/* Android Status Bar + Punch-Hole Camera */}
-                <div className="flex items-center justify-between bg-[#060911] px-4 py-1.5 text-[10px] font-medium text-slate-300">
-                  <span className="font-tech">9:41</span>
-                  <span
-                    className="h-2.5 w-2.5 rounded-full bg-slate-800 ring-1 ring-slate-700"
-                    aria-hidden="true"
-                  />
-                  <span className="font-tech">5G</span>
-                </div>
-
                 {current.nativeScreenshotPath ? (
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={current.id}
-                      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
-                      transition={{ duration: 0.22, ease: EASE_CURVE }}
-                      className="relative aspect-[9/15] w-full"
-                    >
-                      <Image
-                        src={current.nativeScreenshotPath}
-                        alt={`${appName} — ${current.screenTitle}`}
-                        fill
-                        sizes="280px"
-                        className="object-cover object-top"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
+                  <m.div
+                    key={current.id}
+                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0.65 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.16, ease: EASE_CURVE }}
+                    className="relative aspect-[9/20] w-full bg-[#06080F]"
+                  >
+                    <Image
+                      src={current.nativeScreenshotPath}
+                      alt={`${appName} — ${current.screenTitle}`}
+                      fill
+                      sizes="(max-width: 767px) 292px, 292px"
+                      quality={85}
+                      loading="lazy"
+                      className="object-contain"
+                    />
+                  </m.div>
                 ) : (
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={current.id}
-                      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
-                      transition={{ duration: 0.22, ease: EASE_CURVE }}
-                    >
-                      <ScreenProductVisual screen={current} accentColor={accentColor} />
-                    </motion.div>
-                  </AnimatePresence>
-                )}
+                  <>
+                    {/* Android Status Bar + Punch-Hole Camera for structural previews */}
+                    <div className="flex items-center justify-between bg-[#060911] px-4 py-1.5 text-[10px] font-medium text-slate-300">
+                      <span className="font-tech">9:41</span>
+                      <span
+                        className="h-2.5 w-2.5 rounded-full bg-slate-800 ring-1 ring-slate-700"
+                        aria-hidden="true"
+                      />
+                      <span className="font-tech">5G</span>
+                    </div>
 
-                {/* Interactive Bottom Android Icon Navigation Bar */}
-                <div className="grid grid-cols-4 border-t border-slate-800 bg-[#060911] px-1 py-1.5">
-                  {screens.map((screen, idx) => {
-                    const selected = idx === activeIndex;
-                    const TabIcon = getTabIcon(screen.id);
-                    return (
-                      <button
-                        key={`tab-${screen.id}`}
-                        type="button"
-                        onClick={() => setActiveIndex(idx)}
-                        className={`flex flex-col items-center gap-0.5 truncate px-1 py-0.5 text-center font-tech text-[8.5px] font-semibold transition-colors ${
-                          selected
-                            ? styles.navActive
-                            : "text-slate-500 hover:text-slate-300"
-                        }`}
+                    <AnimatePresence mode="wait">
+                      <m.div
+                        key={current.id}
+                        initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -10 }}
+                        transition={{ duration: 0.2, ease: EASE_CURVE }}
                       >
-                        <TabIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span className="truncate">{screen.tabLabel}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                        <ScreenProductVisual screen={current} accentColor={accentColor} />
+                      </m.div>
+                    </AnimatePresence>
 
-                {/* Android Gesture Navigation Pill */}
-                <div className="flex justify-center bg-[#060911] pb-2 pt-0.5">
-                  <span className="h-1 w-16 rounded-full bg-slate-600/70" aria-hidden="true" />
-                </div>
+                    {/* Interactive Bottom Android Icon Navigation Bar */}
+                    <div className="grid grid-cols-4 border-t border-slate-800 bg-[#060911] px-1 py-1.5">
+                      {screens.map((screen, idx) => {
+                        const selected = idx === activeIndex;
+                        const TabIcon = getTabIcon(screen.id);
+                        return (
+                          <button
+                            key={`tab-${screen.id}`}
+                            type="button"
+                            onClick={() => setActiveIndex(idx)}
+                            className={`flex flex-col items-center gap-0.5 truncate px-1 py-0.5 text-center font-tech text-[8.5px] font-semibold transition-colors ${
+                              selected
+                                ? styles.navActive
+                                : "text-slate-500 hover:text-slate-300"
+                            }`}
+                          >
+                            <TabIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span className="truncate">{screen.tabLabel}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Android Gesture Navigation Pill */}
+                    <div className="flex justify-center bg-[#060911] pb-2 pt-0.5">
+                      <span className="h-1 w-16 rounded-full bg-slate-600/70" aria-hidden="true" />
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
+        </div>
+        {/* Authentic Active Screen Caption + Dot Indicators */}
+        <div className="mx-auto mt-3.5 max-w-[310px] space-y-2 text-center">
+          <div className="flex items-center justify-center gap-1.5">
+            {screens.map((screen, idx) => (
+              <button
+                key={`dot-${screen.id}`}
+                type="button"
+                aria-label={`View ${screen.tabLabel}`}
+                onClick={() => setActiveIndex(idx)}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === activeIndex ? `w-5 ${styles.dot}` : "w-1.5 bg-[#334155] hover:bg-[#64748B]"
+                }`}
+              />
+            ))}
+          </div>
+          <p className="text-xs font-semibold text-[#F8FAFC]">{current.screenTitle}</p>
+          <p className="text-[11px] leading-relaxed text-[#94A3B8]">{current.summary}</p>
+          {current.nativeScreenshotPath ? (
+            <span
+              className={`inline-block rounded-full border px-2.5 py-0.5 font-tech text-[10px] font-medium ${styles.badge}`}
+            >
+              Genuine Android Capture · Expo APK
+            </span>
+          ) : null}
         </div>
       </div>
 
       {/* Prominent Android APK Download Button */}
       <div className="mt-5 pt-2">
-        <motion.a
+        <m.a
           href={apkHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -638,8 +664,8 @@ export function AndroidMockup({
           <AndroidIcon className="h-4 w-4" />
           <span>{apkLabel}</span>
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
-        </motion.a>
+        </m.a>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
