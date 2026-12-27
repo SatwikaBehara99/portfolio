@@ -12,7 +12,10 @@ export function About() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="about" className="border-b border-[var(--border-subtle)] py-20 sm:py-24">
+    <section
+      id="about"
+      className="scroll-mt-24 border-b border-[var(--border-subtle)] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="About Me"
@@ -20,7 +23,7 @@ export function About() {
           subtitle="Combining Generative AI, Retrieval-Augmented Generation, full-stack web architecture, and cross-platform Android engineering."
         />
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           <Reveal direction="right" className="min-w-0 space-y-5 lg:col-span-6">
             <p className="type-body-lead font-semibold text-[var(--text-primary)]">
               {PROFILE.aboutLead}
@@ -29,7 +32,7 @@ export function About() {
             {PROFILE.aboutParagraphs.map((paragraph, idx) => (
               <p
                 key={idx}
-                className="text-base leading-[1.78] text-[var(--text-secondary)] sm:text-[1.06rem]"
+                className="text-base leading-[1.8] text-[var(--text-secondary)] sm:text-[1.08rem]"
               >
                 {paragraph}
               </p>
@@ -48,14 +51,14 @@ export function About() {
               </motion.a>
               <a
                 href="#projects"
-                className="link-underline inline-flex items-center gap-2 px-1 py-2 text-sm font-semibold text-blue-400"
+                className="link-underline inline-flex items-center gap-2 px-1 py-2 text-sm font-semibold text-blue-400 sm:text-base"
               >
                 Explore Featured Projects →
               </a>
             </div>
           </Reveal>
 
-          <StaggerContainer className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-6">
+          <StaggerContainer className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-6">
             {PROFILE.pillars.map((pillar, idx) => {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
               return (
@@ -65,13 +68,13 @@ export function About() {
                     transition={{ duration: 0.22 }}
                     className="surface-card group flex h-full flex-col rounded-2xl p-6"
                   >
-                    <div className="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">
+                    <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <h3 className="type-card font-bold text-[var(--text-primary)]">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.95rem]">
                       {pillar.description}
                     </p>
                   </motion.div>

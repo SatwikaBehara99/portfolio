@@ -29,7 +29,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-[var(--border-subtle)] bg-[var(--bg-section)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -43,23 +43,28 @@ export function Skills() {
           <TechTicker />
         </div>
 
-        {/* Categorized Skills Grid */}
-        <StaggerContainer className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* Density-Balanced 2-Column Categorized Skills Grid */}
+        <StaggerContainer className="grid gap-5 md:grid-cols-2">
           {SKILL_CATEGORIES.map((category) => {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             return (
-              <StaggerItem key={category.id}>
+              <StaggerItem key={category.id} className="flex">
                 <motion.article
-                  whileHover={prefersReduced ? undefined : { y: -4 }}
+                  whileHover={prefersReduced ? undefined : { y: -3 }}
                   transition={{ duration: 0.22 }}
-                  className="surface-card group rounded-2xl p-5 sm:p-6"
+                  className="surface-card group flex w-full flex-col rounded-2xl p-6"
                 >
-                  <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
-                    <h3 className="type-card font-bold text-[var(--text-primary)]">
-                      {category.title}
-                    </h3>
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+                    <div>
+                      <h3 className="type-card font-bold text-[var(--text-primary)]">
+                        {category.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-[var(--text-muted)]">
+                        {category.subtitle}
+                      </p>
+                    </div>
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-primary-soft)] text-blue-400 transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                   </div>
 
@@ -67,7 +72,7 @@ export function Skills() {
                     {category.skills.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-blue-400 hover:text-white sm:text-[0.82rem]"
+                        className="rounded-lg border border-slate-700/80 bg-[#0d1422] px-3.5 py-1.5 text-sm font-medium text-slate-100 transition-colors hover:border-blue-400 hover:text-white"
                       >
                         {skill}
                       </li>

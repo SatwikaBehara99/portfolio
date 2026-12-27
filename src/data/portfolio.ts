@@ -1,6 +1,7 @@
 export interface SkillCategory {
   id: string;
   title: string;
+  subtitle: string;
   skills: string[];
 }
 
@@ -78,6 +79,7 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   category: string;
+  credentialDetail: string;
 }
 
 export const RESUME_PATH = "/resume/Behara-Satwika-Resume.pdf";
@@ -95,11 +97,16 @@ export const PROFILE = {
   heroHeading: "Building Intelligent Experiences with AI & Full-Stack Engineering.",
   heroSummary:
     "Computer Science Engineering (AI & ML) graduate building Generative AI applications, Retrieval-Augmented Generation pipelines, full-stack web platforms, and cross-platform Android applications.",
+  heroEducation: {
+    degree: "B.Tech CSE (AI & ML)",
+    institution: "Raghu Institute of Technology",
+    cgpa: "CGPA: 8.88 / 10",
+  },
   aboutLead:
     "I design and ship complete software systems—combining grounded LLM workflows with scalable full-stack web and Android engineering.",
   aboutParagraphs: [
-    "I am a Computer Science Engineering graduate specializing in Artificial Intelligence and Machine Learning at Raghu Institute of Technology, Visakhapatnam (CGPA 8.88/10). I enjoy working across the entire product stack, from relational schema modeling and API design to responsive web portals and mobile clients.",
-    "Across local-commerce ecosystems, AI-powered personal finance apps, internal CRM tools, and academic RAG platforms, I work with Next.js, TypeScript, React Native, NestJS, Express.js, PostgreSQL, Prisma ORM, Supabase, Google Gemini, and pgvector.",
+    "I am a Computer Science Engineering graduate specializing in Artificial Intelligence and Machine Learning at Raghu Institute of Technology, Visakhapatnam (CGPA 8.88/10). I enjoy working across the entire product stack, from relational schema modeling and API integration to responsive web portals and mobile clients.",
+    "Across local-commerce ecosystems, AI-powered personal finance apps, internal CRM tools, and academic RAG platforms, I build with Next.js, TypeScript, React Native, NestJS, Express.js, PostgreSQL, Prisma ORM, Supabase, Google Gemini, and pgvector.",
   ],
   pillars: [
     {
@@ -125,15 +132,12 @@ export const PROFILE = {
   ],
 };
 
+// Ordered into density-balanced pairs for clean 2-column desktop alignment
 export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    id: "languages",
-    title: "Programming Languages",
-    skills: ["Python", "JavaScript", "TypeScript", "SQL"],
-  },
   {
     id: "genai",
     title: "Generative AI & LLM",
+    subtitle: "LLM orchestration, document ingestion, embeddings, and retrieval pipelines.",
     skills: [
       "Generative AI",
       "LLMs",
@@ -151,46 +155,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    id: "aiml",
-    title: "AI & Machine Learning",
-    skills: [
-      "Machine Learning",
-      "NLP",
-      "Text Classification",
-      "Emotion Analysis",
-      "Scikit-Learn",
-      "Model Evaluation",
-    ],
-  },
-  {
-    id: "frontend",
-    title: "Frontend & Mobile",
-    skills: [
-      "React.js",
-      "Next.js",
-      "React Native",
-      "Expo",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend & Security",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "NestJS",
-      "REST APIs",
-      "JWT Authentication",
-      "RBAC",
-      "NextAuth.js",
-    ],
-  },
-  {
     id: "databases",
     title: "Databases & Tooling",
+    subtitle: "Relational databases, vector indexing, caching, and developer tooling.",
     skills: [
       "PostgreSQL",
       "MySQL",
@@ -207,6 +174,53 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "pdf-parse",
     ],
   },
+  {
+    id: "frontend",
+    title: "Frontend & Mobile",
+    subtitle: "Responsive web interfaces and cross-platform Android applications.",
+    skills: [
+      "React.js",
+      "Next.js",
+      "React Native",
+      "Expo",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend & Security",
+    subtitle: "API services, role-based access control, and authentication workflows.",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "REST APIs",
+      "JWT Authentication",
+      "RBAC",
+      "NextAuth.js",
+    ],
+  },
+  {
+    id: "aiml",
+    title: "AI & Machine Learning",
+    subtitle: "Classical NLP preprocessing, classification, and quantitative evaluation.",
+    skills: [
+      "Machine Learning",
+      "NLP",
+      "Text Classification",
+      "Emotion Analysis",
+      "Scikit-Learn",
+      "Model Evaluation",
+    ],
+  },
+  {
+    id: "languages",
+    title: "Programming Languages",
+    subtitle: "Core typed and scripting languages across web, mobile, and ML.",
+    skills: ["Python", "JavaScript", "TypeScript", "SQL"],
+  },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
@@ -215,15 +229,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "Jiff Bike",
     role: "Full Stack Web Developer Intern",
     period: "June 2026 – November 2026",
-    location: "Product & CRM Engineering",
+    location: "EV Bike Rental Platform & Operations",
     summary:
-      "Developed and maintained features across a customer-facing bike rental platform and internal CRM system.",
+      "Contributed across the customer-facing EV bike rental platform and supporting internal operations workflows, connecting frontend interfaces with backend REST APIs.",
     highlights: [
-      "Developed CRM modules for lead management and structured sales pipeline tracking.",
-      "Built interactive Kanban boards and operational analytics dashboards for internal sales workflows.",
-      "Implemented Excel and CSV data export pipelines for reporting and operations teams.",
-      "Integrated frontend UI components with REST APIs and resolved UI and data-handling defects.",
-      "Collaborated with Git, GitHub, feature branches, and systematic debugging.",
+      "Developed and maintained user-facing web features across the EV bike rental platform.",
+      "Integrated frontend UI modules with backend REST APIs and handled data-flow edge cases.",
+      "Built internal CRM capabilities for lead tracking, pipeline visibility, Kanban workflows, and CSV/Excel exports.",
+      "Resolved UI rendering and data-handling defects through systematic debugging and Git/GitHub branch reviews.",
     ],
     stack: ["HTML5", "CSS3", "JavaScript", "REST APIs", "Git", "GitHub"],
   },
@@ -234,11 +247,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "May 2025 – June 2025",
     location: "NLP & Classification",
     summary:
-      "Built a supervised Natural Language Processing pipeline for multi-class emotion classification.",
+      "Engineered a supervised Natural Language Processing pipeline for multi-class emotion classification on large labeled text datasets.",
     highlights: [
-      "Implemented end-to-end NLP preprocessing including tokenization and stop-word removal.",
-      "Built TF-IDF vectorization pipelines and trained supervised models across six emotion categories.",
-      "Evaluated models using precision, recall, and F1-score, achieving 85%+ validation accuracy on 10,000+ labeled text samples.",
+      "Implemented NLP preprocessing including tokenization and stop-word removal.",
+      "Built TF-IDF vectorization pipelines and trained supervised classifiers across six emotion categories.",
+      "Evaluated model performance with precision, recall, and F1-score, achieving 85%+ validation accuracy on 10,000+ samples.",
     ],
     stack: ["Python", "Scikit-Learn", "NLP", "TF-IDF", "Model Evaluation"],
   },
@@ -519,31 +532,31 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 export const ADDITIONAL_ENGINEERING: AdditionalWorkItem[] = [
   {
     id: "jiff-crm",
-    title: "Jiff CRM — Internal Sales & Operations Web Application",
-    organization: "Jiff Bike (Internship Work)",
-    roleContext: "Independently developed from an initial HTML-based implementation",
+    title: "Jiff CRM — Internal Sales & Operations Interface",
+    organization: "Internal Operations Tooling",
+    roleContext: "Independently expanded from an initial HTML prototype",
     summary:
-      "Expanded an initial HTML prototype into a multi-module internal CRM supporting lead tracking, deal stages, pricing estimation, and reporting.",
+      "Designed and built multi-module internal CRM views to replace manual spreadsheet tracking for sales leads, pricing estimation, and reporting.",
     contributions: [
-      "Lead management workflows and sales pipeline tracking",
-      "Interactive Kanban boards for stage updates",
-      "ROI calculator, bike pricing, and activity log modules",
-      "Operational analytics and Excel/CSV export workflows",
+      "Lead capture forms, stage filtering, and structured sales pipeline views",
+      "Interactive Kanban board interactions for deal progression",
+      "ROI calculator, bike pricing breakdown, and activity log views",
+      "Client-side Excel and CSV export utilities for operations reporting",
     ],
-    technologies: ["HTML5", "CSS3", "JavaScript", "REST APIs", "Excel/CSV Export"],
+    technologies: ["HTML5", "CSS3", "JavaScript", "DOM State", "Excel/CSV Export"],
   },
   {
     id: "jiff-bike-platform",
-    title: "Jiff Bike Rental Platform — Frontend & API Integration",
-    organization: "Jiff Bike (Internship Work)",
-    roleContext: "Contributor to customer-facing rental web application",
+    title: "Bike Rental Platform — Supplementary Frontend & API Support",
+    organization: "Supporting Product Contributions",
+    roleContext: "Additional UI polish and REST integration work",
     summary:
-      "Contributed frontend features, REST API integrations, and defect resolution across the bike rental web application.",
+      "Delivered supplementary UI improvements, form validation adjustments, and API troubleshooting across secondary rental application screens.",
     contributions: [
-      "Frontend UI feature development and layout refinements",
-      "Backend REST API integration and client data handling",
-      "Systematic debugging of UI and data-handling defects",
-      "Collaborative Git and GitHub branch workflows",
+      "Responsive layout adjustments across desktop and mobile screen widths",
+      "REST endpoint payload alignment and client error-state handling",
+      "UI defect triage and cross-screen consistency fixes",
+      "Incremental feature delivery via Git branches",
     ],
     technologies: ["Frontend UI", "JavaScript", "REST APIs", "Git", "GitHub"],
   },
@@ -575,20 +588,24 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: "Career Essentials in Data Analysis",
     issuer: "Microsoft and LinkedIn Learning",
     category: "Data Analysis",
+    credentialDetail: "Verified Certificate · Data Analytics & Decision Workflows",
   },
   {
     title: "Python",
     issuer: "Infosys Springboard",
     category: "Programming",
+    credentialDetail: "Verified Certificate · Python Programming Fundamentals",
   },
   {
     title: "Machine Learning",
     issuer: "edX",
     category: "AI & ML",
+    credentialDetail: "Verified Certificate · Supervised ML & Evaluation",
   },
   {
     title: "Introduction to SQL",
     issuer: "edX",
     category: "Databases",
+    credentialDetail: "Verified Certificate · Relational Querying & Aggregations",
   },
 ];

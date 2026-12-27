@@ -247,16 +247,16 @@ export function SectionHeader({
   return (
     <Reveal direction="right" distance={18} className="mb-12 max-w-3xl sm:mb-14">
       <div className="flex items-center gap-3">
-        <span className="h-[2.5px] w-8 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
-        <p className="font-tech text-xs font-bold uppercase tracking-[0.16em] text-blue-400 sm:text-sm">
+        <span className="h-[3px] w-8 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
+        <p className="font-tech text-xs font-bold uppercase tracking-[0.18em] text-blue-400 sm:text-sm">
           {eyebrow}
         </p>
       </div>
-      <h2 className="type-section mt-3 font-bold text-[var(--text-primary)]">
+      <h2 className="type-section mt-3.5 font-extrabold text-[var(--text-primary)]">
         {title}
       </h2>
       {subtitle ? (
-        <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.08rem]">
+        <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.1rem]">
           {subtitle}
         </p>
       ) : null}
