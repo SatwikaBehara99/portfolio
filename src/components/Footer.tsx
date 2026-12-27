@@ -20,14 +20,14 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[var(--text-secondary)]">
           <a
             href="#projects"
             onClick={(e) => {
               e.preventDefault();
               scrollToHashTarget("#projects");
             }}
-            className="link-underline hover:text-[var(--text-primary)]"
+            className="link-underline inline-flex items-center py-1.5 hover:text-[var(--text-primary)]"
           >
             Projects
           </a>
@@ -37,7 +37,7 @@ export function Footer() {
               e.preventDefault();
               scrollToHashTarget("#experience");
             }}
-            className="link-underline hover:text-[var(--text-primary)]"
+            className="link-underline inline-flex items-center py-1.5 hover:text-[var(--text-primary)]"
           >
             Experience
           </a>
@@ -47,7 +47,7 @@ export function Footer() {
               e.preventDefault();
               scrollToHashTarget("#skills");
             }}
-            className="link-underline hover:text-[var(--text-primary)]"
+            className="link-underline inline-flex items-center py-1.5 hover:text-[var(--text-primary)]"
           >
             Skills
           </a>
@@ -55,7 +55,7 @@ export function Footer() {
             href={RESUME_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline inline-flex items-center gap-1 hover:text-[var(--accent-primary)]"
+            className="link-underline inline-flex items-center gap-1 py-1.5 hover:text-[var(--accent-primary)]"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             Resume

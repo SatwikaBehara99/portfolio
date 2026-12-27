@@ -113,13 +113,13 @@ export function Navbar() {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-tech text-xs font-bold tracking-wider text-[var(--accent-primary)] transition-all duration-200 group-hover:border-[var(--accent-primary)]">
               {PROFILE.monogram}
             </span>
-            <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
+            <span className="shrink-0 whitespace-nowrap text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
               {PROFILE.name}
             </span>
           </motion.a>
 
           {/* Desktop Links */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-0.5 md:flex lg:gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;
               return (
@@ -127,7 +127,7 @@ export function Navbar() {
                   key={link.id}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`group relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`group relative whitespace-nowrap rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors lg:px-3 lg:text-sm ${
                     isActive
                       ? "text-[var(--text-primary)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

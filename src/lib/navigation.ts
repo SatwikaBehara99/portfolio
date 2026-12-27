@@ -29,7 +29,10 @@ export function scrollToHashTarget(
 
   const header = document.querySelector("header");
   const headerHeight = header ? header.getBoundingClientRect().height : 64;
-  const paddingTop = Number.parseFloat(window.getComputedStyle(el).paddingTop) || 0;
+  const paddingTop =
+    el.tagName === "SECTION"
+      ? Number.parseFloat(window.getComputedStyle(el).paddingTop) || 0
+      : 0;
   const visualGapBelowHeader = targetId === "hero" ? 0 : 18;
 
   const maxScroll = Math.max(

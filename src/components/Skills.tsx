@@ -39,7 +39,7 @@ export function Skills() {
         />
 
         {/* Continuous Infinite Horizontal Technology Ticker */}
-        <div className="mb-12 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 shadow-md sm:p-7">
+        <div className="mb-12 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3.5 shadow-md sm:p-7">
           <TechTicker />
         </div>
 

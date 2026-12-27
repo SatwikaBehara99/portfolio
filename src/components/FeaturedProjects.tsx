@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { FEATURED_PROJECTS, FeaturedProject, ProjectLink } from "@/data/portfolio";
+import { scrollToHashTarget } from "@/lib/navigation";
 import { AndroidIcon, AndroidMockup, AndroidScreenSpec } from "./AndroidMockup";
 import { GitHubIcon } from "./BrandIcons";
 import {
@@ -406,7 +407,7 @@ function QuickPickCard({
         {/* Dedicated Interactive Android Applications Subsection */}
         <div
           id="quickpick-android"
-          className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-5 sm:p-6"
+          className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-section)] p-4 sm:p-6"
         >
           <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
@@ -999,6 +1000,29 @@ export function FeaturedProjects({ assets }: { assets: OptionalProjectAssets }) 
           title="Featured Projects"
           subtitle="Five primary projects spanning multi-client local commerce, AI personal finance, full-stack e-commerce, RAG pipelines, and NLP classification."
         />
+
+        {/* Quick-Jump Project Index for Fast Recruiter Navigation */}
+        <nav
+          aria-label="Featured projects quick jump"
+          className="mb-8 flex flex-wrap items-center gap-2 sm:mb-10"
+        >
+          {FEATURED_PROJECTS.map((proj) => (
+            <a
+              key={proj.slug}
+              href={`#${proj.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToHashTarget(`#${proj.slug}`);
+              }}
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-white sm:text-sm"
+            >
+              <span className="font-tech text-[11px] font-bold text-blue-400">
+                {proj.index}
+              </span>
+              <span>{proj.shortTitle}</span>
+            </a>
+          ))}
+        </nav>
 
         <div className="space-y-8">
           <Reveal direction="up">
