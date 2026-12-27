@@ -21,7 +21,7 @@ export function Experience() {
           subtitle="Formal industry internships delivering customer-facing web platforms, REST API integrations, and supervised NLP classification."
         />
 
-        <div className="relative space-y-8 pl-7 sm:pl-11">
+        <div className="relative space-y-8 pl-5 sm:pl-10">
           <motion.div
             aria-hidden="true"
             initial={prefersReduced ? false : { scaleY: 0 }}
@@ -29,7 +29,7 @@ export function Experience() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7, ease: EASE_CURVE }}
             style={{ transformOrigin: "top" }}
-            className="absolute bottom-2 left-2.5 top-2 w-[2px] rounded-full bg-[var(--border-strong)] sm:left-4"
+            className="absolute bottom-2 left-1.5 top-2 w-[2px] rounded-full bg-[var(--border-strong)] sm:left-4"
           />
 
           {EXPERIENCES.map((exp, index) => (
@@ -41,7 +41,7 @@ export function Experience() {
             >
               <div
                 aria-hidden="true"
-                className="absolute -left-[1.55rem] top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 border-blue-400 bg-[var(--bg-primary)] sm:-left-[2.25rem]"
+                className="absolute -left-[1.28rem] top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 border-blue-400 bg-[var(--bg-primary)] sm:-left-[2.22rem]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
               </div>

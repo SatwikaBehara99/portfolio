@@ -71,7 +71,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
         </>
       ) : null}
 
-      <div className="site-container relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:gap-16">
+      <div className="site-container relative grid items-center gap-8 py-8 sm:gap-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-20 xl:gap-16">
         {/* Left Content Column */}
         <div className="min-w-0 lg:col-span-7 xl:col-span-7">
           <motion.div
@@ -164,7 +164,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
           {/* Interactive CTA Buttons */}
           <motion.div
             {...fadeUp(0.25)}
-            className="mt-7 flex flex-wrap items-center gap-3"
+            className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7"
           >
             <motion.a
               href="#projects"
@@ -174,7 +174,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
               }}
               whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="btn-shimmer group inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+              className="btn-shimmer group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] sm:w-auto"
             >
               <span>View My Work</span>
               <ArrowRight
@@ -188,10 +188,10 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
               download="Behara-Satwika-Resume.pdf"
               whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-blue-300"
+              className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-[13px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-blue-300 sm:flex-initial sm:px-5 sm:text-sm"
             >
               <Download
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"
                 aria-hidden="true"
               />
               <span>Download Resume</span>
@@ -205,10 +205,10 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
               }}
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+              className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-[13px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:flex-initial sm:px-5 sm:text-sm"
             >
               <Send
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
               <span>Let&apos;s Connect</span>
@@ -285,7 +285,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
           className="min-w-0 lg:col-span-5 xl:col-span-5"
         >
           {hasPortrait ? (
-            <InteractiveTiltCard className="group/tilt mx-auto max-w-[360px] rounded-3xl sm:max-w-[400px] lg:ml-auto lg:mr-0 lg:max-w-[460px] xl:max-w-[500px]">
+            <InteractiveTiltCard className="group/tilt mx-auto max-w-[290px] rounded-3xl sm:max-w-[360px] lg:ml-auto lg:mr-0 lg:max-w-[460px] xl:max-w-[500px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-b from-blue-500/18 via-indigo-500/8 to-transparent opacity-65 blur-xl"
