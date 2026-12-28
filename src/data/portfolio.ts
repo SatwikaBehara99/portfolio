@@ -251,8 +251,9 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Engineered a supervised Natural Language Processing pipeline for multi-class emotion classification on large labeled text datasets.",
     highlights: [
       "Implemented NLP preprocessing including tokenization and stop-word removal.",
-      "Built TF-IDF vectorization pipelines and trained supervised classifiers across six emotion categories.",
-      "Evaluated model performance with precision, recall, and F1-score, achieving 85%+ validation accuracy on 10,000+ samples.",
+      "Built TF-IDF vectorization pipelines for text feature extraction.",
+      "Trained supervised classification models across six emotion categories.",
+      "Evaluated models with precision, recall, and F1-score, achieving 85%+ validation accuracy on 10,000+ samples.",
     ],
     stack: ["Python", "Scikit-Learn", "NLP", "TF-IDF", "Model Evaluation"],
   },
@@ -417,7 +418,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     githubUrl: "https://github.com/SatwikaBehara99/BuyBasket",
     links: [
-      { label: "Live Website", href: "https://buy-basket-3emmk9nlg-satwika.vercel.app/", kind: "live" },
+      { label: "Live Website", href: "https://buy-basket-pi.vercel.app", kind: "live" },
       { label: "GitHub Repository", href: "https://github.com/SatwikaBehara99/BuyBasket", kind: "github" },
     ],
     surfaces: [

@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
           ok: false,
           code: "EMAIL_NOT_CONFIGURED",
           error:
-            "Server email delivery is not configured yet (missing RESEND_API_KEY). Please email satwikabehara99@gmail.com directly.",
+            "Online message delivery is currently unavailable. Please email satwikabehara99@gmail.com directly.",
         },
         { status: 503 }
       );

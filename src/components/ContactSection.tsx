@@ -288,7 +288,7 @@ export function ContactSection() {
                 Send a Message
               </h3>
               <p className="type-body mt-1.5 text-[var(--text-secondary)]">
-                Validated server-side with Zod; delivered via Resend when configured in environment variables, or reach out directly at {PROFILE.email}.
+                Have a project in mind or an opportunity to discuss? I&apos;d love to hear from you.
               </p>
 
               <input
@@ -402,7 +402,7 @@ export function ContactSection() {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-[var(--text-muted)] sm:text-sm">
-                  Protected with Zod validation &amp; spam filtering.
+                  Messages are delivered directly to {PROFILE.email}.
                 </p>
                 <m.button
                   type="submit"
