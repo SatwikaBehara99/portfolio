@@ -120,6 +120,30 @@ function ProjectLinksBar({ links }: { links: ProjectLink[] }) {
   );
 }
 
+function ProjectHeaderResources({
+  items,
+}: {
+  items: { label: string; href: string; Icon: React.ComponentType<{ className?: string }> }[];
+}) {
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2">
+      {items.map(({ label, href, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#1E293B] bg-[#161E31] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+        >
+          <Icon className="h-3.5 w-3.5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+          <span>{label}</span>
+          <ExternalLink className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function BrowserFrame({
   src,
   alt,
@@ -327,8 +351,8 @@ function QuickPickCard({
             </p>
 
             {/* Compact Multi-Application Resource Strip */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {[
+            <ProjectHeaderResources
+              items={[
                 {
                   label: "Customer Website",
                   href: "https://quickpick-platform.vercel.app",
@@ -349,20 +373,8 @@ function QuickPickCard({
                   href: "https://github.com/SatwikaBehara99/quickpick-platform",
                   Icon: GitHubIcon,
                 },
-              ].map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1E293B] bg-[#161E31] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
-                >
-                  <Icon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
-                  <span>{label}</span>
-                  <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </a>
-              ))}
-            </div>
+              ]}
+            />
           </div>
         </div>
 
@@ -676,6 +688,21 @@ function SpendWiseCard({
           {project.tagline}
         </p>
 
+        <ProjectHeaderResources
+          items={[
+            {
+              label: "Live Website",
+              href: "https://spend-wise-ai-2z5l.vercel.app",
+              Icon: Globe,
+            },
+            {
+              label: "GitHub",
+              href: "https://github.com/SatwikaBehara99/SpendWiseAI",
+              Icon: GitHubIcon,
+            },
+          ]}
+        />
+
         {/* Dual-Platform Showcase */}
         <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 space-y-4 lg:col-span-7">
@@ -811,6 +838,21 @@ function BuyBasketCard({ project }: { project: FeaturedProject }) {
         <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {project.tagline}
         </p>
+
+        <ProjectHeaderResources
+          items={[
+            {
+              label: "Live Website",
+              href: "https://buy-basket-pi.vercel.app",
+              Icon: Globe,
+            },
+            {
+              label: "GitHub",
+              href: "https://github.com/SatwikaBehara99/BuyBasket",
+              Icon: GitHubIcon,
+            },
+          ]}
+        />
 
         <div className="mt-6 grid gap-7 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 space-y-3.5 lg:col-span-6">
@@ -1051,6 +1093,21 @@ function MentalHealthCard({ project }: { project: FeaturedProject }) {
         <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           {project.tagline}
         </p>
+
+        <ProjectHeaderResources
+          items={[
+            {
+              label: "Live Demo",
+              href: "https://mental-health-predictor-7cnaov2v2p9q7qz3upeckx.streamlit.app/",
+              Icon: Globe,
+            },
+            {
+              label: "GitHub",
+              href: "https://github.com/satwikabehara99/mental-health-predictor",
+              Icon: GitHubIcon,
+            },
+          ]}
+        />
 
         <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Larger Featured Streamlit Screenshot */}

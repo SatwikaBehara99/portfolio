@@ -80,13 +80,7 @@ export function Experience() {
                   </div>
                 </div>
 
-                <ul
-                  className={
-                    exp.highlights.length === 3
-                      ? "mt-5 space-y-3"
-                      : "mt-5 grid gap-3.5 sm:grid-cols-2"
-                  }
-                >
+                <ul className="mt-5 grid gap-3.5 sm:grid-cols-2">
                   {exp.highlights.map((item) => (
                     <li
                       key={item}
