@@ -1,14 +1,11 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION } from "@/data/portfolio";
 import { Reveal, SectionHeader, StaggerContainer, StaggerItem } from "./MotionPrimitives";
 
 export function EducationAndCertifications() {
-  const prefersReduced = useReducedMotion();
-
   return (
     <section
       id="education"
@@ -31,10 +28,8 @@ export function EducationAndCertifications() {
             <StaggerContainer className="space-y-5">
               {EDUCATION.map((edu) => (
                 <StaggerItem key={edu.institution}>
-                  <motion.article
-                    whileHover={prefersReduced ? undefined : { y: -3 }}
-                    transition={{ duration: 0.22 }}
-                    className="surface-card rounded-2xl p-6 sm:p-7"
+                  <article
+                    className="surface-card rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-1 sm:p-7"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="flex items-start gap-3.5">
@@ -70,7 +65,7 @@ export function EducationAndCertifications() {
                         {edu.location}
                       </span>
                     </div>
-                  </motion.article>
+                  </article>
                 </StaggerItem>
               ))}
             </StaggerContainer>
@@ -85,10 +80,8 @@ export function EducationAndCertifications() {
             <div className="space-y-4">
               {CERTIFICATIONS.map((cert, idx) => (
                 <Reveal key={`${cert.issuer}-${cert.title}`} direction="left" delay={idx * 0.06}>
-                  <motion.article
-                    whileHover={prefersReduced ? undefined : { x: 3 }}
-                    transition={{ duration: 0.2 }}
-                    className="surface-card flex items-start gap-4 rounded-2xl p-5 sm:p-6"
+                  <article
+                    className="surface-card flex items-start gap-4 rounded-2xl p-5 transition-transform duration-200 hover:translate-x-1 sm:p-6"
                   >
                     <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-secondary-soft)] text-indigo-300">
                       <Award className="h-5 w-5" aria-hidden="true" />
@@ -104,7 +97,7 @@ export function EducationAndCertifications() {
                         {cert.credentialDetail}
                       </p>
                     </div>
-                  </motion.article>
+                  </article>
                 </Reveal>
               ))}
             </div>

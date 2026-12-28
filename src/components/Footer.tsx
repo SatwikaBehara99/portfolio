@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { FileText, Mail } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { scrollToHashTarget } from "@/lib/navigation";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 export function Footer() {
-  const prefersReduced = useReducedMotion();
 
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 py-10">
@@ -68,18 +66,16 @@ export function Footer() {
             { href: PROFILE.linkedin, label: "LinkedIn Profile", Icon: LinkedInIcon, external: true },
             { href: `mailto:${PROFILE.email}`, label: "Email Behara Satwika", Icon: Mail, external: false },
           ].map(({ href, label, Icon, external }) => (
-            <motion.a
+            <a
               key={label}
               href={href}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
               aria-label={label}
-              whileHover={prefersReduced ? undefined : { y: -3, scale: 1.06 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
             >
               <Icon className="h-4 w-4" />
-            </motion.a>
+            </a>
           ))}
         </div>
       </div>

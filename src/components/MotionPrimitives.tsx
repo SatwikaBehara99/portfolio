@@ -2,7 +2,9 @@
 
 import React from "react";
 import {
-  motion,
+  LazyMotion,
+  domAnimation,
+  m,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -12,6 +14,14 @@ import {
 } from "framer-motion";
 
 export const EASE_CURVE = [0.22, 1, 0.36, 1] as const;
+
+export function MotionProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <LazyMotion features={domAnimation}>
+      {children}
+    </LazyMotion>
+  );
+}
 
 export function ScrollProgressBar() {
   const prefersReduced = useReducedMotion();
@@ -25,7 +35,7 @@ export function ScrollProgressBar() {
   if (prefersReduced) return null;
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-gradient-to-r from-[var(--accent-primary)] via-[var(--accent-secondary)] to-[var(--accent-primary)]"
@@ -65,7 +75,7 @@ export function Reveal({
   };
 
   return (
-    <motion.div
+    <m.div
       initial={initialByDirection[direction]}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.02 }}
@@ -73,7 +83,7 @@ export function Reveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -93,7 +103,7 @@ export function ImageClipReveal({
   }
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, scale: 0.98, clipPath: "inset(3% 0% 3% 0% round 16px)" }}
       whileInView={{ opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
       viewport={{ once: true, amount: 0.04 }}
@@ -101,7 +111,7 @@ export function ImageClipReveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -121,7 +131,7 @@ export function StaggerContainer({
   }
 
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.02 }}
@@ -136,7 +146,7 @@ export function StaggerContainer({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -154,7 +164,7 @@ export function StaggerItem({
   }
 
   return (
-    <motion.div
+    <m.div
       variants={{
         hidden: { opacity: 0, y: 18, scale: 0.98 },
         visible: {
@@ -167,7 +177,7 @@ export function StaggerItem({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -215,7 +225,7 @@ export function InteractiveTiltCard({
   };
 
   return (
-    <motion.div
+    <m.div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -225,13 +235,13 @@ export function InteractiveTiltCard({
       }}
       className={`relative ${className}`}
     >
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{ background: spotlight }}
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
       />
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

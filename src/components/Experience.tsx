@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Briefcase, Calendar, CheckCircle2 } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 import { EASE_CURVE, Reveal, SectionHeader } from "./MotionPrimitives";
@@ -22,7 +22,7 @@ export function Experience() {
         />
 
         <div className="relative space-y-8 pl-5 sm:pl-10">
-          <motion.div
+          <m.div
             aria-hidden="true"
             initial={prefersReduced ? false : { scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
@@ -46,7 +46,7 @@ export function Experience() {
                 <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
               </div>
 
-              <motion.article
+              <m.article
                 whileHover={prefersReduced ? undefined : { y: -3 }}
                 transition={{ duration: 0.22 }}
                 className="surface-card rounded-3xl p-6 sm:p-8 xl:p-9"
@@ -105,7 +105,7 @@ export function Experience() {
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </m.article>
             </Reveal>
           ))}
         </div>

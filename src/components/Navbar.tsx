@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { scrollToHashTarget } from "@/lib/navigation";
@@ -89,10 +89,7 @@ export function Navbar() {
   return (
     <>
       <ScrollProgressBar />
-      <motion.header
-        initial={prefersReduced ? false : { y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      <header
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${
           scrolled
             ? "border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl shadow-md"
@@ -103,7 +100,7 @@ export function Navbar() {
           aria-label="Primary Navigation"
           className="site-container flex h-16 items-center justify-between"
         >
-          <motion.a
+          <m.a
             href="#hero"
             onClick={(e) => handleNavClick(e, "#hero")}
             whileHover={prefersReduced ? undefined : { scale: 1.02 }}
@@ -116,7 +113,7 @@ export function Navbar() {
             <span className="shrink-0 whitespace-nowrap text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
               {PROFILE.name}
             </span>
-          </motion.a>
+          </m.a>
 
           {/* Desktop Links */}
           <div className="hidden items-center gap-0.5 md:flex lg:gap-1">
@@ -134,15 +131,13 @@ export function Navbar() {
                   }`}
                 >
                   <span className="relative z-10">{link.label}</span>
-                  {isActive ? (
-                    <motion.span
-                      layoutId={prefersReduced ? undefined : "nav-active-pill"}
-                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent-primary)]"
-                    />
-                  ) : (
-                    <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[var(--border-strong)] transition-transform duration-200 group-hover:scale-x-100" />
-                  )}
+                  <span
+                    className={`absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full transition-all duration-200 ${
+                      isActive
+                        ? "scale-x-100 bg-[var(--accent-primary)]"
+                        : "origin-left scale-x-0 bg-[var(--border-strong)] group-hover:scale-x-100"
+                    }`}
+                  />
                 </a>
               );
             })}
@@ -150,7 +145,7 @@ export function Navbar() {
 
           {/* Desktop Resume Action */}
           <div className="hidden items-center md:flex">
-            <motion.a
+            <m.a
               href={RESUME_PATH}
               target="_blank"
               rel="noopener noreferrer"
@@ -160,7 +155,7 @@ export function Navbar() {
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Resume</span>
-            </motion.a>
+            </m.a>
           </div>
 
           {/* Mobile Menu Trigger */}
@@ -181,7 +176,7 @@ export function Navbar() {
         {/* Mobile Drawer */}
         <AnimatePresence>
           {mobileOpen && (
-            <motion.div
+            <m.div
               id="mobile-nav-drawer"
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -193,7 +188,7 @@ export function Navbar() {
                 {NAV_LINKS.map((link, idx) => {
                   const isActive = activeId === link.id;
                   return (
-                    <motion.a
+                    <m.a
                       key={link.id}
                       href={link.href}
                       initial={prefersReduced ? false : { opacity: 0, x: -10 }}
@@ -207,7 +202,7 @@ export function Navbar() {
                       }`}
                     >
                       {link.label}
-                    </motion.a>
+                    </m.a>
                   );
                 })}
                 <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-3">
@@ -230,10 +225,10 @@ export function Navbar() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
-      </motion.header>
+      </header>
     </>
   );
 }
