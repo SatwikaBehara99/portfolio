@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   BrainCircuit,
   Code2,
@@ -24,8 +23,6 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
 };
 
 export function Skills() {
-  const prefersReduced = useReducedMotion();
-
   return (
     <section
       id="skills"
@@ -49,10 +46,8 @@ export function Skills() {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             return (
               <StaggerItem key={category.id} className="flex">
-                <motion.article
-                  whileHover={prefersReduced ? undefined : { y: -3 }}
-                  transition={{ duration: 0.22 }}
-                  className="surface-card group flex w-full flex-col rounded-2xl p-4 sm:p-6"
+                <article
+                  className="surface-card group flex w-full flex-col rounded-2xl p-4 transition-transform duration-200 hover:-translate-y-1 sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-3.5 sm:pb-4">
                     <div>
@@ -78,7 +73,7 @@ export function Skills() {
                       </li>
                     ))}
                   </ul>
-                </motion.article>
+                </article>
               </StaggerItem>
             );
           })}

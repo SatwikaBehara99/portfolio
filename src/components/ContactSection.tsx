@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { m, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
   Check,
@@ -17,10 +18,14 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { PROFILE, RESUME_DOWNLOAD_NAME, RESUME_PATH } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Reveal, SectionHeader } from "./MotionPrimitives";
-import { ResumePreviewModal } from "./ResumePreviewModal";
+
+const ResumePreviewModal = dynamic(
+  () => import("./ResumePreviewModal").then((mod) => mod.ResumePreviewModal),
+  { ssr: false }
+);
 
 interface FormState {
   fullName: string;
@@ -63,6 +68,7 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status.kind === "loading") return;
     setStatus({ kind: "loading" });
 
     if (form.fullName.trim().length < 2) {
@@ -177,14 +183,14 @@ export function ContactSection() {
                   </button>
                 </div>
 
-                <motion.a
+                <m.a
                   href="tel:+916303685190"
                   whileHover={prefersReduced ? undefined : { x: 3 }}
                   className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5 transition-colors hover:border-[var(--accent-primary)]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
                   <span className="font-medium text-[var(--text-primary)]">{PROFILE.phone}</span>
-                </motion.a>
+                </m.a>
 
                 <div className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 p-3.5">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-secondary)]" aria-hidden="true" />
@@ -193,7 +199,7 @@ export function ContactSection() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-3">
-                <motion.a
+                <m.a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -204,8 +210,8 @@ export function ContactSection() {
                   <GitHubIcon className="h-4 w-4" />
                   <span>GitHub</span>
                   <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </motion.a>
-                <motion.a
+                </m.a>
+                <m.a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -216,7 +222,7 @@ export function ContactSection() {
                   <LinkedInIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
                   <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </motion.a>
+                </m.a>
               </div>
             </div>
 
@@ -236,37 +242,37 @@ export function ContactSection() {
                 View in browser or download the latest PDF directly.
               </p>
               <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
-                <motion.button
+                <m.button
                   type="button"
                   onClick={() => setResumeOpen(true)}
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#334155] bg-[#161E31] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8] sm:text-sm"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#334155] bg-[#161E31] px-3.5 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8] sm:text-sm"
                 >
-                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Preview</span>
-                </motion.button>
-                <motion.a
+                </m.button>
+                <m.a
                   href={RESUME_PATH}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[#38BDF8] sm:text-sm"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[#38BDF8] sm:text-sm"
                 >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>Open PDF</span>
-                </motion.a>
-                <motion.a
+                  <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Open Resume</span>
+                </m.a>
+                <m.a
                   href={RESUME_PATH}
-                  download="Behara-Satwika-Resume.pdf"
+                  download={RESUME_DOWNLOAD_NAME}
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:w-auto sm:flex-1 sm:text-sm"
+                  className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:w-auto sm:flex-1 sm:text-sm"
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Download</span>
-                </motion.a>
+                </m.a>
               </div>
             </div>
           </Reveal>
@@ -398,9 +404,10 @@ export function ContactSection() {
                 <p className="text-xs text-[var(--text-muted)] sm:text-sm">
                   Protected with Zod validation &amp; spam filtering.
                 </p>
-                <motion.button
+                <m.button
                   type="submit"
                   disabled={status.kind === "loading"}
+                  aria-busy={status.kind === "loading"}
                   whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
@@ -416,14 +423,16 @@ export function ContactSection() {
                       <span>Send Message</span>
                     </>
                   )}
-                </motion.button>
+                </m.button>
               </div>
             </form>
           </Reveal>
         </div>
       </div>
 
-      <ResumePreviewModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      {resumeOpen ? (
+        <ResumePreviewModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      ) : null}
     </section>
   );
 }

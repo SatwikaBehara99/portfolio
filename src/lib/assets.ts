@@ -66,12 +66,12 @@ export function getOptionalAssets(): {
     projectAssets: {
       quickpickCustomerScreens: resolveScreenMap(
         "images/projects/quickpick/customer",
-        ["qp-c-home", "qp-c-catalog", "qp-c-cart", "qp-c-orders"],
+        ["qp-c-home", "qp-c-cart", "qp-c-orders", "qp-c-pickup"],
         "images/projects/quickpick/customer-android.png"
       ),
       quickpickMerchantScreens: resolveScreenMap(
         "images/projects/quickpick/merchant",
-        ["qp-m-overview", "qp-m-orders", "qp-m-products", "qp-m-verify"],
+        ["qp-m-overview", "qp-m-orders", "qp-m-verify", "qp-m-products"],
         "images/projects/quickpick/merchant-android.png"
       ),
       spendwiseAndroidScreens: resolveScreenMap(

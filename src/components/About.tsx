@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Cpu, Database, Layers, Smartphone } from "lucide-react";
 import { PROFILE, RESUME_PATH } from "@/data/portfolio";
 import { scrollToHashTarget } from "@/lib/navigation";
@@ -40,7 +40,7 @@ export function About() {
             ))}
 
             <div className="flex flex-wrap items-center gap-4 pt-3">
-              <motion.a
+              <m.a
                 href={RESUME_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -49,7 +49,7 @@ export function About() {
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-blue-300"
               >
                 View Resume
-              </motion.a>
+              </m.a>
               <a
                 href="#projects"
                 onClick={(e) => {
@@ -68,7 +68,7 @@ export function About() {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
               return (
                 <StaggerItem key={pillar.title}>
-                  <motion.div
+                  <m.div
                     whileHover={prefersReduced ? undefined : { y: -4 }}
                     transition={{ duration: 0.22 }}
                     className="surface-card group flex h-full flex-col rounded-2xl p-6"
@@ -82,7 +82,7 @@ export function About() {
                     <p className="mt-2.5 text-[0.98rem] leading-relaxed text-[var(--text-secondary)] sm:text-[1.04rem]">
                       {pillar.description}
                     </p>
-                  </motion.div>
+                  </m.div>
                 </StaggerItem>
               );
             })}
