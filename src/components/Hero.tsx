@@ -16,7 +16,7 @@ import {
   Send,
   Sparkles,
 } from "lucide-react";
-import { PORTRAIT_PATH, PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { PORTRAIT_PATH, PROFILE, RESUME_DOWNLOAD_NAME, RESUME_PATH } from "@/data/portfolio";
 import { scrollToHashTarget } from "@/lib/navigation";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { EASE_CURVE, InteractiveTiltCard } from "./MotionPrimitives";
@@ -184,7 +184,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
 
               <m.a
                 href={RESUME_PATH}
-                download="Behara-Satwika-Resume.pdf"
+                download={RESUME_DOWNLOAD_NAME}
                 whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#334155] bg-[#111726] px-4 py-3 text-[13px] font-semibold text-[#F8FAFC] transition-colors hover:border-[#3B82F6] hover:text-[#38BDF8] sm:flex-initial sm:px-5 sm:text-sm"
@@ -257,7 +257,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
                 className="link-underline inline-flex items-center gap-1.5 py-1 font-medium transition-colors hover:text-[#3B82F6]"
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Open PDF</span>
+                <span>Open Resume</span>
               </m.a>
             </div>
 

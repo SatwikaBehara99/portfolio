@@ -82,14 +82,15 @@ export interface CertificationItem {
   credentialDetail: string;
 }
 
-export const RESUME_PATH = "/resume/Behara-Satwika-Resume.pdf";
+export const RESUME_PATH = "/resume/Behara%20Satwika_Resume.pdf";
+export const RESUME_DOWNLOAD_NAME = "Behara Satwika_Resume.pdf";
 export const PORTRAIT_PATH = "/images/profile/satwika-portrait.jpg";
 
 export const PROFILE = {
   name: "Behara Satwika",
   monogram: "BS",
   positioning: "Generative AI & LLM Developer | Full-Stack Developer",
-  location: "Andhra Pradesh, India",
+  location: "Vizianagaram, Andhra Pradesh, India",
   email: "satwikabehara99@gmail.com",
   phone: "+91 6303685190",
   github: "https://github.com/SatwikaBehara99",
@@ -585,27 +586,21 @@ export const EDUCATION: EducationItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    title: "Career Essentials in Data Analysis",
-    issuer: "Microsoft and LinkedIn Learning",
-    category: "Data Analysis",
-    credentialDetail: "Verified Certificate · Data Analytics & Decision Workflows",
+    title: "Retrieval-Augmented Generation for Enhanced AI Outputs",
+    issuer: "IBM SkillsBuild",
+    category: "Generative AI & RAG",
+    credentialDetail: "Verified Certificate · RAG Pipelines & Grounded Generation",
   },
   {
-    title: "Python",
-    issuer: "Infosys Springboard",
-    category: "Programming",
-    credentialDetail: "Verified Certificate · Python Programming Fundamentals",
+    title: "Introduction to Generative AI Studio",
+    issuer: "Google Cloud",
+    category: "Generative AI",
+    credentialDetail: "Verified Certificate · Generative AI & Prompt Workflows",
   },
   {
     title: "Machine Learning",
     issuer: "edX",
     category: "AI & ML",
-    credentialDetail: "Verified Certificate · Supervised ML & Evaluation",
-  },
-  {
-    title: "Introduction to SQL",
-    issuer: "edX",
-    category: "Databases",
-    credentialDetail: "Verified Certificate · Relational Querying & Aggregations",
+    credentialDetail: "Verified Certificate · Supervised ML & Model Evaluation",
   },
 ];

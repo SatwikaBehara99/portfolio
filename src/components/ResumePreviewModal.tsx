@@ -21,6 +21,7 @@ import {
   EXPERIENCES,
   FEATURED_PROJECTS,
   PROFILE,
+  RESUME_DOWNLOAD_NAME,
   RESUME_PATH,
   SKILL_CATEGORIES,
 } from "@/data/portfolio";
@@ -86,7 +87,7 @@ export function ResumePreviewModal({ open, onClose }: ResumePreviewModalProps) {
                     {PROFILE.name} — Quick Resume Summary
                   </h2>
                   <p className="truncate font-tech text-[11px] text-[#94A3B8]">
-                    Behara-Satwika-Resume.pdf
+                    {RESUME_DOWNLOAD_NAME}
                   </p>
                 </div>
               </div>
@@ -99,11 +100,11 @@ export function ResumePreviewModal({ open, onClose }: ResumePreviewModalProps) {
                   className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#334155] bg-[#161E31] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#38BDF8]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Open PDF</span>
+                  <span>Open Resume</span>
                 </a>
                 <a
                   href={RESUME_PATH}
-                  download="Behara-Satwika-Resume.pdf"
+                  download={RESUME_DOWNLOAD_NAME}
                   className="btn-shimmer inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#3B82F6]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -194,10 +195,12 @@ export function ResumePreviewModal({ open, onClose }: ResumePreviewModalProps) {
                   Key Projects (Ordered)
                 </h4>
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                  {FEATURED_PROJECTS.map((proj) => (
+                  {FEATURED_PROJECTS.map((proj, idx) => (
                     <div
                       key={proj.slug}
-                      className="rounded-xl border border-[#1E293B] bg-[#161E31] px-3.5 py-2.5"
+                      className={`rounded-xl border border-[#1E293B] bg-[#161E31] px-3.5 py-2.5 ${
+                        idx === FEATURED_PROJECTS.length - 1 ? "sm:col-span-2" : ""
+                      }`}
                     >
                       <p className="text-xs font-bold text-[#F8FAFC] sm:text-sm">
                         <span className="mr-1.5 font-tech text-[#38BDF8]">{proj.index}.</span>
@@ -216,7 +219,7 @@ export function ResumePreviewModal({ open, onClose }: ResumePreviewModalProps) {
                     Core Technical Stack
                   </h4>
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {SKILL_CATEGORIES.flatMap((c) => c.skills.slice(0, 4)).map((skill) => (
+                    {SKILL_CATEGORIES.flatMap((c) => c.skills.slice(0, 6)).map((skill) => (
                       <span
                         key={skill}
                         className="rounded-md border border-[#1E293B] bg-[#161E31] px-2.5 py-1 text-xs font-medium text-[#CBD5E1]"

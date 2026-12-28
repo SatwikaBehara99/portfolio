@@ -325,6 +325,44 @@ function QuickPickCard({
             <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
               {project.tagline}
             </p>
+
+            {/* Compact Multi-Application Resource Strip */}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {[
+                {
+                  label: "Customer Website",
+                  href: "https://quickpick-platform.vercel.app",
+                  Icon: Globe,
+                },
+                {
+                  label: "Merchant Portal",
+                  href: "https://quickpick-platform.vercel.app/merchant",
+                  Icon: Store,
+                },
+                {
+                  label: "Admin Portal",
+                  href: "https://quickpick-platform.vercel.app/admin",
+                  Icon: ShieldAlert,
+                },
+                {
+                  label: "GitHub",
+                  href: "https://github.com/SatwikaBehara99/quickpick-platform",
+                  Icon: GitHubIcon,
+                },
+              ].map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1E293B] bg-[#161E31] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#38BDF8] hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+                >
+                  <Icon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                  <span>{label}</span>
+                  <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -18,7 +18,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { PROFILE, RESUME_PATH } from "@/data/portfolio";
+import { PROFILE, RESUME_DOWNLOAD_NAME, RESUME_PATH } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Reveal, SectionHeader } from "./MotionPrimitives";
 
@@ -68,6 +68,7 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status.kind === "loading") return;
     setStatus({ kind: "loading" });
 
     if (form.fullName.trim().length < 2) {
@@ -246,9 +247,9 @@ export function ContactSection() {
                   onClick={() => setResumeOpen(true)}
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#334155] bg-[#161E31] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8] sm:text-sm"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#334155] bg-[#161E31] px-3.5 py-2.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8] sm:text-sm"
                 >
-                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Preview</span>
                 </m.button>
                 <m.a
@@ -257,19 +258,19 @@ export function ContactSection() {
                   rel="noopener noreferrer"
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[#38BDF8] sm:text-sm"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[#38BDF8] sm:text-sm"
                 >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>Open PDF</span>
+                  <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Open Resume</span>
                 </m.a>
                 <m.a
                   href={RESUME_PATH}
-                  download="Behara-Satwika-Resume.pdf"
+                  download={RESUME_DOWNLOAD_NAME}
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                  className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:w-auto sm:flex-1 sm:text-sm"
+                  className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95 sm:w-auto sm:flex-1 sm:text-sm"
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Download</span>
                 </m.a>
               </div>
@@ -406,6 +407,7 @@ export function ContactSection() {
                 <m.button
                   type="submit"
                   disabled={status.kind === "loading"}
+                  aria-busy={status.kind === "loading"}
                   whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   className="btn-shimmer inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-md disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
