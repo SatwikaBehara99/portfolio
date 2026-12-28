@@ -98,8 +98,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey || apiKey === "re_your_resend_api_key") {
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    if (
+      !apiKey ||
+      apiKey === "re_your_resend_api_key" ||
+      apiKey === "YOUR_ACTUAL_RESEND_API_KEY"
+    ) {
       return NextResponse.json(
         {
           ok: false,
@@ -111,9 +115,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const toEmail = process.env.CONTACT_TO_EMAIL || "satwikabehara99@gmail.com";
+    const toEmail =
+      process.env.CONTACT_TO_EMAIL?.trim() || "satwikabehara99@gmail.com";
     const fromEmail =
-      process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+      process.env.CONTACT_FROM_EMAIL?.trim() || "onboarding@resend.dev";
 
     const resend = new Resend(apiKey);
     const { fullName, email, subject, message } = parsed.data;
