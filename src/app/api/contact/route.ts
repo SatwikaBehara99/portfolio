@@ -21,8 +21,8 @@ const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(10, "Please write a message of at least 10 characters.")
-    .max(4000, "Message must be 4000 characters or fewer."),
+    .min(1, "Please enter a message.")
+    .max(5000, "Message must be 5000 characters or fewer."),
   website: z.string().optional(), // honeypot
 });
 

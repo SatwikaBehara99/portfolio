@@ -83,8 +83,13 @@ export function ContactSection() {
       setStatus({ kind: "error", text: "Please enter a subject (at least 3 characters)." });
       return;
     }
-    if (form.message.trim().length < 10) {
-      setStatus({ kind: "error", text: "Please write a message of at least 10 characters." });
+    const trimmedMessage = form.message.trim();
+    if (trimmedMessage.length === 0) {
+      setStatus({ kind: "error", text: "Please enter a message." });
+      return;
+    }
+    if (trimmedMessage.length > 5000) {
+      setStatus({ kind: "error", text: "Message must be 5000 characters or fewer." });
       return;
     }
 
